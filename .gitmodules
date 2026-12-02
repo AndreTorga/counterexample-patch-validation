@@ -1,0 +1,3 @@
+[submodule "ai-ssd"]
+	path = ai-ssd
+	url = https://github.com/AI-SSD/ai-ssd-patch-generation-and-validation.git

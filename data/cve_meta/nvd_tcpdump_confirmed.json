@@ -1,0 +1,988 @@
+{
+ "CVE-2016-7923": {
+  "description": "The ARP parser in tcpdump before 4.9.0 has a buffer overflow in print-arp.c:arp_print().",
+  "cwe": [
+   "CWE-119"
+  ],
+  "published": "2017-01-28T01:59:00.170",
+  "cvss": 9.8
+ },
+ "CVE-2016-7924": {
+  "description": "The ATM parser in tcpdump before 4.9.0 has a buffer overflow in print-atm.c:oam_print().",
+  "cwe": [
+   "CWE-119"
+  ],
+  "published": "2017-01-28T01:59:00.203",
+  "cvss": 9.8
+ },
+ "CVE-2016-7925": {
+  "description": "The compressed SLIP parser in tcpdump before 4.9.0 has a buffer overflow in print-sl.c:sl_if_print().",
+  "cwe": [
+   "CWE-119"
+  ],
+  "published": "2017-01-28T01:59:00.233",
+  "cvss": 9.8
+ },
+ "CVE-2016-7926": {
+  "description": "The Ethernet parser in tcpdump before 4.9.0 has a buffer overflow in print-ether.c:ethertype_print().",
+  "cwe": [
+   "CWE-119"
+  ],
+  "published": "2017-01-28T01:59:00.263",
+  "cvss": 9.8
+ },
+ "CVE-2016-7927": {
+  "description": "The IEEE 802.11 parser in tcpdump before 4.9.0 has a buffer overflow in print-802_11.c:ieee802_11_radio_print().",
+  "cwe": [
+   "CWE-119"
+  ],
+  "published": "2017-01-28T01:59:00.297",
+  "cvss": 9.8
+ },
+ "CVE-2016-7928": {
+  "description": "The IPComp parser in tcpdump before 4.9.0 has a buffer overflow in print-ipcomp.c:ipcomp_print().",
+  "cwe": [
+   "CWE-119"
+  ],
+  "published": "2017-01-28T01:59:00.327",
+  "cvss": 9.8
+ },
+ "CVE-2016-7929": {
+  "description": "The Juniper PPPoE ATM parser in tcpdump before 4.9.0 has a buffer overflow in print-juniper.c:juniper_parse_header().",
+  "cwe": [
+   "CWE-119"
+  ],
+  "published": "2017-01-28T01:59:00.357",
+  "cvss": 9.8
+ },
+ "CVE-2016-7930": {
+  "description": "The LLC/SNAP parser in tcpdump before 4.9.0 has a buffer overflow in print-llc.c:llc_print().",
+  "cwe": [
+   "CWE-119"
+  ],
+  "published": "2017-01-28T01:59:00.390",
+  "cvss": 9.8
+ },
+ "CVE-2016-7931": {
+  "description": "The MPLS parser in tcpdump before 4.9.0 has a buffer overflow in print-mpls.c:mpls_print().",
+  "cwe": [
+   "CWE-119"
+  ],
+  "published": "2017-01-28T01:59:00.420",
+  "cvss": 9.8
+ },
+ "CVE-2016-7932": {
+  "description": "The PIM parser in tcpdump before 4.9.0 has a buffer overflow in print-pim.c:pimv2_check_checksum().",
+  "cwe": [
+   "CWE-119"
+  ],
+  "published": "2017-01-28T01:59:00.453",
+  "cvss": 9.8
+ },
+ "CVE-2016-7933": {
+  "description": "The PPP parser in tcpdump before 4.9.0 has a buffer overflow in print-ppp.c:ppp_hdlc_if_print().",
+  "cwe": [
+   "CWE-119"
+  ],
+  "published": "2017-01-28T01:59:00.483",
+  "cvss": 9.8
+ },
+ "CVE-2016-7934": {
+  "description": "The RTCP parser in tcpdump before 4.9.0 has a buffer overflow in print-udp.c:rtcp_print().",
+  "cwe": [
+   "CWE-119"
+  ],
+  "published": "2017-01-28T01:59:00.497",
+  "cvss": 9.8
+ },
+ "CVE-2016-7936": {
+  "description": "The UDP parser in tcpdump before 4.9.0 has a buffer overflow in print-udp.c:udp_print().",
+  "cwe": [
+   "CWE-119"
+  ],
+  "published": "2017-01-28T01:59:00.560",
+  "cvss": 9.8
+ },
+ "CVE-2016-7939": {
+  "description": "The GRE parser in tcpdump before 4.9.0 has a buffer overflow in print-gre.c, multiple functions.",
+  "cwe": [
+   "CWE-119"
+  ],
+  "published": "2017-01-28T01:59:00.657",
+  "cvss": 9.8
+ },
+ "CVE-2016-7940": {
+  "description": "The STP parser in tcpdump before 4.9.0 has a buffer overflow in print-stp.c, multiple functions.",
+  "cwe": [
+   "CWE-119"
+  ],
+  "published": "2017-01-28T01:59:00.687",
+  "cvss": 9.8
+ },
+ "CVE-2016-7973": {
+  "description": "The AppleTalk parser in tcpdump before 4.9.0 has a buffer overflow in print-atalk.c, multiple functions.",
+  "cwe": [
+   "CWE-119"
+  ],
+  "published": "2017-01-28T01:59:00.717",
+  "cvss": 9.8
+ },
+ "CVE-2016-7974": {
+  "description": "The IP parser in tcpdump before 4.9.0 has a buffer overflow in print-ip.c, multiple functions.",
+  "cwe": [
+   "CWE-119"
+  ],
+  "published": "2017-01-28T01:59:00.747",
+  "cvss": 9.8
+ },
+ "CVE-2016-7975": {
+  "description": "The TCP parser in tcpdump before 4.9.0 has a buffer overflow in print-tcp.c:tcp_print().",
+  "cwe": [
+   "CWE-119"
+  ],
+  "published": "2017-01-28T01:59:00.780",
+  "cvss": 9.8
+ },
+ "CVE-2016-7983": {
+  "description": "The BOOTP parser in tcpdump before 4.9.0 has a buffer overflow in print-bootp.c:bootp_print().",
+  "cwe": [
+   "CWE-119"
+  ],
+  "published": "2017-01-28T01:59:00.827",
+  "cvss": 9.8
+ },
+ "CVE-2016-7985": {
+  "description": "The CALM FAST parser in tcpdump before 4.9.0 has a buffer overflow in print-calm-fast.c:calm_fast_print().",
+  "cwe": [
+   "CWE-119"
+  ],
+  "published": "2017-01-28T01:59:00.890",
+  "cvss": 9.8
+ },
+ "CVE-2016-7992": {
+  "description": "The Classical IP over ATM parser in tcpdump before 4.9.0 has a buffer overflow in print-cip.c:cip_if_print().",
+  "cwe": [
+   "CWE-119"
+  ],
+  "published": "2017-01-28T01:59:00.937",
+  "cvss": 9.8
+ },
+ "CVE-2016-8575": {
+  "description": "The Q.933 parser in tcpdump before 4.9.0 has a buffer overflow in print-fr.c:q933_print(), a different vulnerability than CVE-2017-5482.",
+  "cwe": [
+   "CWE-119"
+  ],
+  "published": "2017-01-28T01:59:01.013",
+  "cvss": 9.8
+ },
+ "CVE-2017-11541": {
+  "description": "tcpdump 4.9.0 has a heap-based buffer over-read in the lldp_print function in print-lldp.c, related to util-print.c.",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-07-23T03:29:00.813",
+  "cvss": 9.8
+ },
+ "CVE-2017-11542": {
+  "description": "tcpdump 4.9.0 has a heap-based buffer over-read in the pimv1_print function in print-pim.c.",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-07-23T03:29:00.843",
+  "cvss": 9.8
+ },
+ "CVE-2017-11543": {
+  "description": "tcpdump 4.9.0 has a buffer overflow in the sliplink_print function in print-sl.c.",
+  "cwe": [
+   "CWE-119"
+  ],
+  "published": "2017-07-23T03:29:00.877",
+  "cvss": 9.8
+ },
+ "CVE-2017-12893": {
+  "description": "The SMB/CIFS parser in tcpdump before 4.9.2 has a buffer over-read in smbutil.c:name_len().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:00.187",
+  "cvss": 9.8
+ },
+ "CVE-2017-12894": {
+  "description": "Several protocol parsers in tcpdump before 4.9.2 could cause a buffer over-read in addrtoname.c:lookup_bytestring().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:00.247",
+  "cvss": 9.8
+ },
+ "CVE-2017-12895": {
+  "description": "The ICMP parser in tcpdump before 4.9.2 has a buffer over-read in print-icmp.c:icmp_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:00.280",
+  "cvss": 9.8
+ },
+ "CVE-2017-12897": {
+  "description": "The ISO CLNS parser in tcpdump before 4.9.2 has a buffer over-read in print-isoclns.c:isoclns_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:00.357",
+  "cvss": 9.8
+ },
+ "CVE-2017-12899": {
+  "description": "The DECnet parser in tcpdump before 4.9.2 has a buffer over-read in print-decnet.c:decnet_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:00.437",
+  "cvss": 9.8
+ },
+ "CVE-2017-12900": {
+  "description": "Several protocol parsers in tcpdump before 4.9.2 could cause a buffer over-read in util-print.c:tok2strbuf().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:00.467",
+  "cvss": 9.8
+ },
+ "CVE-2017-12901": {
+  "description": "The EIGRP parser in tcpdump before 4.9.2 has a buffer over-read in print-eigrp.c:eigrp_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:00.513",
+  "cvss": 9.8
+ },
+ "CVE-2017-12985": {
+  "description": "The IPv6 parser in tcpdump before 4.9.2 has a buffer over-read in print-ip6.c:ip6_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:00.590",
+  "cvss": 9.8
+ },
+ "CVE-2017-12986": {
+  "description": "The IPv6 routing header parser in tcpdump before 4.9.2 has a buffer over-read in print-rt6.c:rt6_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:00.623",
+  "cvss": 9.8
+ },
+ "CVE-2017-12988": {
+  "description": "The telnet parser in tcpdump before 4.9.2 has a buffer over-read in print-telnet.c:telnet_parse().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:00.700",
+  "cvss": 9.8
+ },
+ "CVE-2017-12989": {
+  "description": "The RESP parser in tcpdump before 4.9.2 could enter an infinite loop due to a bug in print-resp.c:resp_get_length().",
+  "cwe": [
+   "CWE-835"
+  ],
+  "published": "2017-09-14T06:29:00.733",
+  "cvss": 7.5
+ },
+ "CVE-2017-12990": {
+  "description": "The ISAKMP parser in tcpdump before 4.9.2 could enter an infinite loop due to bugs in print-isakmp.c, several functions.",
+  "cwe": [
+   "CWE-835",
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:00.763",
+  "cvss": 9.8
+ },
+ "CVE-2017-12991": {
+  "description": "The BGP parser in tcpdump before 4.9.2 has a buffer over-read in print-bgp.c:bgp_attr_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:00.793",
+  "cvss": 9.8
+ },
+ "CVE-2017-12992": {
+  "description": "The RIPng parser in tcpdump before 4.9.2 has a buffer over-read in print-ripng.c:ripng_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:00.827",
+  "cvss": 9.8
+ },
+ "CVE-2017-12993": {
+  "description": "The Juniper protocols parser in tcpdump before 4.9.2 has a buffer over-read in print-juniper.c, several functions.",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:00.857",
+  "cvss": 9.8
+ },
+ "CVE-2017-12994": {
+  "description": "The BGP parser in tcpdump before 4.9.2 has a buffer over-read in print-bgp.c:bgp_attr_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:00.903",
+  "cvss": 9.8
+ },
+ "CVE-2017-12996": {
+  "description": "The PIMv2 parser in tcpdump before 4.9.2 has a buffer over-read in print-pim.c:pimv2_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:00.967",
+  "cvss": 9.8
+ },
+ "CVE-2017-12997": {
+  "description": "The LLDP parser in tcpdump before 4.9.2 could enter an infinite loop due to a bug in print-lldp.c:lldp_private_8021_print().",
+  "cwe": [
+   "CWE-835",
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:00.997",
+  "cvss": 9.8
+ },
+ "CVE-2017-12998": {
+  "description": "The IS-IS parser in tcpdump before 4.9.2 has a buffer over-read in print-isoclns.c:isis_print_extd_ip_reach().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:01.043",
+  "cvss": 9.8
+ },
+ "CVE-2017-12999": {
+  "description": "The IS-IS parser in tcpdump before 4.9.2 has a buffer over-read in print-isoclns.c:isis_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:01.077",
+  "cvss": 9.8
+ },
+ "CVE-2017-13000": {
+  "description": "The IEEE 802.15.4 parser in tcpdump before 4.9.2 has a buffer over-read in print-802_15_4.c:ieee802_15_4_if_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:01.137",
+  "cvss": 9.8
+ },
+ "CVE-2017-13001": {
+  "description": "The NFS parser in tcpdump before 4.9.2 has a buffer over-read in print-nfs.c:nfs_printfh().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:01.247",
+  "cvss": 9.8
+ },
+ "CVE-2017-13002": {
+  "description": "The AODV parser in tcpdump before 4.9.2 has a buffer over-read in print-aodv.c:aodv_extension().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:01.280",
+  "cvss": 9.8
+ },
+ "CVE-2017-13003": {
+  "description": "The LMP parser in tcpdump before 4.9.2 has a buffer over-read in print-lmp.c:lmp_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:01.310",
+  "cvss": 9.8
+ },
+ "CVE-2017-13005": {
+  "description": "The NFS parser in tcpdump before 4.9.2 has a buffer over-read in print-nfs.c:xid_map_enter().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:01.483",
+  "cvss": 9.8
+ },
+ "CVE-2017-13008": {
+  "description": "The IEEE 802.11 parser in tcpdump before 4.9.2 has a buffer over-read in print-802_11.c:parse_elements().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:01.577",
+  "cvss": 9.8
+ },
+ "CVE-2017-13009": {
+  "description": "The IPv6 mobility parser in tcpdump before 4.9.2 has a buffer over-read in print-mobility.c:mobility_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:01.607",
+  "cvss": 9.8
+ },
+ "CVE-2017-13010": {
+  "description": "The BEEP parser in tcpdump before 4.9.2 has a buffer over-read in print-beep.c:l_strnstart().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:01.637",
+  "cvss": 9.8
+ },
+ "CVE-2017-13011": {
+  "description": "Several protocol parsers in tcpdump before 4.9.2 could cause a buffer overflow in util-print.c:bittok2str_internal().",
+  "cwe": [
+   "CWE-119"
+  ],
+  "published": "2017-09-14T06:29:01.670",
+  "cvss": 9.8
+ },
+ "CVE-2017-13012": {
+  "description": "The ICMP parser in tcpdump before 4.9.2 has a buffer over-read in print-icmp.c:icmp_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:01.700",
+  "cvss": 9.8
+ },
+ "CVE-2017-13013": {
+  "description": "The ARP parser in tcpdump before 4.9.2 has a buffer over-read in print-arp.c, several functions.",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:01.733",
+  "cvss": 9.8
+ },
+ "CVE-2017-13014": {
+  "description": "The White Board protocol parser in tcpdump before 4.9.2 has a buffer over-read in print-wb.c:wb_prep(), several functions.",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:01.763",
+  "cvss": 9.8
+ },
+ "CVE-2017-13015": {
+  "description": "The EAP parser in tcpdump before 4.9.2 has a buffer over-read in print-eap.c:eap_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:01.793",
+  "cvss": 9.8
+ },
+ "CVE-2017-13016": {
+  "description": "The ISO ES-IS parser in tcpdump before 4.9.2 has a buffer over-read in print-isoclns.c:esis_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:01.827",
+  "cvss": 9.8
+ },
+ "CVE-2017-13017": {
+  "description": "The DHCPv6 parser in tcpdump before 4.9.2 has a buffer over-read in print-dhcp6.c:dhcp6opt_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:01.857",
+  "cvss": 9.8
+ },
+ "CVE-2017-13018": {
+  "description": "The PGM parser in tcpdump before 4.9.2 has a buffer over-read in print-pgm.c:pgm_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:01.887",
+  "cvss": 9.8
+ },
+ "CVE-2017-13019": {
+  "description": "The PGM parser in tcpdump before 4.9.2 has a buffer over-read in print-pgm.c:pgm_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:01.937",
+  "cvss": 9.8
+ },
+ "CVE-2017-13020": {
+  "description": "The VTP parser in tcpdump before 4.9.2 has a buffer over-read in print-vtp.c:vtp_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:01.967",
+  "cvss": 9.8
+ },
+ "CVE-2017-13021": {
+  "description": "The ICMPv6 parser in tcpdump before 4.9.2 has a buffer over-read in print-icmp6.c:icmp6_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:01.997",
+  "cvss": 9.8
+ },
+ "CVE-2017-13022": {
+  "description": "The IP parser in tcpdump before 4.9.2 has a buffer over-read in print-ip.c:ip_printroute().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:02.030",
+  "cvss": 9.8
+ },
+ "CVE-2017-13023": {
+  "description": "The IPv6 mobility parser in tcpdump before 4.9.2 has a buffer over-read in print-mobility.c:mobility_opt_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:02.077",
+  "cvss": 9.8
+ },
+ "CVE-2017-13025": {
+  "description": "The IPv6 mobility parser in tcpdump before 4.9.2 has a buffer over-read in print-mobility.c:mobility_opt_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:02.187",
+  "cvss": 9.8
+ },
+ "CVE-2017-13026": {
+  "description": "The ISO IS-IS parser in tcpdump before 4.9.2 has a buffer over-read in print-isoclns.c, several functions.",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:02.217",
+  "cvss": 9.8
+ },
+ "CVE-2017-13027": {
+  "description": "The LLDP parser in tcpdump before 4.9.2 has a buffer over-read in print-lldp.c:lldp_mgmt_addr_tlv_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:02.247",
+  "cvss": 9.8
+ },
+ "CVE-2017-13028": {
+  "description": "The BOOTP parser in tcpdump before 4.9.2 has a buffer over-read in print-bootp.c:bootp_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:02.280",
+  "cvss": 9.8
+ },
+ "CVE-2017-13029": {
+  "description": "The PPP parser in tcpdump before 4.9.2 has a buffer over-read in print-ppp.c:print_ccp_config_options().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:02.327",
+  "cvss": 9.8
+ },
+ "CVE-2017-13030": {
+  "description": "The PIM parser in tcpdump before 4.9.2 has a buffer over-read in print-pim.c, several functions.",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:02.357",
+  "cvss": 9.8
+ },
+ "CVE-2017-13031": {
+  "description": "The IPv6 fragmentation header parser in tcpdump before 4.9.2 has a buffer over-read in print-frag6.c:frag6_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:02.387",
+  "cvss": 9.8
+ },
+ "CVE-2017-13032": {
+  "description": "The RADIUS parser in tcpdump before 4.9.2 has a buffer over-read in print-radius.c:print_attr_string().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:02.437",
+  "cvss": 9.8
+ },
+ "CVE-2017-13033": {
+  "description": "The VTP parser in tcpdump before 4.9.2 has a buffer over-read in print-vtp.c:vtp_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:02.467",
+  "cvss": 9.8
+ },
+ "CVE-2017-13034": {
+  "description": "The PGM parser in tcpdump before 4.9.2 has a buffer over-read in print-pgm.c:pgm_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:02.497",
+  "cvss": 9.8
+ },
+ "CVE-2017-13035": {
+  "description": "The ISO IS-IS parser in tcpdump before 4.9.2 has a buffer over-read in print-isoclns.c:isis_print_id().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:02.547",
+  "cvss": 9.8
+ },
+ "CVE-2017-13036": {
+  "description": "The OSPFv3 parser in tcpdump before 4.9.2 has a buffer over-read in print-ospf6.c:ospf6_decode_v3().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:02.577",
+  "cvss": 9.8
+ },
+ "CVE-2017-13037": {
+  "description": "The IP parser in tcpdump before 4.9.2 has a buffer over-read in print-ip.c:ip_printts().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:02.607",
+  "cvss": 9.8
+ },
+ "CVE-2017-13038": {
+  "description": "The PPP parser in tcpdump before 4.9.2 has a buffer over-read in print-ppp.c:handle_mlppp().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:02.637",
+  "cvss": 9.8
+ },
+ "CVE-2017-13039": {
+  "description": "The ISAKMP parser in tcpdump before 4.9.2 has a buffer over-read in print-isakmp.c, several functions.",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:02.687",
+  "cvss": 9.8
+ },
+ "CVE-2017-13040": {
+  "description": "The MPTCP parser in tcpdump before 4.9.2 has a buffer over-read in print-mptcp.c, several functions.",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:02.717",
+  "cvss": 9.8
+ },
+ "CVE-2017-13041": {
+  "description": "The ICMPv6 parser in tcpdump before 4.9.2 has a buffer over-read in print-icmp6.c:icmp6_nodeinfo_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:02.747",
+  "cvss": 9.8
+ },
+ "CVE-2017-13042": {
+  "description": "The HNCP parser in tcpdump before 4.9.2 has a buffer over-read in print-hncp.c:dhcpv6_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:02.780",
+  "cvss": 9.8
+ },
+ "CVE-2017-13043": {
+  "description": "The BGP parser in tcpdump before 4.9.2 has a buffer over-read in print-bgp.c:decode_multicast_vpn().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:02.810",
+  "cvss": 9.8
+ },
+ "CVE-2017-13044": {
+  "description": "The HNCP parser in tcpdump before 4.9.2 has a buffer over-read in print-hncp.c:dhcpv4_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:02.840",
+  "cvss": 9.8
+ },
+ "CVE-2017-13045": {
+  "description": "The VQP parser in tcpdump before 4.9.2 has a buffer over-read in print-vqp.c:vqp_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:02.887",
+  "cvss": 9.8
+ },
+ "CVE-2017-13046": {
+  "description": "The BGP parser in tcpdump before 4.9.2 has a buffer over-read in print-bgp.c:bgp_attr_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:02.920",
+  "cvss": 9.8
+ },
+ "CVE-2017-13047": {
+  "description": "The ISO ES-IS parser in tcpdump before 4.9.2 has a buffer over-read in print-isoclns.c:esis_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:02.950",
+  "cvss": 9.8
+ },
+ "CVE-2017-13048": {
+  "description": "The RSVP parser in tcpdump before 4.9.2 has a buffer over-read in print-rsvp.c:rsvp_obj_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:02.997",
+  "cvss": 9.8
+ },
+ "CVE-2017-13049": {
+  "description": "The Rx protocol parser in tcpdump before 4.9.2 has a buffer over-read in print-rx.c:ubik_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:03.030",
+  "cvss": 9.8
+ },
+ "CVE-2017-13050": {
+  "description": "The RPKI-Router parser in tcpdump before 4.9.2 has a buffer over-read in print-rpki-rtr.c:rpki_rtr_pdu_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:03.077",
+  "cvss": 9.8
+ },
+ "CVE-2017-13051": {
+  "description": "The RSVP parser in tcpdump before 4.9.2 has a buffer over-read in print-rsvp.c:rsvp_obj_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:03.123",
+  "cvss": 9.8
+ },
+ "CVE-2017-13052": {
+  "description": "The CFM parser in tcpdump before 4.9.2 has a buffer over-read in print-cfm.c:cfm_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:03.153",
+  "cvss": 9.8
+ },
+ "CVE-2017-13053": {
+  "description": "The BGP parser in tcpdump before 4.9.2 has a buffer over-read in print-bgp.c:decode_rt_routing_info().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:03.187",
+  "cvss": 9.8
+ },
+ "CVE-2017-13054": {
+  "description": "The LLDP parser in tcpdump before 4.9.2 has a buffer over-read in print-lldp.c:lldp_private_8023_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:03.217",
+  "cvss": 9.8
+ },
+ "CVE-2017-13055": {
+  "description": "The ISO IS-IS parser in tcpdump before 4.9.2 has a buffer over-read in print-isoclns.c:isis_print_is_reach_subtlv().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:03.247",
+  "cvss": 9.8
+ },
+ "CVE-2017-13688": {
+  "description": "The OLSR parser in tcpdump before 4.9.2 has a buffer over-read in print-olsr.c:olsr_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:03.340",
+  "cvss": 9.8
+ },
+ "CVE-2017-13689": {
+  "description": "The IKEv1 parser in tcpdump before 4.9.2 has a buffer over-read in print-isakmp.c:ikev1_id_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:03.373",
+  "cvss": 9.8
+ },
+ "CVE-2017-13690": {
+  "description": "The IKEv2 parser in tcpdump before 4.9.2 has a buffer over-read in print-isakmp.c, several functions.",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2017-09-14T06:29:03.403",
+  "cvss": 9.8
+ },
+ "CVE-2017-5204": {
+  "description": "The IPv6 parser in tcpdump before 4.9.0 has a buffer overflow in print-ip6.c:ip6_print().",
+  "cwe": [
+   "CWE-119"
+  ],
+  "published": "2017-01-28T01:59:01.107",
+  "cvss": 9.8
+ },
+ "CVE-2017-5341": {
+  "description": "The OTV parser in tcpdump before 4.9.0 has a buffer overflow in print-otv.c:otv_print().",
+  "cwe": [
+   "CWE-119"
+  ],
+  "published": "2017-01-28T01:59:01.170",
+  "cvss": 9.8
+ },
+ "CVE-2017-5342": {
+  "description": "In tcpdump before 4.9.0, a bug in multiple protocol parsers (Geneve, GRE, NSH, OTV, VXLAN and VXLAN GPE) could cause a buffer overflow in print-ether.c:ether_print().",
+  "cwe": [
+   "CWE-119"
+  ],
+  "published": "2017-01-28T01:59:01.203",
+  "cvss": 9.8
+ },
+ "CVE-2017-5482": {
+  "description": "The Q.933 parser in tcpdump before 4.9.0 has a buffer overflow in print-fr.c:q933_print(), a different vulnerability than CVE-2016-8575.",
+  "cwe": [
+   "CWE-119"
+  ],
+  "published": "2017-01-28T01:59:01.233",
+  "cvss": 9.8
+ },
+ "CVE-2017-5483": {
+  "description": "The SNMP parser in tcpdump before 4.9.0 has a buffer overflow in print-snmp.c:asn1_parse().",
+  "cwe": [
+   "CWE-119"
+  ],
+  "published": "2017-01-28T01:59:01.263",
+  "cvss": 9.8
+ },
+ "CVE-2017-5484": {
+  "description": "The ATM parser in tcpdump before 4.9.0 has a buffer overflow in print-atm.c:sig_print().",
+  "cwe": [
+   "CWE-119"
+  ],
+  "published": "2017-01-28T01:59:01.297",
+  "cvss": 9.8
+ },
+ "CVE-2018-14461": {
+  "description": "The LDP parser in tcpdump before 4.9.3 has a buffer over-read in print-ldp.c:ldp_tlv_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2019-10-03T16:15:11.413",
+  "cvss": 7.5
+ },
+ "CVE-2018-14462": {
+  "description": "The ICMP parser in tcpdump before 4.9.3 has a buffer over-read in print-icmp.c:icmp_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2019-10-03T16:15:11.490",
+  "cvss": 7.5
+ },
+ "CVE-2018-14463": {
+  "description": "The VRRP parser in tcpdump before 4.9.3 has a buffer over-read in print-vrrp.c:vrrp_print() for VRRP version 2, a different vulnerability than CVE-2019-15167.",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2019-10-03T16:15:11.570",
+  "cvss": 7.5
+ },
+ "CVE-2018-14464": {
+  "description": "The LMP parser in tcpdump before 4.9.3 has a buffer over-read in print-lmp.c:lmp_print_data_link_subobjs().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2019-10-03T16:15:11.633",
+  "cvss": 7.5
+ },
+ "CVE-2018-14465": {
+  "description": "The RSVP parser in tcpdump before 4.9.3 has a buffer over-read in print-rsvp.c:rsvp_obj_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2019-10-03T16:15:11.710",
+  "cvss": 7.5
+ },
+ "CVE-2018-14466": {
+  "description": "The Rx parser in tcpdump before 4.9.3 has a buffer over-read in print-rx.c:rx_cache_find() and rx_cache_insert().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2019-10-03T16:15:11.787",
+  "cvss": 7.5
+ },
+ "CVE-2018-14467": {
+  "description": "The BGP parser in tcpdump before 4.9.3 has a buffer over-read in print-bgp.c:bgp_capabilities_print() (BGP_CAPCODE_MP).",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2019-10-03T16:15:11.867",
+  "cvss": 7.5
+ },
+ "CVE-2018-14468": {
+  "description": "The FRF.16 parser in tcpdump before 4.9.3 has a buffer over-read in print-fr.c:mfr_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2019-10-03T16:15:11.930",
+  "cvss": 7.5
+ },
+ "CVE-2018-14469": {
+  "description": "The IKEv1 parser in tcpdump before 4.9.3 has a buffer over-read in print-isakmp.c:ikev1_n_print().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2019-10-03T16:15:11.990",
+  "cvss": 7.5
+ },
+ "CVE-2018-14470": {
+  "description": "The Babel parser in tcpdump before 4.9.3 has a buffer over-read in print-babel.c:babel_print_v2().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2019-10-03T16:15:12.070",
+  "cvss": 7.5
+ },
+ "CVE-2018-14880": {
+  "description": "The OSPFv3 parser in tcpdump before 4.9.3 has a buffer over-read in print-ospf6.c:ospf6_print_lshdr().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2019-10-03T16:15:12.210",
+  "cvss": 7.5
+ },
+ "CVE-2018-14881": {
+  "description": "The BGP parser in tcpdump before 4.9.3 has a buffer over-read in print-bgp.c:bgp_capabilities_print() (BGP_CAPCODE_RESTART).",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2019-10-03T16:15:12.257",
+  "cvss": 7.5
+ },
+ "CVE-2018-14882": {
+  "description": "The ICMPv6 parser in tcpdump before 4.9.3 has a buffer over-read in print-icmp6.c.",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2019-10-03T16:15:12.337",
+  "cvss": 7.5
+ },
+ "CVE-2018-16227": {
+  "description": "The IEEE 802.11 parser in tcpdump before 4.9.3 has a buffer over-read in print-802_11.c for the Mesh Flags subfield.",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2019-10-03T16:15:12.383",
+  "cvss": 7.5
+ },
+ "CVE-2018-16229": {
+  "description": "The DCCP parser in tcpdump before 4.9.3 has a buffer over-read in print-dccp.c:dccp_print_option().",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2019-10-03T16:15:12.490",
+  "cvss": 7.5
+ },
+ "CVE-2018-16230": {
+  "description": "The BGP parser in tcpdump before 4.9.3 has a buffer over-read in print-bgp.c:bgp_attr_print() (MP_REACH_NLRI).",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2019-10-03T16:15:12.570",
+  "cvss": 7.5
+ },
+ "CVE-2019-15167": {
+  "description": "The VRRP parser in tcpdump before 4.9.3 has a buffer over-read in print-vrrp.c:vrrp_print() for VRRP version 3, a different vulnerability than CVE-2018-14463.",
+  "cwe": [
+   "CWE-125"
+  ],
+  "published": "2022-08-27T06:15:07.657",
+  "cvss": 9.1
+ }
+}
