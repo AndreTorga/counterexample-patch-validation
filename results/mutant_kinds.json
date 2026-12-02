@@ -1,0 +1,2117 @@
+{
+ "CVE-2016-7923|mut:DG0": {
+  "kind": "VALUE",
+  "backed": false,
+  "text": "if (*a != 0) return (1);"
+ },
+ "CVE-2016-7923|mut:BW1": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "len > 0"
+ },
+ "CVE-2016-7923|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "if (isnonzero((const u_char *)THA(ap), HRD_LEN(ap)))"
+ },
+ "CVE-2016-7923|mut:RH3": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "static int isnonzero(const u_char *a, size_t len) { while (len > 0) { if (*a != 0) return (1); a++; len--; } return (0); }"
+ },
+ "CVE-2016-7924|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(*(p + OAM_CELLTYPE_FUNCTYPE_LEN + OAM_FUNCTION_SPECIFIC_LEN), 2);"
+ },
+ "CVE-2016-7924|mut:BW1": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(*(p + OAM_CELLTYPE_FUNCTYPE_LEN + OAM_FUNCTION_SPECIFIC_LEN), 2);"
+ },
+ "CVE-2016-7924|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "void"
+ },
+ "CVE-2016-7924|mut:DG3": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK(*oam_ptr.oam_fm_loopback);"
+ },
+ "CVE-2016-7924|mut:RH4": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "return;"
+ },
+ "CVE-2016-7924|mut:DG5": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK(*oam_ptr.oam_fm_ais_rdi);"
+ },
+ "CVE-2016-7925|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "if (caplen < 1 || length < 1) { ND_PRINT((ndo, \"%s\", tstr)); return (caplen + SLIP_HDRLEN); }"
+ },
+ "CVE-2016-7925|mut:BW1": {
+  "kind": "CLAIMED",
+  "backed": true,
+  "text": "length < 1"
+ },
+ "CVE-2016-7925|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "caplen -= SLIP_HDRLEN;"
+ },
+ "CVE-2016-7925|mut:DD3": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "caplen < 1 ||"
+ },
+ "CVE-2016-7925|mut:BW4": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "caplen < 1"
+ },
+ "CVE-2016-7925|mut:RH5": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": " if (caplen < 1 || length < 1) { ND_PRINT((ndo, \"%s\", tstr)); return (caplen + SLIP_HDRLEN); }"
+ },
+ "CVE-2016-7926|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "if (length == 0 || caplen == 0) { ND_PRINT((ndo, \" [|osi]\")); return (1); }"
+ },
+ "CVE-2016-7926|mut:DD1": {
+  "kind": "CLAIMED",
+  "backed": true,
+  "text": "length == 0 ||"
+ },
+ "CVE-2016-7926|mut:DD2": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "|| caplen == 0"
+ },
+ "CVE-2016-7927|mut:RH0": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "(const u_char*)(last_presentp + 1) <= p + len && IS_EXTENDED(last_presentp);"
+ },
+ "CVE-2016-7927|mut:RH1": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "if ((const u_char*)(last_presentp + 1) > p + len) {"
+ },
+ "CVE-2016-7927|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "/* * If we don't have the entire radiotap header, just give up. */"
+ },
+ "CVE-2016-7928|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK(ipcomp->comp_cpi);"
+ },
+ "CVE-2016-7928|mut:RH1": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "#endif"
+ },
+ "CVE-2016-7928|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "trunc: ND_PRINT((ndo, \"[|IPCOMP]\")); #if defined(HAVE_LIBZ) && defined(HAVE_ZLIB_H)"
+ },
+ "CVE-2016-7928|mut:RH3": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": ""
+ },
+ "CVE-2016-7928|mut:RH4": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": ""
+ },
+ "CVE-2016-7929|mut:DG0": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "if (tlv_len+JUNIPER_EXT_TLV_OVERHEAD > jnx_ext_len) goto trunc;"
+ },
+ "CVE-2016-7929|mut:RH1": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "#define JUNIPER_EXT_TLV_OVERHEAD 2U"
+ },
+ "CVE-2016-7929|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "/* sanity checks */"
+ },
+ "CVE-2016-7930|mut:BW0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "caplen < 2"
+ },
+ "CVE-2016-7930|mut:DD1": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "caplen < 2 ||"
+ },
+ "CVE-2016-7930|mut:BW2": {
+  "kind": "CLAIMED",
+  "backed": true,
+  "text": "length < 2"
+ },
+ "CVE-2016-7930|mut:DD3": {
+  "kind": "CLAIMED",
+  "backed": true,
+  "text": "|| length < 2"
+ },
+ "CVE-2016-7930|mut:BW4": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "caplen > 0"
+ },
+ "CVE-2016-7931|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK(*p);"
+ },
+ "CVE-2016-7931|mut:BW1": {
+  "kind": "CLAIMED",
+  "backed": true,
+  "text": "length < 1"
+ },
+ "CVE-2016-7931|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "length -= sizeof(label_entry);"
+ },
+ "CVE-2016-7931|mut:DG3": {
+  "kind": "CLAIMED",
+  "backed": true,
+  "text": "if (length < 1) { /* nothing to print */ return; }"
+ },
+ "CVE-2016-7931|mut:RH4": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "ND_TCHECK(*p); if (length < 1) { /* nothing to print */ return; }"
+ },
+ "CVE-2016-7931|mut:DG5": {
+  "kind": "CLAIMED",
+  "backed": true,
+  "text": "if (length < sizeof(label_entry)) { ND_PRINT((ndo, \"[|MPLS], length %u\", length)); return; }"
+ },
+ "CVE-2016-7932|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "if (!ND_TTEST2(bp[0], len)) { /* We don't have all the data. */ return (UNVERIFIED); }"
+ },
+ "CVE-2016-7932|mut:BW1": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "if (!ND_TTEST2(bp[0], len)) {"
+ },
+ "CVE-2016-7932|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "pimv2_check_checksum(netdissect_options *ndo, const u_char *bp, const u_char *bp2, u_int len)"
+ },
+ "CVE-2016-7933|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "if (caplen < 4) { ND_PRINT((ndo, \"[|ppp]\")); return (caplen); }"
+ },
+ "CVE-2016-7933|mut:BW1": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "caplen < 4"
+ },
+ "CVE-2016-7934|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK_16BITS(&up->uh_ulen);"
+ },
+ "CVE-2016-7934|mut:BW1": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(*ip, 4);"
+ },
+ "CVE-2016-7934|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "return;  trunc: ND_PRINT((ndo, \"%s\", udp_tstr));"
+ },
+ "CVE-2016-7934|mut:DG3": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK(*rr);"
+ },
+ "CVE-2016-7934|mut:BW4": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(*ip, 4);"
+ },
+ "CVE-2016-7934|mut:RH5": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": " trunc: ND_PRINT((ndo, \"%s\", rtp_tstr));"
+ },
+ "CVE-2016-7939|mut:DG0": {
+  "kind": "CLAIMED",
+  "backed": true,
+  "text": "if (len < 2) goto trunc;"
+ },
+ "CVE-2016-7939|mut:BW1": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(*bp, 4);"
+ },
+ "CVE-2016-7939|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "int ret; "
+ },
+ "CVE-2016-7939|mut:DG3": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(*bp, 2);"
+ },
+ "CVE-2016-7939|mut:BW4": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "if (!ND_TTEST2(*bp, sizeof(struct in_addr)))"
+ },
+ "CVE-2016-7939|mut:RH5": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "static int gre_sre_print(netdissect_options *, uint16_t, uint8_t, uint8_t, const u_char *, u_int); static int gre_sre_ip_print(netdissect_options *, uint8_t, uint8_t, const u_char *, u_int); static int gre_sre_asn_print(netdissect_options *, uint8_t, uint8_t, const u_char *, u_int);"
+ },
+ "CVE-2016-7940|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "if (!ND_TTEST_32BITS(ptr + offset + SPB_BPDU_AGREEMENT_DIGEST_OFFSET+16)) return 0;"
+ },
+ "CVE-2016-7940|mut:BW1": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(*(ptr + offset), MST_BPDU_MSTI_LENGTH);"
+ },
+ "CVE-2016-7940|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "return 1;"
+ },
+ "CVE-2016-7940|mut:DG3": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK(stp_bpdu->port_id);"
+ },
+ "CVE-2016-7940|mut:RH4": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "return 1;"
+ },
+ "CVE-2016-7940|mut:DG5": {
+  "kind": "CLAIMED",
+  "backed": true,
+  "text": "if (!stp_print_mstp_bpdu(ndo, stp_bpdu, length)) goto trunc;"
+ },
+ "CVE-2016-7973|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "if (!ND_TTEST2(*bp, ddpSize)) { ND_PRINT((ndo, \" [|ddp]\")); return (0); /* cut short by the snapshot length */ }"
+ },
+ "CVE-2016-7973|mut:BW1": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "if (!ND_TTEST2(*bp, ddpSize)) {"
+ },
+ "CVE-2016-7973|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "u_int hdrlen;  hdrlen = llap_print(ndo, p, h->caplen); if (hdrlen == 0) { /* Cut short by the snapshot length. */ return (h->caplen); } return (hdrlen);"
+ },
+ "CVE-2016-7973|mut:DG3": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "if (hdrlen == 0) { /* Cut short by the snapshot length. */ return (h->caplen); }"
+ },
+ "CVE-2016-7973|mut:BW4": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "if (!ND_TTEST2(*bp, sizeof(*lp))) {"
+ },
+ "CVE-2016-7973|mut:DG5": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "if (!ND_TTEST2(*bp, ddpSize)) { ND_PRINT((ndo, \" [|ddp]\")); return; }"
+ },
+ "CVE-2016-7974|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK(*bp);"
+ },
+ "CVE-2016-7974|mut:BW1": {
+  "kind": "CLAIMED",
+  "backed": true,
+  "text": "length < 1"
+ },
+ "CVE-2016-7974|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "break; case 0x60:"
+ },
+ "CVE-2016-7974|mut:RH3": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "if (length < 1) {"
+ },
+ "CVE-2016-7974|mut:RH4": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "break;"
+ },
+ "CVE-2016-7974|mut:RH5": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "ND_PRINT((ndo, \"unknown ip %d\", (*bp & 0xF0) >> 4)); break;"
+ },
+ "CVE-2016-7983|mut:DG0": {
+  "kind": "CLAIMED",
+  "backed": true,
+  "text": "if (length == 0) goto trunc; /* no error message */"
+ },
+ "CVE-2016-7983|mut:BW1": {
+  "kind": "VALUE",
+  "backed": false,
+  "text": "s >= ep"
+ },
+ "CVE-2016-7983|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "if (ui == 0)"
+ },
+ "CVE-2016-7983|mut:DD3": {
+  "kind": "VALUE",
+  "backed": false,
+  "text": "|| (ep != NULL && s >= ep)"
+ },
+ "CVE-2016-7983|mut:DG4": {
+  "kind": "VALUE",
+  "backed": false,
+  "text": "if (c == '\\0') { /* End of string */ break; }"
+ },
+ "CVE-2016-7983|mut:BW5": {
+  "kind": "CLAIMED",
+  "backed": true,
+  "text": "length < 2"
+ },
+ "CVE-2016-7985|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK(*(cp + RRCP_PROTO_OFFSET));"
+ },
+ "CVE-2016-7985|mut:BW1": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "if (!ND_TTEST2(*bp, GEONET_ADDR_LEN))"
+ },
+ "CVE-2016-7985|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "return;  trunc: ND_PRINT((ndo, \"[|calm fast]\")); return;"
+ },
+ "CVE-2016-7985|mut:DD3": {
+  "kind": "VALUE",
+  "backed": true,
+  "text": "src != NULL &&"
+ },
+ "CVE-2016-7985|mut:DG4": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(*bp, 8);"
+ },
+ "CVE-2016-7985|mut:BW5": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(*(cp + RRCP_REG_ADDR_OFFSET), 6);"
+ },
+ "CVE-2016-7992|mut:DG0": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "if (cmplen == 0) { ND_PRINT((ndo, \"[|cip]\")); return 0; }"
+ },
+ "CVE-2016-7992|mut:BW1": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "cmplen > caplen"
+ },
+ "CVE-2016-7992|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "ND_PRINT((ndo, \"%u: \", length));"
+ },
+ "CVE-2016-7992|mut:BW3": {
+  "kind": "CLAIMED",
+  "backed": true,
+  "text": "cmplen > length"
+ },
+ "CVE-2016-7992|mut:RH4": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": ""
+ },
+ "CVE-2016-7992|mut:RH5": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "cmplen = sizeof(rfcllc); if (cmplen > caplen) cmplen = caplen; if (cmplen > length) cmplen = length;"
+ },
+ "CVE-2017-11541|mut:BW0": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "idx < maxlen"
+ },
+ "CVE-2017-11541|mut:DD1": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "idx < maxlen &&"
+ },
+ "CVE-2017-11541|mut:DD2": {
+  "kind": "VALUE",
+  "backed": false,
+  "text": "&& *s"
+ },
+ "CVE-2017-11543|mut:DG0": {
+  "kind": "VALUE",
+  "backed": false,
+  "text": "if (dir == -1) { /* Direction is bogus, don't use it */ return; }"
+ },
+ "CVE-2017-11543|mut:RH1": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "ND_PRINT((ndo, \"utcp %d: \", lastconn)); if (dir == -1) { /* Direction is bogus, don't use it */ return; }"
+ },
+ "CVE-2017-11543|mut:DG2": {
+  "kind": "VALUE",
+  "backed": false,
+  "text": "if (dir == -1) { /* Direction is bogus, don't use it */ return; }"
+ },
+ "CVE-2017-11543|mut:RH3": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "case SLIPDIR_IN: ND_PRINT((ndo, \"I \")); break;  case SLIPDIR_OUT: ND_PRINT((ndo, \"O \")); break;  default: ND_PRINT((ndo, \"Invalid direction %d \", dir)); dir = -1; break; }"
+ },
+ "CVE-2017-11543|mut:RH4": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "switch (dir) {"
+ },
+ "CVE-2017-11543|mut:RH5": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": ""
+ },
+ "CVE-2017-12893|mut:BW0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(*s, 1);"
+ },
+ "CVE-2017-12894|mut:DG0": {
+  "kind": "VALUE",
+  "backed": false,
+  "text": "if (tp->bs_name) return (tp->bs_name);"
+ },
+ "CVE-2017-12894|mut:RH1": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "return (tp->bs_name);"
+ },
+ "CVE-2017-12894|mut:DG2": {
+  "kind": "VALUE",
+  "backed": false,
+  "text": "if (tp->bs_name) return (tp->bs_name);"
+ },
+ "CVE-2017-12894|mut:RH3": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "size_t e_namelen; /* for bytestringtable */"
+ },
+ "CVE-2017-12894|mut:RH4": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "register struct bsnamemem *tp;"
+ },
+ "CVE-2017-12894|mut:RH5": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "if (tp->bs_name) return (tp->bs_name);"
+ },
+ "CVE-2017-12895|mut:BW0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "if (ND_TTEST2(ext_dp->icmp_ext_version_res, hlen)) {"
+ },
+ "CVE-2017-12895|mut:RH1": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "if (!ext_dp->icmp_length && ND_TTEST2(ext_dp->icmp_ext_version_res, plen - ICMP_EXTD_MINLEN)) {"
+ },
+ "CVE-2017-12895|mut:BW2": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TTEST2(ext_dp->icmp_ext_version_res, plen - ICMP_EXTD_MINLEN)) {"
+ },
+ "CVE-2017-12895|mut:RH3": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "if (ND_TTEST2(ext_dp->icmp_ext_version_res, hlen)) { vec[0].ptr = (const uint8_t *)(const void *)&ext_dp->icmp_ext_version_res; vec[0].len = hlen; ND_PRINT((ndo, \", checksum 0x%04x (%scorrect), length %u\", EXTRACT_16BITS(ext_dp->icmp_ext_checksum), in_cksum(vec, 1) ? \"in\" : \"\", hlen)); }"
+ },
+ "CVE-2017-12897|mut:BW0": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "length > 1"
+ },
+ "CVE-2017-12897|mut:RH1": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "isoclns_print(ndo, p, l2info.length);"
+ },
+ "CVE-2017-12897|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "print_unknown_data(ndo, p, \"\\n\\t\", length);"
+ },
+ "CVE-2017-12897|mut:RH3": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "isoclns_print(ndo, p, l2info.length);"
+ },
+ "CVE-2017-12897|mut:RH4": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "print_unknown_data(ndo, p, \"\\n\\t\", length);"
+ },
+ "CVE-2017-12897|mut:RH5": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "isoclns_print(ndo, p + 1, l2info.length - 1);"
+ },
+ "CVE-2017-12899|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK(rhp->rh_short.sh_flags);"
+ },
+ "CVE-2017-12899|mut:RH1": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "/* Our caller has already checked for mflags */"
+ },
+ "CVE-2017-12901|mut:DG0": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "if (tlv_tlen < sizeof(*tlv_ptr.eigrp_tlv_sw_version)) { ND_PRINT((ndo, \" (too short, < %u)\", (u_int) (sizeof(struct eigrp_tlv_header) + sizeof(*tlv_ptr.eigrp_tlv_sw_version)))); break; }"
+ },
+ "CVE-2017-12901|mut:RH1": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "* RFC 7868"
+ },
+ "CVE-2017-12901|mut:DG2": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "if (eigrp_tlv_len < sizeof(struct eigrp_tlv_header)) { ND_PRINT((ndo, \" (too short, < %u)\", (u_int) sizeof(struct eigrp_tlv_header))); break; }"
+ },
+ "CVE-2017-12901|mut:DG3": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "if (len < sizeof(struct eigrp_common_header)) { ND_PRINT((ndo, \"EIGRP %s, length: %u (too short, < %u)\", tok2str(eigrp_opcode_values, \"unknown (%u)\",eigrp_com_header->opcode), len, (u_int) sizeof(struct eigrp_common_header))); return; }"
+ },
+ "CVE-2017-12901|mut:DG4": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "if (tlv_tlen < sizeof(*tlv_ptr.eigrp_tlv_at_int)) { ND_PRINT((ndo, \" (too short, < %u)\", (u_int) (sizeof(struct eigrp_tlv_header) + sizeof(*tlv_ptr.eigrp_tlv_at_int)))); break; }"
+ },
+ "CVE-2017-12901|mut:DG5": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "if (tlv_tlen < sizeof(*tlv_ptr.eigrp_tlv_ip_int)) { ND_PRINT((ndo, \" (too short, < %u)\", (u_int) (sizeof(struct eigrp_tlv_header) + sizeof(*tlv_ptr.eigrp_tlv_ip_int)))); break; }"
+ },
+ "CVE-2017-12985|mut:DG0": {
+  "kind": "CLAIMED",
+  "backed": true,
+  "text": "if (len < (u_int)advance) goto trunc;"
+ },
+ "CVE-2017-12985|mut:DG1": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK(*cp);"
+ },
+ "CVE-2017-12985|mut:DG2": {
+  "kind": "VALUE",
+  "backed": true,
+  "text": "if (advance < 0) return;"
+ },
+ "CVE-2017-12985|mut:DG3": {
+  "kind": "VALUE",
+  "backed": true,
+  "text": "if (advance < 0) return;"
+ },
+ "CVE-2017-12985|mut:DG4": {
+  "kind": "VALUE",
+  "backed": false,
+  "text": "if (advance < 0) return;"
+ },
+ "CVE-2017-12985|mut:DG5": {
+  "kind": "VALUE",
+  "backed": false,
+  "text": "if (advance < 0) return;"
+ },
+ "CVE-2017-12990|mut:DG0": {
+  "kind": "VALUE",
+  "backed": false,
+  "text": "if (!rawprint(ndo, (const uint8_t *)(cp), ep - cp)) goto trunc;"
+ },
+ "CVE-2017-12990|mut:BW1": {
+  "kind": "VALUE",
+  "backed": false,
+  "text": "ndo->ndo_vflag > 1"
+ },
+ "CVE-2017-12990|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "ND_PRINT((ndo,\")\"));"
+ },
+ "CVE-2017-12990|mut:DD3": {
+  "kind": "VALUE",
+  "backed": false,
+  "text": "|| (showsomedata && ep-cp < 30)"
+ },
+ "CVE-2017-12990|mut:DG4": {
+  "kind": "VALUE",
+  "backed": false,
+  "text": "if (!ike_show_somedata(ndo, authdata, ep)) goto trunc;"
+ },
+ "CVE-2017-12990|mut:BW5": {
+  "kind": "VALUE",
+  "backed": false,
+  "text": "ndo->ndo_vflag > 3"
+ },
+ "CVE-2017-12992|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK(rp->rip6_nets);"
+ },
+ "CVE-2017-12992|mut:RH1": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "if (j * sizeof(*ni) != length_left) ND_PRINT((ndo, \" ripng-req %u[%u]:\", j, length));"
+ },
+ "CVE-2017-12992|mut:DG2": {
+  "kind": "VALUE",
+  "backed": false,
+  "text": "if (length_left != 0) goto trunc;"
+ },
+ "CVE-2017-12992|mut:RH3": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "if (length_left != 0) goto trunc;"
+ },
+ "CVE-2017-12992|mut:DG4": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK(rp->rip6_vers);"
+ },
+ "CVE-2017-12992|mut:RH5": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "return;  trunc: ND_PRINT((ndo, \"[|ripng]\")); return;"
+ },
+ "CVE-2017-12993|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(p[0], 2);"
+ },
+ "CVE-2017-12993|mut:BW1": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(p[0], 3);"
+ },
+ "CVE-2017-12993|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": " trunc: ND_PRINT((ndo, \"[|juniper_atm2]\")); return l2info.header_len;"
+ },
+ "CVE-2017-12993|mut:DG3": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK(*sh);"
+ },
+ "CVE-2017-12993|mut:BW4": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(p[0], 2);"
+ },
+ "CVE-2017-12993|mut:RH5": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": " trunc: ND_PRINT((ndo, \"[|juniper_services]\")); return l2info.header_len;"
+ },
+ "CVE-2017-12994|mut:DG0": {
+  "kind": "CLAIMED",
+  "backed": true,
+  "text": "if (length < 8) goto trunc;"
+ },
+ "CVE-2017-12994|mut:BW1": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(tptr[0], 3);"
+ },
+ "CVE-2017-12994|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": ""
+ },
+ "CVE-2017-12994|mut:DG3": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "if (length < 3) goto trunc;"
+ },
+ "CVE-2017-12994|mut:BW4": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(tptr[3], length);"
+ },
+ "CVE-2017-12994|mut:RH5": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "ND_TCHECK2(tptr[0], 3); "
+ },
+ "CVE-2017-12996|mut:RH0": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "if (olen != 4) { ND_PRINT((ndo, \"ERROR: Option Length != 4 Bytes (%u)\", olen)); } else { ND_PRINT((ndo, \"0x%08x\", EXTRACT_32BITS(bp))); }"
+ },
+ "CVE-2017-12996|mut:RH1": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "if (olen != 2) { ND_PRINT((ndo, \"ERROR: Option Length != 2 Bytes (%u)\", olen)); } else { unsigned_relts_print(ndo, EXTRACT_16BITS(bp)); }"
+ },
+ "CVE-2017-12996|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "if (olen != 4) { ND_PRINT((ndo, \"ERROR: Option Length != 4 Bytes (%u)\", olen)); } else { ND_PRINT((ndo, \"v%d\", *bp)); if (*(bp+1) != 0) { ND_PRINT((ndo, \", interval \")); unsigned_relts_print(ndo, *(bp+1)); } if (EXTRACT_16BITS(bp+2) != 0) { ND_PRINT((ndo, \" ?0x%04x?\", EXTRACT_16BITS(bp+2))); }"
+ },
+ "CVE-2017-12997|mut:RH0": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "ND_PRINT((ndo, \"\\n\\t Priority: %u, RES: %u, Sel: %u, Protocol ID: %u\", tval >> 5, (tval >> 3) & 0x03, (tval & 0x07), EXTRACT_16BITS(tptr + i + 5)));"
+ },
+ "CVE-2017-12997|mut:RH1": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "u_int i;"
+ },
+ "CVE-2017-12999|mut:BW0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(*tptr, alen);"
+ },
+ "CVE-2017-13001|mut:BW0": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "stringlen > NFSX_V3FHMAX"
+ },
+ "CVE-2017-13001|mut:RH1": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "char temp[NFSX_V3FHMAX+1]; u_int stringlen;"
+ },
+ "CVE-2017-13001|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "stringlen = len; if (stringlen > NFSX_V3FHMAX) stringlen = NFSX_V3FHMAX; strncpy(temp, sfsname, stringlen); temp[stringlen] = '\\0';"
+ },
+ "CVE-2017-13002|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK(*ep);"
+ },
+ "CVE-2017-13002|mut:BW1": {
+  "kind": "CLAIMED",
+  "backed": true,
+  "text": "ep->length < 4"
+ },
+ "CVE-2017-13002|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "/* * RFC 3561 */"
+ },
+ "CVE-2017-13002|mut:DG3": {
+  "kind": "CLAIMED",
+  "backed": true,
+  "text": "if (ep->length < 4) { ND_PRINT((ndo, \"\\n\\text HELLO - bad length %u\", ep->length)); break; }"
+ },
+ "CVE-2017-13003|mut:DG0": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "if (obj_tlen != 4) { ND_PRINT((ndo, \" (not correct for object)\")); break; }"
+ },
+ "CVE-2017-13003|mut:BW1": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "obj_tlen < 12"
+ },
+ "CVE-2017-13003|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "while (offset+8 <= obj_tlen) {"
+ },
+ "CVE-2017-13003|mut:DD3": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "total_subobj_len > 0 &&"
+ },
+ "CVE-2017-13003|mut:DG4": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "if (obj_tlen != 4) { ND_PRINT((ndo, \" (not correct for object)\")); break; }"
+ },
+ "CVE-2017-13003|mut:BW5": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "obj_tlen < 36"
+ },
+ "CVE-2017-13005|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "if (!ND_TTEST(rp->rm_call.cb_vers)) return (0);"
+ },
+ "CVE-2017-13005|mut:DG1": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "if (!ND_TTEST(rp->rm_call.cb_proc)) return (0);"
+ },
+ "CVE-2017-13008|mut:RH0": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": ""
+ },
+ "CVE-2017-13008|mut:RH1": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": ""
+ },
+ "CVE-2017-13008|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "memcpy(tim.bitmap, p + offset, tim.length - 3);"
+ },
+ "CVE-2017-13008|mut:RH3": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": ""
+ },
+ "CVE-2017-13009|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK_16BITS(&bp[hlen]);"
+ },
+ "CVE-2017-13009|mut:BW1": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(bp[hlen], 16);"
+ },
+ "CVE-2017-13009|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "ND_TCHECK_16BITS(&bp[hlen]);"
+ },
+ "CVE-2017-13009|mut:DG3": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(bp[hlen], 16);"
+ },
+ "CVE-2017-13009|mut:RH4": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "ND_TCHECK2(bp[hlen], 16);"
+ },
+ "CVE-2017-13009|mut:DG5": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK_32BITS(&bp[hlen + 4]);"
+ },
+ "CVE-2017-13010|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "if (!ND_TTEST2(*str2, tl1)) { /* * We don't have tl1 bytes worth of captured data * for the string, so we can't check for this * string. */ return 0; }"
+ },
+ "CVE-2017-13010|mut:BW1": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "if (!ND_TTEST2(*str2, tl1)) {"
+ },
+ "CVE-2017-13010|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "else if (l_strnstart(ndo, \"END\", 4, (const char *)bp, length))"
+ },
+ "CVE-2017-13010|mut:RH3": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "else if (l_strnstart(ndo, \"RPY \", 4, (const char *)bp, length))"
+ },
+ "CVE-2017-13010|mut:RH4": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "else if (l_strnstart(ndo, \"ANS \", 4, (const char *)bp, length))"
+ },
+ "CVE-2017-13010|mut:RH5": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "else if (l_strnstart(ndo, \"ERR \", 4, (const char *)bp, length))"
+ },
+ "CVE-2017-13011|mut:DG0": {
+  "kind": "VALUE",
+  "backed": false,
+  "text": "if (string_size >= space_left) return (buf); /* we ran out of room */"
+ },
+ "CVE-2017-13011|mut:BW1": {
+  "kind": "VALUE",
+  "backed": false,
+  "text": "space_left <= 1"
+ },
+ "CVE-2017-13011|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "if (space_left <= 1) return (buf); /* only enough room left for NUL, if that */ string_size = strlcpy(bufp, sepstr, space_left); if (string_size >= space_left) return (buf); /* we ran out of room */ bufp += string_size; space_left -= string_size; if (space_left <= 1) return (buf); /* only enough roo"
+ },
+ "CVE-2017-13011|mut:DG3": {
+  "kind": "VALUE",
+  "backed": false,
+  "text": "if (space_left <= 1) return (buf); /* only enough room left for NUL, if that */"
+ },
+ "CVE-2017-13011|mut:BW4": {
+  "kind": "VALUE",
+  "backed": false,
+  "text": "string_size >= space_left"
+ },
+ "CVE-2017-13011|mut:RH5": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "static char buf[1024+1]; /* our string buffer */ char *bufp = buf; size_t space_left = sizeof(buf), string_size;"
+ },
+ "CVE-2017-13013|mut:BW0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "if (!ND_TTEST2(*TPA(ap), PROTO_LEN(ap))) {"
+ },
+ "CVE-2017-13013|mut:RH1": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "ND_PRINT((ndo, \"for \")); atmarp_spaddr_print(ndo, ap, pro);"
+ },
+ "CVE-2017-13013|mut:DD2": {
+  "kind": "VALUE",
+  "backed": false,
+  "text": "pro != ETHERTYPE_IP &&"
+ },
+ "CVE-2017-13013|mut:RH3": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "ND_PRINT((ndo, \" tell \")); atmarp_spaddr_print(ndo, ap, pro);"
+ },
+ "CVE-2017-13013|mut:DD4": {
+  "kind": "VALUE",
+  "backed": false,
+  "text": "&& pro != ETHERTYPE_TRAIL"
+ },
+ "CVE-2017-13013|mut:RH5": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "spaddr_print_ip(ndo, ap, pro); ND_PRINT((ndo, \" is-at %s\","
+ },
+ "CVE-2017-13014|mut:RH0": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "ND_PRINT((ndo, \"%s\", tstr));"
+ },
+ "CVE-2017-13014|mut:DD1": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "|| !ND_TTEST(*prep)"
+ },
+ "CVE-2017-13014|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "ND_PRINT((ndo, \"%s\", tstr));"
+ },
+ "CVE-2017-13014|mut:DD3": {
+  "kind": "CLAIMED",
+  "backed": true,
+  "text": "len < sizeof(*prep) ||"
+ },
+ "CVE-2017-13014|mut:RH4": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "ND_PRINT((ndo, \"%s\", tstr));"
+ },
+ "CVE-2017-13014|mut:RH5": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "ND_PRINT((ndo, \"%s\", tstr));"
+ },
+ "CVE-2017-13015|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK_8BITS(tptr);"
+ },
+ "CVE-2017-13015|mut:RH1": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "ND_TCHECK_8BITS(tptr + 5); if (subtype == EAP_TYPE_TTLS) ND_PRINT((ndo, \" TTLSv%u\", EAP_TTLS_VERSION(*(tptr + 5))));"
+ },
+ "CVE-2017-13015|mut:DG2": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK_8BITS(tptr+4);"
+ },
+ "CVE-2017-13015|mut:RH3": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": ""
+ },
+ "CVE-2017-13015|mut:DG4": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK_32BITS(tptr + 6);"
+ },
+ "CVE-2017-13015|mut:RH5": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "tok2str(eap_type_values, \"unknown\", subtype), subtype));"
+ },
+ "CVE-2017-13016|mut:RH0": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "if (snpal == 6) ND_PRINT((ndo, \"\\n\\t SNPA (length: %u): %s\", snpal, etheraddr_string(ndo, snpa)));"
+ },
+ "CVE-2017-13016|mut:RH1": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "ND_PRINT((ndo, \"\\n\\t SNPA (length: %u): %s\", snpal, linkaddr_string(ndo, snpa, LINKADDR_OTHER, snpal))); if (netal != 0) ND_PRINT((ndo, \"\\n\\t NET (length: %u) %s\", netal, isonsap_string(ndo, neta, netal)));"
+ },
+ "CVE-2017-13018|mut:BW0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "if (!ND_TTEST2(*bp, 2)) {"
+ },
+ "CVE-2017-13019|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(*bp, 4);"
+ },
+ "CVE-2017-13019|mut:BW1": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(*bp, 4);"
+ },
+ "CVE-2017-13019|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "#define PGM_OPT_CURR_TGSIZE_LEN (2+2+4) if (opt_len != PGM_OPT_CURR_TGSIZE_LEN) { ND_PRINT((ndo, \"[Bad OPT_CURR_TGSIZE option, length %u != %u]\", opt_len, PGM_OPT_CURR_TGSIZE_LEN));"
+ },
+ "CVE-2017-13019|mut:DG3": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "if (opt_len < PGM_OPT_PGMCC_DATA_FIXED_LEN) { ND_PRINT((ndo, \"[Bad OPT_PGMCC_DATA option, length %u < %u]\", opt_len, PGM_OPT_PGMCC_DATA_FIXED_LEN)); return; }"
+ },
+ "CVE-2017-13019|mut:BW4": {
+  "kind": "CLAIMED",
+  "backed": true,
+  "text": "opt_len < 4"
+ },
+ "CVE-2017-13019|mut:RH5": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "opts_len -= PGM_OPT_PGMCC_DATA_FIXED_LEN + sizeof(struct in_addr);"
+ },
+ "CVE-2017-13020|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK_32BITS(tptr);"
+ },
+ "CVE-2017-13020|mut:DG1": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK_8BITS(tptr);"
+ },
+ "CVE-2017-13022|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(cp[len], 4);"
+ },
+ "CVE-2017-13022|mut:BW1": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(cp[len], 4);"
+ },
+ "CVE-2017-13022|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "return (0);  trunc: return (-1);"
+ },
+ "CVE-2017-13022|mut:DG3": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK(cp[2]);"
+ },
+ "CVE-2017-13022|mut:RH4": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "if (ip_printroute(ndo, cp, option_len) == -1) goto trunc;"
+ },
+ "CVE-2017-13022|mut:DG5": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "if (ip_printroute(ndo, cp, option_len) == -1) goto trunc;"
+ },
+ "CVE-2017-13026|mut:DG0": {
+  "kind": "CLAIMED",
+  "backed": true,
+  "text": "if (len < stlv_len) goto trunc;"
+ },
+ "CVE-2017-13026|mut:BW1": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(*tptr, 2);"
+ },
+ "CVE-2017-13026|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "stlv_len = stlv_len - ISIS_SUBTLV_SPB_BVID_MIN_LEN;"
+ },
+ "CVE-2017-13026|mut:DG3": {
+  "kind": "CLAIMED",
+  "backed": true,
+  "text": "if (stlv_len < ISIS_SUBTLV_SPB_INSTANCE_MIN_LEN) goto trunc;"
+ },
+ "CVE-2017-13026|mut:BW4": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(*(tptr), stlv_len);"
+ },
+ "CVE-2017-13026|mut:RH5": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "stlv_len = stlv_len - ISIS_SUBTLV_SPB_INSTANCE_MIN_LEN;"
+ },
+ "CVE-2017-13027|mut:BW0": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "tlen < 1U + oid_len"
+ },
+ "CVE-2017-13029|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK_24BITS(p + 2);"
+ },
+ "CVE-2017-13029|mut:RH1": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "ND_TCHECK_16BITS(p+2);"
+ },
+ "CVE-2017-13029|mut:DG2": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK_16BITS(p+2);"
+ },
+ "CVE-2017-13029|mut:RH3": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "ND_TCHECK_24BITS(p + 2);"
+ },
+ "CVE-2017-13029|mut:DG4": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK_16BITS(p + 2);"
+ },
+ "CVE-2017-13029|mut:RH5": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "ND_TCHECK(p[3]);"
+ },
+ "CVE-2017-13030|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(bp[0], addr_len + 2);"
+ },
+ "CVE-2017-13030|mut:BW1": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(bp[0], olen);"
+ },
+ "CVE-2017-13030|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "if ((advance = pimv2_addr_print(ndo, bp, len, pimv2_group, pimv2_addr_len, 0)) < 0) goto trunc;"
+ },
+ "CVE-2017-13030|mut:DG3": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(*bp, PIMV2_REGISTER_FLAG_LEN);"
+ },
+ "CVE-2017-13030|mut:BW4": {
+  "kind": "CLAIMED",
+  "backed": true,
+  "text": "len < 8"
+ },
+ "CVE-2017-13030|mut:RH5": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": ""
+ },
+ "CVE-2017-13031|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK(*dp);"
+ },
+ "CVE-2017-13032|mut:DG0": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "if (length < 1) goto trunc;"
+ },
+ "CVE-2017-13032|mut:BW1": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "i < length"
+ },
+ "CVE-2017-13032|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "goto trunc;"
+ },
+ "CVE-2017-13032|mut:DD3": {
+  "kind": "VALUE",
+  "backed": false,
+  "text": "&& *data"
+ },
+ "CVE-2017-13032|mut:BW4": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "length < 1"
+ },
+ "CVE-2017-13032|mut:RH5": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "goto trunc;"
+ },
+ "CVE-2017-13033|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(*tptr, vtp_vlan->name_len);"
+ },
+ "CVE-2017-13033|mut:BW1": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(*tptr, 2);"
+ },
+ "CVE-2017-13033|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "case VTP_VLAN_BRIDGE_TYPE: ND_PRINT((ndo, \", %s (%u)\", tlv_value == 1 ? \"SRB\" : \"SRT\", tlv_value)); break;"
+ },
+ "CVE-2017-13033|mut:DG3": {
+  "kind": "CLAIMED",
+  "backed": true,
+  "text": "if (len < 2) goto trunc;"
+ },
+ "CVE-2017-13033|mut:BW4": {
+  "kind": "CLAIMED",
+  "backed": true,
+  "text": "len < 2"
+ },
+ "CVE-2017-13033|mut:RH5": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "/* * We assume the value is a 2-byte integer; the length is * in units of 16-bit words. */ if (tlv_len != 1) { ND_PRINT((ndo, \" (invalid TLV length %u != 1)\", tlv_len)); return; } else { tlv_value = EXTRACT_16BITS(tptr+2);"
+ },
+ "CVE-2017-13034|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK_16BITS(bp);"
+ },
+ "CVE-2017-13034|mut:RH1": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": ""
+ },
+ "CVE-2017-13034|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": ""
+ },
+ "CVE-2017-13034|mut:RH3": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "return;"
+ },
+ "CVE-2017-13035|mut:BW0": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "sysid_len > id_len"
+ },
+ "CVE-2017-13035|mut:RH1": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "sysid_len = SYSTEM_ID_LEN; if (sysid_len > id_len) sysid_len = id_len; for (i = 1; i <= sysid_len; i++) {"
+ },
+ "CVE-2017-13035|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "int sysid_len;"
+ },
+ "CVE-2017-13037|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK(cp[2]);"
+ },
+ "CVE-2017-13037|mut:BW1": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(cp[len], hoplen);"
+ },
+ "CVE-2017-13037|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "return (0);  trunc: return (-1);"
+ },
+ "CVE-2017-13037|mut:DG3": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK(cp[3]);"
+ },
+ "CVE-2017-13037|mut:RH4": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "static int"
+ },
+ "CVE-2017-13037|mut:DG5": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "if (ip_printts(ndo, cp, option_len) == -1) goto trunc;"
+ },
+ "CVE-2017-13038|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_PRINT((ndo, \"[|mlppp]\")); return; } if (!ND_TTEST_16BITS(p)) {"
+ },
+ "CVE-2017-13038|mut:BW1": {
+  "kind": "CLAIMED",
+  "backed": true,
+  "text": "length < 2"
+ },
+ "CVE-2017-13038|mut:DG2": {
+  "kind": "CLAIMED",
+  "backed": true,
+  "text": "if (length < 2) { ND_PRINT((ndo, \"[|mlppp]\")); return; }"
+ },
+ "CVE-2017-13039|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK_16BITS(&p[2]);"
+ },
+ "CVE-2017-13039|mut:RH1": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "else { if (!rawprint(ndo, (const uint8_t *)&p[2], 2)) { ND_PRINT((ndo,\")\")); goto trunc; } }"
+ },
+ "CVE-2017-13039|mut:DD2": {
+  "kind": "VALUE",
+  "backed": false,
+  "text": "&& nmap"
+ },
+ "CVE-2017-13039|mut:DG3": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK_16BITS(&p[0]);"
+ },
+ "CVE-2017-13039|mut:RH4": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "cp = ikev1_attrmap_print(ndo, cp, ep2, map, nmap);"
+ },
+ "CVE-2017-13039|mut:DD5": {
+  "kind": "VALUE",
+  "backed": false,
+  "text": "map &&"
+ },
+ "CVE-2017-13040|mut:DG0": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "if (opt_len < 4) return 0;"
+ },
+ "CVE-2017-13040|mut:BW1": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "opt_len < 8"
+ },
+ "CVE-2017-13040|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "/* * If the a flag is set, we have an 8-byte ack; if it's * clear, we have a 4-byte ack. */"
+ },
+ "CVE-2017-13040|mut:DG3": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "if (opt_len < 8) return 0;"
+ },
+ "CVE-2017-13040|mut:BW4": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "opt_len < 2"
+ },
+ "CVE-2017-13040|mut:RH5": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "if (!(opt_len == 12 && (flags & TH_SYN)) &&"
+ },
+ "CVE-2017-13041|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK(cp[0]);"
+ },
+ "CVE-2017-13041|mut:BW1": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(*dp, sizeof(*ni6));"
+ },
+ "CVE-2017-13041|mut:DG2": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(*dp, sizeof(*ni6));"
+ },
+ "CVE-2017-13042|mut:DG0": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "if (i + 4 + optlen > length) return -1;"
+ },
+ "CVE-2017-13042|mut:DG1": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "if (i + 4 > length) return -1;"
+ },
+ "CVE-2017-13043|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(pptr[0], BGP_VPN_RD_LEN + 4);"
+ },
+ "CVE-2017-13043|mut:BW1": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(pptr[0], BGP_VPN_RD_LEN + 4);"
+ },
+ "CVE-2017-13043|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "pptr += BGP_VPN_RD_LEN + 4;"
+ },
+ "CVE-2017-13043|mut:RH3": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "ND_TCHECK2(pptr[0], BGP_VPN_RD_LEN + 4);"
+ },
+ "CVE-2017-13044|mut:DG0": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "if (i + 2 > length) return -1;"
+ },
+ "CVE-2017-13044|mut:DG1": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "if (i + 2 + optlen > length) return -1;"
+ },
+ "CVE-2017-13045|mut:DG0": {
+  "kind": "CLAIMED",
+  "backed": true,
+  "text": "if (vqp_obj_len > tlen) goto trunc;"
+ },
+ "CVE-2017-13045|mut:RH1": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "#include \"ether.h\""
+ },
+ "CVE-2017-13045|mut:DG2": {
+  "kind": "CLAIMED",
+  "backed": true,
+  "text": "if (sizeof(struct vqp_common_header_t) > tlen) goto trunc;"
+ },
+ "CVE-2017-13045|mut:RH3": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "ND_TCHECK(*vqp_obj_tlv); if (sizeof(struct vqp_obj_tlv_t) > tlen) goto trunc;"
+ },
+ "CVE-2017-13045|mut:DG4": {
+  "kind": "CLAIMED",
+  "backed": true,
+  "text": "if (sizeof(struct vqp_obj_tlv_t) > tlen) goto trunc;"
+ },
+ "CVE-2017-13045|mut:RH5": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "u_int tlen;"
+ },
+ "CVE-2017-13046|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(tptr[0], 5);"
+ },
+ "CVE-2017-13046|mut:BW1": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(tptr[0], 5);"
+ },
+ "CVE-2017-13046|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": ""
+ },
+ "CVE-2017-13047|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK(*tptr);"
+ },
+ "CVE-2017-13047|mut:RH1": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "ND_TCHECK(*tptr);"
+ },
+ "CVE-2017-13047|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "ND_PRINT((ndo, \"[|esis]\"));"
+ },
+ "CVE-2017-13048|mut:RH0": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "bw.i = EXTRACT_32BITS(obj_ptr.rsvp_obj_frr->bandwidth);"
+ },
+ "CVE-2017-13048|mut:RH1": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": ""
+ },
+ "CVE-2017-13048|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "bw.i = EXTRACT_32BITS(obj_ptr.rsvp_obj_frr->bandwidth);"
+ },
+ "CVE-2017-13050|mut:DG0": {
+  "kind": "CLAIMED",
+  "backed": true,
+  "text": "if (pdu_len != sizeof(rpki_rtr_pdu) + 12) goto invalid;"
+ },
+ "CVE-2017-13050|mut:BW1": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(*tptr, pdu_len);"
+ },
+ "CVE-2017-13050|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "if (pdu_len < tlen + 4) goto invalid; ND_TCHECK2(*tptr, tlen + 4); /* Safe up to and including the \"Length of Error Text\" data element, * one more data element may be present. */"
+ },
+ "CVE-2017-13050|mut:DD3": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "|| pdu_len > len"
+ },
+ "CVE-2017-13050|mut:DG4": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK_8BITS(tptr);"
+ },
+ "CVE-2017-13050|mut:BW5": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(*tptr, pdu_len);"
+ },
+ "CVE-2017-13051|mut:DG0": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "if (total_subobj_len < 4) goto invalid;"
+ },
+ "CVE-2017-13051|mut:BW1": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "total_subobj_len < 4"
+ },
+ "CVE-2017-13051|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "/* In addition to what is explained above, the same spec does not * explicitly say that the same Length field includes the 4-octet * sub-object header, but as long as this while loop implements it * as it does include, let's keep the check below consistent with * the rest of the code. */ if(subobj_l"
+ },
+ "CVE-2017-13051|mut:DD3": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "|| subobj_len > total_subobj_len"
+ },
+ "CVE-2017-13051|mut:BW4": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "subobj_len < 4"
+ },
+ "CVE-2017-13051|mut:RH5": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "/* If RFC 3476 Section 3.1 defined that a sub-object of the * GENERALIZED_UNI RSVP object must have the Length field as * a multiple of 4, instead of the check below it would be * better to test total_subobj_len only once before the loop. * So long as it does not define it and this while loop does *"
+ },
+ "CVE-2017-13052|mut:DG0": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "if (length != 1 + 4) { ND_PRINT((ndo, \"(invalid IPv4 address length %u)\", length - 1)); hexdump = TRUE; break; }"
+ },
+ "CVE-2017-13052|mut:BW1": {
+  "kind": "CLAIMED",
+  "backed": true,
+  "text": "length < 1"
+ },
+ "CVE-2017-13052|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "/* * IEEE 802.1Q-2014 Section 21.5.3.6: Management Address Length * This field is present if Management Address Domain Length is not 0. */"
+ },
+ "CVE-2017-13052|mut:DG3": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "if (chassis_id_length != ETHER_ADDR_LEN) { ND_PRINT((ndo, \" (invalid MAC address length)\")); hexdump = TRUE; break; }"
+ },
+ "CVE-2017-13052|mut:RH4": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "ND_PRINT((ndo, \"\\n\\t Management Address Length %u\", mgmt_addr_length));"
+ },
+ "CVE-2017-13052|mut:DG5": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "if (length != 1 + 16) { ND_PRINT((ndo, \"(invalid IPv6 address length %u)\", length - 1)); hexdump = TRUE; break; }"
+ },
+ "CVE-2017-13053|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK_32BITS(pptr + 1);"
+ },
+ "CVE-2017-13053|mut:BW1": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(pptr[5], (plen + 7) / 8);"
+ },
+ "CVE-2017-13053|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "/* NLRI \"prefix\" (ibid), valid lengths are { 0, 32, 33, ..., 96 } bits. * RFC 4684 Section 4 defines the layout of \"origin AS\" and \"route * target\" fields inside the \"prefix\" depending on its length. */"
+ },
+ "CVE-2017-13053|mut:DG3": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(pptr[5], (plen + 7) / 8);"
+ },
+ "CVE-2017-13053|mut:RH4": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "asbuf,"
+ },
+ "CVE-2017-13053|mut:RH5": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "/* NLRI \"prefix length\" from RFC 2858 Section 4. */"
+ },
+ "CVE-2017-13054|mut:BW0": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "tlv_len < 6"
+ },
+ "CVE-2017-13055|mut:DG0": {
+  "kind": "VALUE",
+  "backed": false,
+  "text": "if (subl == 0) break;"
+ },
+ "CVE-2017-13055|mut:RH1": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": ""
+ },
+ "CVE-2017-13688|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(*tptr, sizeof(struct olsr_msg6));"
+ },
+ "CVE-2017-13688|mut:BW1": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(*tptr, sizeof(struct olsr_msg4));"
+ },
+ "CVE-2017-13688|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": ""
+ },
+ "CVE-2017-13688|mut:DG3": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(*tptr, sizeof(struct olsr_msg4));"
+ },
+ "CVE-2017-13688|mut:BW4": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(*tptr, sizeof(struct olsr_msg6));"
+ },
+ "CVE-2017-13688|mut:RH5": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": ""
+ },
+ "CVE-2017-13689|mut:BW0": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "len < 32"
+ },
+ "CVE-2017-13690|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK(*idp);"
+ },
+ "CVE-2017-13690|mut:BW1": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(*ext, sizeof(a));"
+ },
+ "CVE-2017-13690|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "/* Print the entire payload in hex */"
+ },
+ "CVE-2017-13690|mut:DG3": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(*ext, sizeof(a));"
+ },
+ "CVE-2017-13690|mut:RH4": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "/* Print the entire payload in hex */"
+ },
+ "CVE-2017-13690|mut:DG5": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK(*k);"
+ },
+ "CVE-2017-5204|mut:DG0": {
+  "kind": "VALUE",
+  "backed": false,
+  "text": "if (advance < 0) return;"
+ },
+ "CVE-2017-5204|mut:BW1": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ndo->ndo_snapend <= cp + advance"
+ },
+ "CVE-2017-5204|mut:DD2": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "|| ndo->ndo_snapend <= cp + advance"
+ },
+ "CVE-2017-5204|mut:DG3": {
+  "kind": "VALUE",
+  "backed": true,
+  "text": "if (advance < 0) return;"
+ },
+ "CVE-2017-5204|mut:DD4": {
+  "kind": "VALUE",
+  "backed": true,
+  "text": "advance < 0 ||"
+ },
+ "CVE-2017-5341|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(*bp, 3);"
+ },
+ "CVE-2017-5341|mut:BW1": {
+  "kind": "CLAIMED",
+  "backed": true,
+  "text": "len < 8"
+ },
+ "CVE-2017-5341|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "return;  trunc: ND_PRINT((ndo, \" [|OTV]\"));"
+ },
+ "CVE-2017-5341|mut:DG3": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK(*bp);"
+ },
+ "CVE-2017-5341|mut:BW4": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(*bp, 3);"
+ },
+ "CVE-2017-5341|mut:RH5": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": ""
+ },
+ "CVE-2017-5483|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(*p, elem->asnlen);"
+ },
+ "CVE-2017-5483|mut:BW1": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK2(*p, elem->asnlen);"
+ },
+ "CVE-2017-5483|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": ""
+ },
+ "CVE-2017-5483|mut:RH3": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": ""
+ },
+ "CVE-2017-5483|mut:RH4": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": ""
+ },
+ "CVE-2017-5483|mut:RH5": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": ""
+ },
+ "CVE-2017-5484|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK(p[PROTO_POS]);"
+ },
+ "CVE-2017-5484|mut:RH1": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "const u_char *p)"
+ },
+ "CVE-2017-5484|mut:DG2": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK(p[MSG_TYPE_POS]);"
+ },
+ "CVE-2017-5484|mut:RH3": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "ND_TCHECK(p[PROTO_POS]);"
+ },
+ "CVE-2017-5484|mut:RH4": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "ND_TCHECK(p[MSG_TYPE_POS]);"
+ },
+ "CVE-2017-5484|mut:RH5": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "return;  trunc: ND_PRINT((ndo, \" %s\", tstr));"
+ },
+ "CVE-2018-14461|mut:RH0": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "/* 16 bits (FT Flags) + 16 bits (Reserved) */"
+ },
+ "CVE-2018-14461|mut:RH1": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": " static const char tstr[] = \" [|LDP]\";"
+ },
+ "CVE-2018-14461|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "TLV_TCHECK(12);"
+ },
+ "CVE-2018-14461|mut:RH3": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "ND_PRINT((ndo, \"%s\", tstr));"
+ },
+ "CVE-2018-14461|mut:RH4": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "ND_PRINT((ndo, \"%s\", tstr));"
+ },
+ "CVE-2018-14463|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK_16BITS(&bp[6]);"
+ },
+ "CVE-2018-14463|mut:RH1": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "}"
+ },
+ "CVE-2018-14463|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "if (in_cksum(vec, 1)) { ND_TCHECK_16BITS(&bp[6]);"
+ },
+ "CVE-2018-14464|mut:DG0": {
+  "kind": "VALUE",
+  "backed": false,
+  "text": "if (ret == -1) goto trunc;"
+ },
+ "CVE-2018-14464|mut:RH1": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "ret = lmp_print_data_link_subobjs(ndo, obj_tptr, obj_tlen - 36, 36); if (ret == -1) goto trunc; if (ret == TRUE)"
+ },
+ "CVE-2018-14464|mut:DG2": {
+  "kind": "VALUE",
+  "backed": false,
+  "text": "if (ret == -1) goto trunc;"
+ },
+ "CVE-2018-14464|mut:RH3": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "ret = lmp_print_data_link_subobjs(ndo, obj_tptr, obj_tlen - 12, 12); if (ret == -1) goto trunc; if (ret == TRUE)"
+ },
+ "CVE-2018-14464|mut:DG4": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK_32BITS(obj_tptr + offset + 4);"
+ },
+ "CVE-2018-14464|mut:RH5": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "ret = lmp_print_data_link_subobjs(ndo, obj_tptr, obj_tlen - 12, 12); if (ret == -1) goto trunc; if (ret == TRUE)"
+ },
+ "CVE-2018-14466|mut:RH0": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "rxent->serviceId == EXTRACT_16BITS(&rxh->serviceId) &&"
+ },
+ "CVE-2018-14466|mut:RH1": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "rxent->serviceId = EXTRACT_16BITS(&rxh->serviceId);"
+ },
+ "CVE-2018-14467|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK_8BITS(opt + i + 5);"
+ },
+ "CVE-2018-14468|mut:DG0": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "if (ie_len != 4) { ND_PRINT((ndo, \"(invalid length)\")); break; }"
+ },
+ "CVE-2018-14470|mut:BW0": {
+  "kind": "CLAIMED",
+  "backed": false,
+  "text": "len < 10"
+ },
+ "CVE-2018-14880|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK(lshp->ls_length); /* last field of struct lsa6_hdr */"
+ },
+ "CVE-2018-14881|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK_16BITS(opt + i + 2);"
+ },
+ "CVE-2018-14882|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK(opt->rpl_dio_len);"
+ },
+ "CVE-2018-14882|mut:RH1": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "ND_PRINT((ndo, \"%s\", rpl_tstr));"
+ },
+ "CVE-2018-14882|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "ND_PRINT((ndo, \"%s\", rpl_tstr));"
+ },
+ "CVE-2018-14882|mut:RH3": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "ND_PRINT((ndo, \"%s\", mldv2_tstr));"
+ },
+ "CVE-2018-14882|mut:RH4": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "ND_PRINT((ndo, \"%s\", rpl_tstr));"
+ },
+ "CVE-2018-14882|mut:RH5": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "ND_PRINT((ndo, \"%s\", mldv2_tstr));"
+ },
+ "CVE-2018-16229|mut:RH0": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "ND_PRINT((ndo, \" [optlen != 4 or 6]\"));"
+ },
+ "CVE-2018-16229|mut:RH1": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "/* * 13.1. Timestamp Option * * +--------+--------+--------+--------+--------+--------+ * |00101001|00000110| Timestamp Value | * +--------+--------+--------+--------+--------+--------+ * Type=41 Length=6 */ if (optlen == 6)"
+ },
+ "CVE-2018-16229|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "ND_PRINT((ndo, \" [optlen != 6]\"));"
+ },
+ "CVE-2018-16229|mut:RH3": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "static int dccp_print_option(netdissect_options *ndo, const u_char *option, u_int hlen)"
+ },
+ "CVE-2018-16229|mut:RH4": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "break; case 8: ND_PRINT((ndo, \" %u\", EXTRACT_32BITS(option + 2))); ND_PRINT((ndo, \" (elapsed time %u)\", EXTRACT_16BITS(option + 6))); break; case 10: ND_PRINT((ndo, \" %u\", EXTRACT_32BITS(option + 2))); ND_PRINT((ndo, \" (elapsed time %u)\", EXTRACT_32BITS(option + 6))); break; default: ND_PRINT((ndo, "
+ },
+ "CVE-2018-16229|mut:RH5": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "/* * 13.3. Timestamp Echo Option * * +--------+--------+--------+--------+--------+--------+ * |00101010|00000110| Timestamp Echo | * +--------+--------+--------+--------+--------+--------+ * Type=42 Len=6 * * +--------+--------+------- ... -------+--------+--------+ * |00101010|00001000| Timestamp "
+ },
+ "CVE-2018-16230|mut:RH0": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "else if (tlen == BGP_VPN_RD_LEN + 3 + sizeof(struct in6_addr) && EXTRACT_24BITS(tptr+BGP_VPN_RD_LEN) == 0x350000)"
+ },
+ "CVE-2018-16230|mut:RH1": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "if (tlen == BGP_VPN_RD_LEN + 4 + sizeof(struct in_addr) && EXTRACT_32BITS(tptr+BGP_VPN_RD_LEN) == 0x47000601)"
+ },
+ "CVE-2019-15167|mut:DG0": {
+  "kind": "CAPTURED",
+  "backed": false,
+  "text": "ND_TCHECK_16BITS(&bp[6]);"
+ },
+ "CVE-2019-15167|mut:RH1": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "}"
+ },
+ "CVE-2019-15167|mut:RH2": {
+  "kind": "HUNK",
+  "backed": false,
+  "text": "if (cksum) { ND_TCHECK_16BITS(&bp[6]);"
+ }
+}
