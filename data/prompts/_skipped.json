@@ -1,0 +1,4 @@
+{
+ "CVE-2017-12900": "function '' not found in print-bgp.c",
+ "CVE-2017-12986": "function '' not found in ip6.h"
+}
