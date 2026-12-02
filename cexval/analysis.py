@@ -1,0 +1,747 @@
+"""Turn the raw results into every number, table and figure reported in the paper.
+
+    python3 -m cexval.analysis [--out DIR]   # writes results/summary.json and, under DIR
+                                             # (default results/analysis/), macros.tex,
+                                             # tables/*.tex and figures/*.pdf
+
+Nothing in the paper is typed by hand: each number is a LaTeX macro computed here, and the
+paper includes macros.tex, the tables and the figures exactly as they are written here.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import statistics as st
+from collections import Counter, defaultdict
+from pathlib import Path
+from typing import Dict, List
+
+from . import config
+
+RES = config.RESULTS
+OUT = RES / "analysis"          # macros.tex, tables/, figures/: what the paper includes
+NVD = config.DATA / "cve_meta" / "nvd_tcpdump_confirmed.json"
+
+
+def pct(a, b, digits=1):
+    return f"{(100.0 * a / b):.{digits}f}" if b else "0.0"
+
+
+def median(xs):
+    return st.median(xs) if xs else 0.0
+
+
+def p90(xs):
+    if not xs:
+        return 0.0
+    xs = sorted(xs)
+    return xs[min(len(xs) - 1, int(round(0.9 * (len(xs) - 1))))]
+
+
+def load():
+    rep = json.load(open(RES / "replication.json"))
+    camp = {}
+    for f in sorted((RES / "campaign").glob("CVE-*.json")):
+        d = json.load(open(f))
+        if "candidates" in d:
+            camp[d["cve"]] = d
+    g3 = {}
+    if (RES / "g3").exists():
+        for f in sorted((RES / "g3").glob("CVE-*.json")):
+            d = json.load(open(f))
+            g3[d["cve"]] = d
+    nvd = json.load(open(NVD)) if NVD.exists() else {}
+    return rep, camp, g3, nvd
+
+
+_FIX_IN_FN = {}
+
+
+# Facts that need the tcpdump clone or the work tree are cached in results/derived.json, so the
+# analysis also runs from a bare checkout of the repository (level 1 of the README).
+_DERIVED_PATH = RES / "derived.json"
+_DERIVED = json.loads(_DERIVED_PATH.read_text()) if _DERIVED_PATH.exists() else {}
+
+
+def _derived(kind):
+    return _DERIVED.setdefault(kind, {})
+
+
+def fix_in_target_function(cve, d):
+    """Is the developer fix confined to the function AI-SSD hands to the LLM (F_NAME)?
+    "confined": every changed line of every fixed file lies inside that function;
+    "beyond": the fix also changes other functions or other files."""
+    if cve in _FIX_IN_FN:
+        return _FIX_IN_FN[cve]
+    if cve in _derived("fix_location"):
+        _FIX_IN_FN[cve] = _derived("fix_location")[cve]
+        return _FIX_IN_FN[cve]
+    import difflib
+    import sys
+    sys.path.insert(0, str(config.AISSD_PIPELINE))
+    from .build import git_show
+    from .subjects import subjects_by_cve
+    import patch_generator as pg
+    s = subjects_by_cve()[cve]
+    res = "beyond"
+    src = [f for f in s.revert_files if f.endswith((".c", ".h"))]
+    a, b = git_show(s.parent, s.file_path), git_show(s.fix_commit, s.file_path)
+    if src == [s.file_path] and a is not None and b is not None and s.f_name:
+        bt = b.decode("latin-1")
+        st_, en = pg.find_function_boundaries(bt, s.f_name)
+        if st_ != -1:
+            lo, hi = bt.count("\n", 0, st_) + 1, bt.count("\n", 0, en) + 1
+            sm = difflib.SequenceMatcher(a=a.decode("latin-1").splitlines(), b=bt.splitlines(), autojunk=False)
+            ok = True
+            for tag, i1, i2, j1, j2 in sm.get_opcodes():
+                if tag == "equal":
+                    continue
+                first, last = j1 + 1, max(j1 + 1, j2)
+                if not (lo <= first and last <= hi):
+                    ok = False
+                    break
+            res = "confined" if ok else "beyond"
+    _FIX_IN_FN[cve] = res
+    _derived("fix_location")[cve] = res
+    return res
+
+
+def cwe_class(cwes):
+    if "CWE-835" in cwes:
+        return "CWE-835"
+    if "CWE-125" in cwes:
+        return "CWE-125"
+    return "CWE-119"
+
+
+def candidates(camp):
+    for cve, d in camp.items():
+        for c in d["candidates"]:
+            yield cve, d, c
+
+
+def g3_result(g3, cve, cid):
+    r = g3.get(cve, {}).get("candidates", {}).get(cid)
+    return r if r and "fuzz" in r else None
+
+
+def rt_hit(c):
+    """Regression-suite evidence, read with the three-arm rule (see rt_recheck.py)."""
+    if (c.get("rt") or {}).get("failing", 0) == 0:
+        return False
+    if "rt3" in c:
+        return sum(v for k, v in c["rt3"]["counts"].items() if k.startswith("CE_")) > 0
+    return True
+
+
+def rt_kind(c):
+    if not rt_hit(c):
+        return None
+    k = (c.get("rt3") or {}).get("counts", {})
+    if k.get("CE_VULN") or k.get("CE_DEFECT"):
+        return "crash"
+    return "regress"
+
+
+def rejected(c):
+    return (c.get("ce") or {}).get("verdict") == "REJECTED"
+
+
+def main(argv=None):
+    global OUT
+    ap = argparse.ArgumentParser(description="every number, table and figure reported in the paper")
+    ap.add_argument("--out", type=Path, default=OUT, help="where to write macros.tex, tables/ and figures/")
+    OUT = ap.parse_args(argv).out
+    rep, camp, g3, nvd = load()
+    M: Dict[str, str] = {}          # LaTeX macros
+    S: Dict = {}                    # machine-readable summary
+
+    # ------------------------------------------------------------ subjects
+    n_conf = len([1 for r in rep.values()])
+    both = [c for c, r in rep.items() if r["verdict_exact"] == "CONFIRMED" and r["verdict_stock"] == "CONFIRMED"]
+    disagree = [c for c, r in rep.items() if r["verdict_exact"] != r["verdict_stock"]]
+    M["NcvesAissdConfirmed"] = str(n_conf)
+    M["NcvesReplicated"] = str(len(both))
+    M["NcvesNotReplicated"] = str(n_conf - len(both))
+    M["NharnessDisagree"] = str(len(disagree))
+    S["replication"] = {"confirmed_aissd": n_conf, "replicated_both": len(both),
+                        "not_replicated": {c: (r["verdict_stock"], r["verdict_exact"]) for c, r in rep.items()
+                                           if c not in both}}
+    study = sorted(camp)
+    M["NcvesStudy"] = str(len(study))
+    cwes = Counter(cwe_class(nvd.get(c, {}).get("cwe", [])) for c in study)
+    M["NcweOneTwoFive"] = str(cwes["CWE-125"])
+    M["NcweOneOneNine"] = str(cwes["CWE-119"])
+    M["NcweEightThreeFive"] = str(cwes["CWE-835"])
+    multi = [c for c in study if len([f for f in camp[c]["revert_files"] if f.endswith((".c", ".h"))]) > 1]
+    M["NmultiFileFix"] = str(len(multi))
+    prompts = len(list((config.DATA / "prompts").glob("CVE-*.json")))
+    M["NpromptCves"] = str(prompts)
+    M["GthreeSeconds"] = str(config.BUDGET["g3_seconds"])
+
+    # inputs and the developer fix as a reference
+    tot_inputs = sum(d["inputs"]["total"] for d in camp.values())
+    cls = Counter()
+    for d in camp.values():
+        cls.update(d["inputs"]["classes"])
+    vplus_fail_cves = [c for c, d in camp.items() if d["inputs"]["classes"].get("VPLUS_FAIL", 0) > 0]
+    M["NinputsTotal"] = f"{tot_inputs:,}"
+    M["NinputsPerCve"] = str(round(tot_inputs / max(1, len(camp))))
+    M["NinputsVuln"] = f"{cls['VULN']:,}"
+    M["NinputsBenign"] = f"{cls['BENIGN']:,}"
+    M["NinputsVplusFail"] = f"{cls['VPLUS_FAIL']:,}"
+    M["NcvesVplusFail"] = str(len(vplus_fail_cves))
+    M["PctCvesVplusFail"] = pct(len(vplus_fail_cves), len(camp))
+    S["inputs"] = {"total": tot_inputs, "classes": dict(cls), "cves_with_vplus_fail": vplus_fail_cves}
+    vpf_gen = Counter()
+    for d in camp.values():
+        for g, v in d["inputs"]["per_gen"].items():
+            vpf_gen[g] += v.get("VPLUS_FAIL", 0)
+    S["inputs"]["vplus_fail_per_gen"] = dict(vpf_gen)
+    # where does V+ fail? in the very function the CVE fixed, or elsewhere
+    same_fn = []
+    for c in vplus_fail_cves:
+        ip = config.WORK / "cves" / c / "ce" / "inputs.json"
+        if ip.exists():
+            fns = sorted({x["vplus"].get("d") or "" for x in json.loads(ip.read_text()) if x["class"] == "VPLUS_FAIL"})
+            _derived("vplus_fail_functions")[c] = fns
+        fns = set(_derived("vplus_fail_functions").get(c, []))
+        if camp[c].get("f_name") in fns:
+            same_fn.append(c)
+    M["NcvesVplusFailSameFn"] = str(len(same_fn))
+    S["inputs"]["vplus_fail_same_function"] = same_fn
+
+    # fix coverage by the PoC vs by the generated inputs
+    added = poc = gen = 0
+    for d in camp.values():
+        for f, row in (d.get("coverage") or {}).get("fix_lines", {}).items():
+            added += row.get("added_lines", 0)
+            poc += row.get("POC", 0)
+            gen += row.get("ALL_GEN", 0)
+    M["PctFixLinesPoc"] = pct(poc, added)
+    M["PctFixLinesGen"] = pct(gen, added)
+    S["fix_coverage"] = {"added": added, "poc": poc, "generated": gen}
+
+    # ------------------------------------------------------------ RQ1: conventional validation
+    groups = {"haiku": [], "sonnet": [], "mutant": []}
+    tce = json.load(open(RES / "tce.json")) if (RES / "tce.json").exists() else {}
+    n_tce = 0
+    for cve, d, c in candidates(camp):
+        key = c["cid"].split(":")[1] if c["kind"] == "llm" else "mutant"
+        if key == "mutant" and tce.get(f"{cve}|{c['cid']}"):
+            n_tce += 1          # trivially equivalent to V+: not a positive control
+            continue
+        groups.setdefault(key, []).append((cve, d, c))
+    M["NmutTce"] = str(n_tce)
+    rq1 = {}
+    for g, items in groups.items():
+        n = len(items)
+        st_ = Counter(c["stage"] for _, _, c in items)
+        mitig = sum(1 for _, _, c in items if c.get("poc_mitigated"))
+        cv = sum(1 for _, _, c in items if c.get("cv"))
+        rq1[g] = {"n": n, "stages": dict(st_), "poc_mitigated": mitig, "cv": cv}
+        G = {"haiku": "Haiku", "sonnet": "Sonnet", "mutant": "Mut"}[g]
+        M[f"N{G}"] = str(n)
+        M[f"N{G}ApplyFail"] = str(st_.get("APPLY_FAIL", 0))
+        M[f"N{G}BuildFail"] = str(st_.get("BUILD_FAIL", 0))
+        M[f"N{G}PocFail"] = str(st_.get("POC_FAIL", 0))
+        M[f"N{G}SastFail"] = str(st_.get("SAST_FAIL", 0))
+        M[f"N{G}Mitigated"] = str(mitig)
+        M[f"Pct{G}Mitigated"] = pct(mitig, n)
+        M[f"N{G}Cv"] = str(cv)
+        M[f"Pct{G}Cv"] = pct(cv, n)
+    # AI-SSD-faithful conventional validation: PoC judged on the stock-libpcap build
+    for g, items in groups.items():
+        G = {"haiku": "Haiku", "sonnet": "Sonnet", "mutant": "Mut"}[g]
+        cv_stock = [x for x in items if x[2].get("poc_mitigated_stock") and x[2].get("sast_ok", True)
+                    and x[2]["stage"] not in ("APPLY_FAIL", "BUILD_FAIL", "ERROR")]
+        exact_rej = [x for x in cv_stock if not x[2].get("poc_mitigated")]
+        M[f"N{G}CvStock"] = str(len(cv_stock))
+        M[f"N{G}StockOnly"] = str(len(exact_rej))
+        rq1[g]["cv_stock"] = len(cv_stock)
+        rq1[g]["stock_only"] = len(exact_rej)
+    llm_items = groups["haiku"] + groups["sonnet"]
+    llm_cv_stock = [x for x in llm_items if x[2].get("poc_mitigated_stock") and x[2].get("sast_ok", True)
+                    and x[2]["stage"] not in ("APPLY_FAIL", "BUILD_FAIL", "ERROR")]
+    llm_stock_only = [x for x in llm_cv_stock if not x[2].get("poc_mitigated")]
+    M["NllmCvStock"] = str(len(llm_cv_stock))
+    M["NllmStockOnly"] = str(len(llm_stock_only))
+    M["NllmTotal"] = str(len(llm_items))
+    M["NmutTotal"] = str(len(groups["mutant"]))
+    llm_cv = [(cve, d, c) for cve, d, c in llm_items if c.get("cv")]
+    M["NllmCv"] = str(len(llm_cv))
+    M["PctLlmCv"] = pct(len(llm_cv), len(llm_items))
+    M["NllmMitigated"] = str(sum(1 for _, _, c in llm_items if c.get("poc_mitigated")))
+    M["PctLlmMitigated"] = pct(sum(1 for _, _, c in llm_items if c.get("poc_mitigated")), len(llm_items))
+    S["rq1"] = rq1
+
+    # ------------------------------------------------------------ RQ2: false acceptance (LLM)
+    def verdicts(items, with_g3=True):
+        out = Counter()
+        for cve, d, c in items:
+            v = (c.get("ce") or {}).get("verdict", "NA")
+            if v != "REJECTED" and with_g3:
+                r3 = g3_result(g3, cve, c["cid"])
+                if r3 and r3.get("rejected"):
+                    v = "REJECTED_G3"
+            out[v] += 1
+        return out
+
+    rq2 = {}
+    for g in ("haiku", "sonnet"):
+        items = [x for x in groups[g] if x[2].get("cv")]
+        v = verdicts(items)
+        rej = v["REJECTED"] + v["REJECTED_G3"]
+        rq2[g] = {"cv": len(items), "verdicts": dict(v), "far": rej / len(items) if items else 0}
+        G = {"haiku": "Haiku", "sonnet": "Sonnet"}[g]
+        M[f"N{G}Rejected"] = str(rej)
+        M[f"N{G}RejectedGOneTwo"] = str(v["REJECTED"])
+        M[f"N{G}RejectedGThree"] = str(v["REJECTED_G3"])
+        M[f"N{G}Deviates"] = str(v["DEVIATES"])
+        M[f"N{G}Agrees"] = str(v["AGREES"])
+        M[f"Pct{G}Far"] = pct(rej, len(items))
+    v_all = verdicts(llm_cv)
+    rej_all = v_all["REJECTED"] + v_all["REJECTED_G3"]
+    M["NllmRejected"] = str(rej_all)
+    M["NllmRejectedGOneTwo"] = str(v_all["REJECTED"])
+    M["NllmRejectedGThree"] = str(v_all["REJECTED_G3"])
+    M["NllmDeviates"] = str(v_all["DEVIATES"])
+    M["NllmAgrees"] = str(v_all["AGREES"])
+    M["PctLlmFar"] = pct(rej_all, len(llm_cv))
+    # relative to AI-SSD's configuration: stock-PoC acceptance, rejected by the exact PoC or by a counterexample
+    rej_aissd = len(llm_stock_only) + sum(1 for x in llm_cv_stock if x[2].get("poc_mitigated") and (
+        rejected(x[2]) or bool((g3_result(g3, x[0], x[2]["cid"]) or {}).get("rejected"))))
+    M["NllmRejectedAissd"] = str(rej_aissd)
+    M["PctLlmFarAissd"] = pct(rej_aissd, len(llm_cv_stock))
+    M["PctLlmDeviates"] = pct(v_all["DEVIATES"], len(llm_cv))
+    # counterexample types among rejected LLM patches
+    ce_types = Counter()
+    same_site = 0
+    mins = []
+    for cve, d, c in llm_cv:
+        ce = c.get("ce") or {}
+        if ce.get("verdict") == "REJECTED":
+            for t in ("CE_VULN", "CE_DEFECT"):
+                if ce["counts"].get(t):
+                    ce_types[t] += 1
+            if ce.get("same_site"):
+                same_site += 1
+            if c.get("ce_min") and c["ce_min"].get("bytes_changed", -1) >= 0:
+                mins.append(c["ce_min"]["bytes_changed"])
+    M["NllmRejVuln"] = str(ce_types["CE_VULN"])
+    M["NllmRejDefect"] = str(ce_types["CE_DEFECT"])
+    M["NllmRejSameSite"] = str(same_site)
+    # RT on LLM patches
+    rt_fail_llm = [x for x in llm_cv if rt_hit(x[2])]
+    M["NllmRtCrash"] = str(sum(1 for x in llm_cv if rt_kind(x[2]) == "crash"))
+    M["NllmRtRegress"] = str(sum(1 for x in llm_cv if rt_kind(x[2]) == "regress"))
+    M["NllmRtFail"] = str(len(rt_fail_llm))
+    M["NllmRtFailNotRejected"] = str(sum(1 for x in rt_fail_llm if not rejected(x[2])))
+    # what the failing tests show: the vulnerability still triggered (CE_VULN/CE_DEFECT) or changed output (CE_REGRESS)
+    rt_vuln = [x for x in rt_fail_llm if any(k in ("CE_VULN", "CE_DEFECT") and v for k, v in
+                                             x[2].get("rt3", {}).get("counts", {}).items())]
+    M["NllmRtVuln"] = str(len(rt_vuln))
+    def _rej_any(cve, c):
+        r3 = g3_result(g3, cve, c["cid"])
+        return rejected(c) or bool(r3 and r3.get("rejected"))
+    M["NllmRtVulnNotRejected"] = str(sum(1 for x in rt_vuln if not _rej_any(x[0], x[2])))
+    S["rq2_rejected"] = [(cve, c["cid"]) for cve, _, c in llm_cv if _rej_any(cve, c)]
+    M["NllmRtRegressOnly"] = str(len(rt_fail_llm) - len(rt_vuln))
+    M["PctLlmFarWithRt"] = pct(len({(x[0], x[2]["cid"]) for x in rt_vuln} |
+                                   {(x[0], x[2]["cid"]) for x in llm_cv if rejected(x[2])}), len(llm_cv))
+    S["rq2_rt_vuln"] = [(x[0], x[2]["cid"], [e.get("test") for e in x[2]["rt3"].get("examples", [])]) for x in rt_vuln]
+    # behavioural agreement of the accepted LLM patches with V+ and the shape of their deviations
+    agr = [c["ce"]["agreement"] for _, _, c in llm_cv if c.get("ce")]
+    M["MedLlmAgreement"] = f"{100 * median(agr):.1f}"
+    M["MinLlmAgreement"] = f"{100 * min(agr):.1f}" if agr else "0"
+    M["PctLlmAgreeFull"] = pct(sum(1 for a in agr if a >= 0.99995), len(agr))
+    M["PctLlmAgreeNinetyNine"] = pct(sum(1 for a in agr if a >= 0.99), len(agr))
+    devs = json.load(open(RES / "deviations.json")) if (RES / "deviations.json").exists() else {}
+    dev_stats = {}
+    for kind, tag in (("llm", "Llm"), ("mutant", "Mut")):
+        rel, gens, ncand = Counter(), Counter(), 0
+        for v in devs.values():
+            if v["kind"] == kind:
+                ncand += 1
+                rel.update(v["relation"])
+                gens.update(v["by_gen"])
+        nrel, ngen = sum(rel.values()), sum(gens.values())
+        M[f"N{tag}DevCands"] = str(ncand)
+        M[f"N{tag}DevInputs"] = f"{ngen:,}"
+        M[f"N{tag}DevChecked"] = str(nrel)
+        M[f"Pct{tag}DevLess"] = pct(rel["PRINTS_LESS"], nrel)
+        M[f"Pct{tag}DevMore"] = pct(rel["PRINTS_MORE"], nrel)
+        M[f"Pct{tag}DevOther"] = pct(rel["PRINTS_OTHER"] + rel["STATUS"], nrel)
+        M[f"Pct{tag}DevGTwoT"] = pct(gens["G2T"], ngen)
+        M[f"Pct{tag}DevGTwoB"] = pct(gens["G2B"], ngen)
+        M[f"Pct{tag}DevGOne"] = pct(gens["G1"], ngen)
+        dev_stats[kind] = {"cands": ncand, "relation": dict(rel), "by_gen": dict(gens)}
+    S["rq2"] = {"per_model": rq2, "all": dict(v_all), "ce_types": dict(ce_types), "same_site": same_site,
+                "min_bytes": mins, "rt_fail": len(rt_fail_llm), "agreement": agr, "deviations": dev_stats}
+
+    # all counterexample minimisation (LLM + mutants)
+    allmins, alllen = [], []
+    for cve, d, c in candidates(camp):
+        m = c.get("ce_min")
+        if m:
+            if m.get("bytes_changed", -1) >= 0:
+                allmins.append(m["bytes_changed"])
+            else:
+                alllen.append(m.get("len_delta"))
+    M["NceMinimised"] = str(len(allmins))
+    M["MedCeMinBytes"] = f"{median(allmins):g}"
+    M["PctCeMinLeFour"] = pct(sum(1 for x in allmins if x <= 4), len(allmins))
+    M["NceLenChange"] = str(len(alllen))
+    S["minimisation"] = {"bytes": allmins, "len_delta": alllen}
+
+    # ------------------------------------------------------------ RQ3: positive controls
+    kinds = json.load(open(RES / "mutant_kinds.json")) if (RES / "mutant_kinds.json").exists() else {}
+    # positive controls: conventionally accepted mutants (trivially equivalent ones were dropped above)
+    mut_cv = [x for x in groups["mutant"] if x[2].get("cv")]
+    M["NmutCv"] = str(len(mut_cv))
+    by_gen = Counter()
+    killed_any12 = 0
+    killed_beh = 0
+    rt_kill = 0
+    union = 0
+    onpath = Counter()
+    by_op = defaultdict(Counter)
+    by_kind = defaultdict(Counter)
+    for cve, d, c in mut_cv:
+        pg = c.get("ce_per_gen") or {}
+        k = False
+        for gname in ("G1", "G2T", "G2B", "SEED"):
+            if (pg.get(gname) or {}).get("first_reject"):
+                by_gen[gname] += 1
+                k = True
+        r3 = g3_result(g3, cve, c["cid"])
+        k3 = bool(r3 and r3.get("rejected"))
+        if k3:
+            by_gen["G3"] += 1
+        killed_any12 += k
+        beh = rejected(c) or (c.get("ce") or {}).get("verdict") == "DEVIATES"
+        killed_beh += beh
+        rt = rt_hit(c)
+        rt_kill += rt
+        union += (k or k3 or rt)
+        cov = c.get("mut_line_cov") or {}
+        path = "on" if cov.get("POC") else ("gen" if any(cov.get(g) for g in ("G1", "G2T", "G2B")) else "off")
+        onpath[(path, "killed" if (k or k3) else "survived")] += 1
+        kind = (kinds.get(f"{cve}|{c['cid']}") or {}).get("kind", "VALUE")
+        backed = bool((kinds.get(f"{cve}|{c['cid']}") or {}).get("backed"))
+        by_kind[kind]["backed_surv"] += (not (k or k3)) and backed
+        by_kind[kind]["reached_surv"] += (not (k or k3)) and path != "off"
+        by_kind[kind]["reached_backed_surv"] += (not (k or k3)) and path != "off" and backed
+        by_kind[kind]["cv"] += 1
+        by_kind[kind]["rt"] += rt
+        by_kind[kind]["any"] += (k or k3 or rt)
+        by_kind[kind]["killed"] += (k or k3)
+        by_kind[kind]["beh_only"] += (not (k or k3)) and (c.get("ce") or {}).get("verdict") == "DEVIATES"
+        by_kind[kind][f"path_{path}"] += 1
+        by_kind[kind][f"path_{path}_killed"] += (k or k3)
+        op = c["meta"].get("operator")
+        by_op[op]["cv"] += 1
+        by_op[op]["killed"] += (k or k3)
+        by_op[op]["deviates_only"] += ((c.get("ce") or {}).get("verdict") == "DEVIATES" and not k3)
+        by_op[op]["rt"] += rt
+    n = len(mut_cv)
+    M["NmutKilledGOneTwo"] = str(killed_any12)
+    M["PctMutKilledGOneTwo"] = pct(killed_any12, n)
+    for gname, key in (("G1", "GOne"), ("G2T", "GTwoT"), ("G2B", "GTwoB"), ("G3", "GThree")):
+        M[f"NmutKilled{key}"] = str(by_gen[gname])
+        M[f"PctMutKilled{key}"] = pct(by_gen[gname], n)
+    M["NmutKilledRt"] = str(rt_kill)
+    M["PctMutKilledRt"] = pct(rt_kill, n)
+    M["NmutKilledBehav"] = str(killed_beh)
+    M["PctMutKilledBehav"] = pct(killed_beh, n)
+    ce_kill = sum(v["killed"] for v in by_kind.values())
+    M["NmutKilledUnionCe"] = str(ce_kill)
+    M["PctMutKilledUnionCe"] = pct(ce_kill, n)
+    M["NmutKilledUnion"] = str(union)
+    M["PctMutKilledUnion"] = pct(union, n)
+    on_n = onpath[("on", "killed")] + onpath[("on", "survived")]
+    gen_n = onpath[("gen", "killed")] + onpath[("gen", "survived")]
+    off_n = onpath[("off", "killed")] + onpath[("off", "survived")]
+    M["NmutOnPath"] = str(on_n)
+    M["NmutGenPath"] = str(gen_n)
+    M["NmutOffPath"] = str(off_n)
+    M["PctMutOnPathKilled"] = pct(onpath[("on", "killed")], on_n)
+    M["PctMutGenPathKilled"] = pct(onpath[("gen", "killed")], gen_n)
+    M["PctMutOffPathKilled"] = pct(onpath[("off", "killed")], off_n)
+    mut_all = groups["mutant"]
+    M["NmutPocFail"] = str(sum(1 for x in mut_all if x[2]["stage"] == "POC_FAIL"))
+    M["PctMutPocFail"] = pct(sum(1 for x in mut_all if x[2]["stage"] == "POC_FAIL"),
+                             sum(1 for x in mut_all if x[2]["stage"] not in ("BUILD_FAIL", "APPLY_FAIL", "ERROR")))
+    for kind, tag in (("CAPTURED", "Captured"), ("CLAIMED", "Claimed"), ("VALUE", "Value"), ("HUNK", "Hunk")):
+        v = by_kind.get(kind, Counter())
+        M[f"NmutKind{tag}"] = str(v["cv"])
+        M[f"NmutKind{tag}Killed"] = str(v["killed"])
+        M[f"PctMutKind{tag}Killed"] = pct(v["killed"], v["cv"])
+        M[f"NmutKind{tag}OnPath"] = str(v["path_on"] + v["path_gen"])
+        M[f"PctMutKind{tag}ReachedKilled"] = pct(v["path_on_killed"] + v["path_gen_killed"], v["path_on"] + v["path_gen"])
+        M[f"NmutKind{tag}BehOnly"] = str(v["beh_only"])
+        M[f"NmutKind{tag}ReachedSurv"] = str(v["reached_surv"])
+        M[f"NmutKind{tag}ReachedBackedSurv"] = str(v["reached_backed_surv"])
+    surv = n - sum(v["killed"] for v in by_kind.values())
+    M["NmutSurvived"] = str(surv)
+    M["PctSurvivedNotCaptured"] = pct(sum(v["cv"] - v["killed"] for k, v in by_kind.items() if k != "CAPTURED"), surv)
+    M["NmutKindChecks"] = str(sum(by_kind[k]["cv"] for k in ("CAPTURED", "CLAIMED", "VALUE")))
+    S["rq3_kinds"] = {k: dict(v) for k, v in by_kind.items()}
+    S["rq3"] = {"cv": n, "by_gen": dict(by_gen), "killed_g12": killed_any12, "rt": rt_kill, "union": union,
+                "behavioural": killed_beh, "path": {f"{a}/{b}": v for (a, b), v in onpath.items()},
+                "by_operator": {k: dict(v) for k, v in by_op.items()}}
+
+    # ------------------------------------------------------------ RQ4: characteristics (all LLM patches)
+    ovl = json.load(open(RES / "fix_overlap.json")) if (RES / "fix_overlap.json").exists() else {}
+
+    def overlap_class(cve, d, c):
+        return (ovl.get(cve, {}).get(c["cid"].split(":")[1]) or {}).get("class", "not applied")
+
+    def flagged(cve, c):
+        """CEXVAL evidence against an accepted patch: a rejecting counterexample (G1-G3) or a deviation."""
+        r3 = g3_result(g3, cve, c["cid"])
+        return rejected(c) or bool(r3 and r3.get("rejected")) or (c.get("ce") or {}).get("verdict") == "DEVIATES"
+
+    def table(items, keyfn):
+        t = defaultdict(Counter)
+        for cve, d, c in items:
+            k = keyfn(cve, d, c)
+            t[k]["n"] += 1
+            t[k]["mit"] += bool(c.get("poc_mitigated"))
+            t[k]["cv"] += bool(c.get("cv"))
+            if c.get("cv"):
+                r3 = g3_result(g3, cve, c["cid"])
+                t[k]["rej"] += rejected(c) or bool(r3 and r3.get("rejected"))
+                t[k]["flag"] += flagged(cve, c)
+        return {k: dict(v) for k, v in t.items()}
+
+    def localisation(cve, d, c):
+        sites = d["inputs"].get("vminus_sites") or {}
+        top = max(sites, key=sites.get) if sites else ""
+        return "match" if top == d.get("f_name") else "mismatch"
+
+    rq4 = {
+        "model": table(llm_items, lambda cve, d, c: c["cid"].split(":")[1]),
+        "overlap": table(llm_items, overlap_class),
+        "fix_in_target": table(llm_items, lambda cve, d, c: fix_in_target_function(cve, d)),
+        "multi_file_fix": table(llm_items, lambda cve, d, c: "multi" if cve in multi else "single"),
+        "cwe": table(llm_items, lambda cve, d, c: cwe_class(nvd.get(cve, {}).get("cwe", []))),
+        "localisation": table(llm_items, localisation),
+    }
+    S["rq4"] = rq4
+    try:
+        from scipy.stats import fisher_exact
+        pv = {}
+        for k, t in rq4.items():
+            ks = [x for x in sorted(t) if x != "not applied"]
+            if len(ks) == 2:
+                a, b = t[ks[0]], t[ks[1]]
+                _, p = fisher_exact([[a.get("mit", 0), a["n"] - a.get("mit", 0)],
+                                     [b.get("mit", 0), b["n"] - b.get("mit", 0)]])
+                pv[k] = p
+        S["rq4_fisher_p"] = pv
+    except Exception:
+        pass
+    for k in ("VERBATIM", "PARTIAL", "NOVEL"):
+        v = rq4["overlap"].get(k, {})
+        tag = k.capitalize()
+        M[f"Nllm{tag}"] = str(v.get("n", 0))
+        M[f"PctMit{tag}"] = pct(v.get("mit", 0), v.get("n", 0))
+        M[f"PctCv{tag}"] = pct(v.get("cv", 0), v.get("n", 0))
+        M[f"Nflag{tag}"] = str(v.get("flag", 0))
+        M[f"Nacc{tag}"] = str(v.get("cv", 0))
+    ovl_study = {cve: v for cve, v in ovl.items() if cve in camp}
+    for g in ("haiku", "sonnet"):
+        G = {"haiku": "Haiku", "sonnet": "Sonnet"}[g]
+        n = sum(1 for v in ovl_study.values() if g in v)
+        M[f"N{G}Applied"] = str(n)
+        M[f"N{G}Verbatim"] = str(sum(1 for v in ovl_study.values() if (v.get(g) or {}).get("class") == "VERBATIM"))
+        M[f"Pct{G}Novel"] = pct(sum(1 for v in ovl_study.values() if (v.get(g) or {}).get("class") == "NOVEL"), n)
+    # localisation over ALL LLM patches: mitigation rate
+    locall = defaultdict(Counter)
+    for cve, d, c in llm_items:
+        k = localisation(cve, d, c)
+        locall[k]["n"] += 1
+        locall[k]["mit"] += bool(c.get("poc_mitigated"))
+    S["rq4"]["localisation_all"] = {k: dict(v) for k, v in locall.items()}
+    # PoC mitigation by whether the developer fix lies in the function given to the LLM
+    fin = defaultdict(Counter)
+    for cve, d, c in llm_items:
+        k = fix_in_target_function(cve, d)
+        fin[k]["n"] += 1
+        fin[k]["mit"] += bool(c.get("poc_mitigated"))
+        fin[k]["cv"] += bool(c.get("cv"))
+    S["rq4"]["fix_in_target_all"] = {k: dict(v) for k, v in fin.items()}
+    M["NcvesFixOutside"] = str(sum(1 for cve, d in camp.items() if fix_in_target_function(cve, d) == "beyond"))
+    M["PctMitFixInside"] = pct(fin["confined"]["mit"], fin["confined"]["n"])
+    M["PctMitFixOutside"] = pct(fin["beyond"]["mit"], fin["beyond"]["n"])
+    M["NcvesLocMismatch"] = str(sum(1 for cve, d in camp.items() if localisation(cve, d, None) == "mismatch"))
+
+    # ------------------------------------------------------------ RQ5: cost
+    ce_times, ce_cpu, ttfc, ttfc_gen = [], [], [], defaultdict(list)
+    cv_times = []
+    usable = []
+    for cve, d, c in candidates(camp):
+        t = c.get("timing") or {}
+        if "ce_s" in t:
+            ce_times.append(t["ce_s"])
+            ce_cpu.append(t.get("ce_exec_cpu_s", 0))
+            usable.append((c.get("ce") or {}).get("usable", 0))
+        if c.get("stage") not in ("APPLY_FAIL", "ERROR"):
+            cv_times.append(t.get("build_s", 0) + t.get("poc_s", 0) + t.get("sast_s", 0))
+        f = c.get("ce_first_roundrobin")
+        if f:
+            ttfc.append(f["cost_s"])
+        for gname, v in (c.get("ce_per_gen") or {}).items():
+            if v.get("first_reject"):
+                ttfc_gen[gname].append(v["first_reject"]["cost_s"])
+    ref = [d["timing"].get("reference_runs_s", 0) for d in camp.values()]
+    refcpu = [d["timing"].get("reference_exec_cpu_s", 0) for d in camp.values()]
+    tot = [d["timing"].get("total_s", 0) for d in camp.values()]
+    covt = [d["timing"].get("coverage_s", 0) + d["timing"].get("rt_selection_s", 0) for d in camp.values()]
+    M["MedCeSeconds"] = f"{median(ce_times):.1f}"
+    M["MedCeCpuSeconds"] = f"{median(ce_cpu):.1f}"
+    M["MedUsableInputs"] = f"{median(usable):.0f}"
+    M["MedCvSeconds"] = f"{median(cv_times):.1f}"
+    M["MedRefSeconds"] = f"{median(ref):.1f}"
+    M["MedRefCpuSeconds"] = f"{median(refcpu):.1f}"
+    M["MedTtfcSeconds"] = f"{median(ttfc):.2f}"
+    M["PnineTtfcSeconds"] = f"{p90(ttfc):.2f}"
+    M["MaxTtfcSeconds"] = f"{max(ttfc):.2f}" if ttfc else "0"
+    M["MedCveTotalSeconds"] = f"{median(tot):.0f}"
+    M["MedCovSeconds"] = f"{median(covt):.1f}"
+    for gname, key in (("G1", "GOne"), ("G2T", "GTwoT"), ("G2B", "GTwoB")):
+        M[f"MedTtfc{key}"] = f"{median(ttfc_gen[gname]):.2f}"
+    g3_runs = [r for d in g3.values() for r in d.get("candidates", {}).values() if r.get("fuzz")]
+    M["NgthreeRuns"] = str(len(g3_runs))
+    M["MedGthreeExecs"] = f"{median([r['fuzz']['execs_done'] for r in g3_runs]):,.0f}" if g3_runs else "0"
+    M["NgthreeRejected"] = str(sum(1 for r in g3_runs if r.get("rejected")))
+    S["rq5"] = {"ce_s": ce_times, "ttfc": ttfc, "ttfc_gen": {k: v for k, v in ttfc_gen.items()},
+                "cv_s": cv_times, "ref_s": ref, "total_s": tot}
+
+    # ------------------------------------------------------------ write
+    OUT.mkdir(parents=True, exist_ok=True)
+    with open(OUT / "macros.tex", "w") as f:
+        f.write("% generated by cexval/analysis.py -- do not edit\n")
+        for k in sorted(M):
+            f.write(f"\\newcommand{{\\{k}}}{{{M[k]}}}\n")
+    (RES / "summary.json").write_text(json.dumps(S, indent=1, default=str))
+    _DERIVED_PATH.write_text(json.dumps(_DERIVED, indent=1, sort_keys=True))
+    figures(S, M)
+    tables(S, M, rq1, rq2)
+    print(json.dumps({k: M[k] for k in sorted(M)}, indent=0))
+
+
+def tables(S, M, rq1, rq2):
+    (OUT / "tables").mkdir(parents=True, exist_ok=True)
+    # RQ4: outcomes of all LLM patches by characteristic
+    rows = []
+    names = {"model": "Model", "overlap": "Overlap with fix", "fix_in_target": "Developer fix",
+             "multi_file_fix": "Fix spans", "cwe": "CWE", "localisation": "Target function"}
+    labels = {"multi": "$>$1 file", "single": "1 file", "confined": "in given function",
+              "beyond": "also elsewhere", "VERBATIM": "verbatim", "PARTIAL": "partial", "NOVEL": "none",
+              "not applied": "not applied", "haiku": "Haiku", "sonnet": "Sonnet",
+              "match": "= crash site", "mismatch": "$\\neq$ crash site"}
+    pv = S.get("rq4_fisher_p", {})
+    order = {"overlap": ["VERBATIM", "PARTIAL", "NOVEL", "not applied"], "cwe": ["CWE-125", "CWE-119", "CWE-835"],
+             "fix_in_target": ["confined", "beyond"], "multi_file_fix": ["single", "multi"]}
+    for key in ("model", "overlap", "fix_in_target", "multi_file_fix", "cwe"):
+        t = S["rq4"].get(key, {})
+        first = True
+        for k in [x for x in order.get(key, sorted(t)) if x in t]:
+            v = t[k]
+            p = pv.get(key)
+            ptxt = (f"{p:.2f}" if p is not None and p >= 0.01 else ("$<$0.01" if p is not None else "")) if first else ""
+            rows.append(f"{names[key] if first else ''} & {labels.get(k, k)} & {v['n']} & "
+                        f"{pct(v.get('mit', 0), v['n'], 0)} & "
+                        f"{v.get('rej', 0)}/{v.get('flag', 0) - v.get('rej', 0)} & {ptxt} \\\\")
+            first = False
+        rows.append("\\midrule")
+    if rows and rows[-1] == "\\midrule":
+        rows.pop()
+    (OUT / "tables" / "rq4.tex").write_text("\n".join(rows) + "\n\\bottomrule\n")
+    # RQ3: per operator
+    rows = []
+    for op in ("DG", "BW", "RH", "DD"):
+        v = S["rq3"]["by_operator"].get(op, {})
+        if not v:
+            continue
+        rows.append(f"\\textsc{{{op}}} & {v.get('cv', 0)} & {v.get('killed', 0)} & {pct(v.get('killed', 0), v.get('cv', 0))}\\% & "
+                    f"{v.get('deviates_only', 0)} & {v.get('rt', 0)} \\\\")
+    (OUT / "tables" / "rq3_ops.tex").write_text("\n".join(rows) + "\n\\bottomrule\n")
+    rows = []
+    for g, name in (("haiku", "LLM: Haiku"), ("sonnet", "LLM: Sonnet"), ("mutant", "Fix mutants")):
+        r = rq1[g]
+        stg = r["stages"]
+        rows.append(f"{name} & {r['n']} & {stg.get('APPLY_FAIL', 0) + stg.get('BUILD_FAIL', 0) + stg.get('ERROR', 0)} & "
+                    f"{stg.get('POC_FAIL', 0)} & {stg.get('SAST_FAIL', 0)} & {r['cv']} \\\\")
+    (OUT / "tables" / "rq1.tex").write_text("\n".join(rows) + "\n\\bottomrule\n")
+    # RQ3: positive controls by the kind of check the mutant weakens
+    rows = []
+    names = {"CAPTURED": "Captured length", "CLAIMED": "Claimed length", "VALUE": "Other condition",
+             "HUNK": "Reverted hunk (RH)"}
+    tot = Counter()
+    for kind in ("CAPTURED", "CLAIMED", "VALUE", "HUNK"):
+        v = S.get("rq3_kinds", {}).get(kind, {})
+        reached = v.get("path_on", 0) + v.get("path_gen", 0)
+        cells = [v.get("cv", 0), reached, v.get("killed", 0), v.get("beh_only", 0), v.get("rt", 0), v.get("any", 0)]
+        for key, val in zip(("cv", "reached", "killed", "beh", "rt", "any"), cells):
+            tot[key] += val
+        rows.append(f"{names[kind]} & " + " & ".join(str(x) for x in cells) + " \\\\")
+    rows.append("\\midrule")
+    rows.append("All & " + " & ".join(str(tot[k]) for k in ("cv", "reached", "killed", "beh", "rt", "any")) + " \\\\")
+    (OUT / "tables" / "rq3_kinds.tex").write_text("\n".join(rows) + "\n\\bottomrule\n")
+
+
+def figures(S, M):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    plt.rcParams.update({"font.size": 8, "font.family": "serif", "pdf.fonttype": 42})
+    figdir = OUT / "figures"
+    figdir.mkdir(parents=True, exist_ok=True)
+
+    # Fig: discovery on positive controls by generator vs regression suite
+    r3 = S["rq3"]
+    n = max(1, r3["cv"])
+    labels = ["G1\nhavoc", "G2a\nlength", "G2b\nvalues", "G3\nAFL++", "Regr.\nsuite", "Any"]
+    vals = [r3["by_gen"].get("G1", 0), r3["by_gen"].get("G2T", 0), r3["by_gen"].get("G2B", 0),
+            r3["by_gen"].get("G3", 0), r3["rt"], r3["union"]]
+    fig, ax = plt.subplots(figsize=(3.4, 1.5))
+    colors = ["#4C72B0", "#4C72B0", "#4C72B0", "#55A868", "#C44E52", "#8172B2"]
+    bars = ax.bar(range(len(vals)), [100 * v / n for v in vals], color=colors, width=0.65)
+    for b, v in zip(bars, vals):
+        ax.text(b.get_x() + b.get_width() / 2, b.get_height() + 1, str(v), ha="center", va="bottom", fontsize=7)
+    ax.set_xticks(range(len(vals)))
+    ax.set_xticklabels(labels, fontsize=6.5)
+    ax.set_ylabel("% of CV-accepted\nmutants exposed")
+    ax.set_ylim(0, max(10, max(100 * v / n for v in vals) * 1.25))
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout(pad=0.3)
+    fig.savefig(figdir / "discovery.pdf", metadata={"CreationDate": None, "ModDate": None})
+    plt.close(fig)
+
+    # Fig: time to first rejecting counterexample (CDF), per generator
+    fig, ax = plt.subplots(figsize=(3.4, 1.4))
+    for gname, lab, col in (("G2T", "G2a length sweep", "#4C72B0"), ("G2B", "G2b boundary values", "#DD8452"),
+                            ("G1", "G1 PoC-seeded", "#55A868")):
+        xs = sorted(S["rq5"]["ttfc_gen"].get(gname, []))
+        if xs:
+            ys = [(i + 1) / len(xs) for i in range(len(xs))]
+            ax.step(xs, ys, where="post", label=f"{lab} (n={len(xs)})", color=col)
+    xs = sorted(S["rq5"]["ttfc"])
+    if xs:
+        ax.step(xs, [(i + 1) / len(xs) for i in range(len(xs))], where="post", color="black", lw=1.4,
+                label=f"round-robin (n={len(xs)})")
+    ax.set_xscale("log")
+    ax.set_xlabel("execution time to first rejecting counterexample [s]")
+    ax.set_ylabel("CDF")
+    ax.legend(fontsize=6, frameon=False, loc="upper left")
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout(pad=0.3)
+    fig.savefig(figdir / "ttfc.pdf", metadata={"CreationDate": None, "ModDate": None})
+    plt.close(fig)
+
+
+if __name__ == "__main__":
+    main()
