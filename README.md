@@ -12,12 +12,14 @@ not, or on which the candidate breaks legitimate behaviour.
 
 ```
 AI-SSD ground truth (V-, V+, PoC) ─┬─> Phase 2 prompt ─> LLM patch ─┐
-                                   └─> polarity-aware fix mutants ──┤   (positive controls)
+                                   └─> polarity-aware fix mutants ──┤   (positive controls: every one)
                                                                     v
               conventional validation (AI-SSD Phase 3): build + PoC + SAST
                                                                     │ accepted
                                                                     v
-   inputs around the PoC: G1 PoC-seeded mutation | G2 length sweep + boundary values | G3 AFL++
+   inputs around the PoC: G1 PoC-seeded havoc | G1p havoc on inputs that execute the fix
+                          G2 length sweep + boundary values from the fix and from the LLM patches
+                          G3 AFL++ | G3d AFL++ directed at the fix (+ MOpt)
                                                                     v
          differential execution V- / V+ / candidate (ASan)  +  gcov coverage  +  regression suite
                                                                     v
@@ -35,6 +37,24 @@ AI-SSD ground truth (V-, V+, PoC) ─┬─> Phase 2 prompt ─> LLM patch ─�
 | `master_pipeline/sast_runner.py`, `sast_config.py`, `cve_aggregator/tcpdump_config.yaml` | the Phase 3 SAST gate (tools, parsers, baseline diff, `fail_on`) |
 | tcpdump in-tree oracle (`-fsanitize=address -O0`, `tcpdump <flags> -r <capture>`) | the PoC criterion and the sanitizer configuration |
 
+## Input generators
+
+| | per CVE | what it does | technique |
+|---|---|---|---|
+| G1 | 1,000 inputs | AFL-style havoc (1, 2 or 4 stacked operations) on the PoC's crashing packet | PoC-seeded mutation |
+| G1p | 600 inputs | the same havoc, seeded with the generated inputs that execute a line the developer fix changed (gcov on V+, 300 inputs checked) | inputs that trigger the patch (Eberlein et al., APR 2025) |
+| G2a | every cut point up to 2,000, and up to 92 extensions | the crashing packet cut at every length from 0, and lengthened by up to 512 bytes | capture-length sweep |
+| G2b | 1,000 inputs | values written at the bytes that change V−'s crash: the fix's constants ±1, capture-relative lengths ±1, generic boundaries | fix-derived boundary values |
+| G2c | up to 400 inputs | the constants of the checks the LLM patches added that the fix does not use, ±1, at the same bytes | patch-based vulnerability description (PVDF, Sha et al.) |
+| G3 | 20,000 executions per candidate | AFL++ with whole-program edge coverage, seeded with the PoC and 19 G1/G2 inputs | coverage-guided fuzzing |
+| G3d | 20,000 executions per candidate | AFL++ instrumented only in the files the fix changes, seeded with inputs that execute the fix, with MOpt mutation scheduling alongside normal havoc | directed greybox fuzzing (AFLGo, LibAFLGo); mutation-strategy optimisation (DMut) |
+
+The G1–G2c inputs of a CVE are generated once, from a fixed seed, and shared by every candidate of that CVE; duplicates
+across generators are run once. AFL++'s crashes, hangs and queue entries are replayed on V−, V+ and the candidate and
+judged by the same three-arm rule. G3 and G3d fuzz every surviving LLM patch and a random sample of 200 surviving mutants,
+each from a fixed random seed (`afl-fuzz -s`) and for a fixed number of executions (`-E`, capped at 120 s), so both
+configurations get the same budget and a re-run explores the same way on any machine.
+
 ## Repository layout
 
 | path | content |
@@ -42,12 +62,12 @@ AI-SSD ground truth (V-, V+, PoC) ─┬─> Phase 2 prompt ─> LLM patch ─�
 | `cexval/` | the extension (Python 3.10+) |
 | `cexval/replicate.py` | step 1: rebuild V−/V+ natively and replicate AI-SSD's verdicts |
 | `cexval/llm_prompts.py` | step 0: rebuild the Phase 2 prompts with AI-SSD's code |
-| `cexval/candidates.py`, `cexval/mutants.py` | LLM candidates and polarity-aware fix mutants (DG, RH, BW, DD) |
-| `cexval/generators.py`, `cexval/pcapio.py` | G1 havoc, G2 capture-length sweep and boundary values (fix-derived, capture-relative, generic), structure-preserving pcap/pcapng I/O |
+| `cexval/candidates.py`, `cexval/mutants.py` | LLM candidates and polarity-aware fix mutants (DG, RH, BW, DD); every mutant is tested by default |
+| `cexval/generators.py`, `cexval/pcapio.py` | G1 havoc, G1p havoc on patch-reaching inputs, G2 capture-length sweep and boundary values (fix-derived, capture-relative, generic; G2c: from the LLM patches' own checks), structure-preserving pcap/pcapng I/O |
 | `cexval/runner.py`, `cexval/differential.py` | ASan execution, behavioural signatures, three-arm verdict |
 | `cexval/conventional.py`, `cexval/coverage.py`, `cexval/minimize.py` | CV gate + regression suite, gcov coverage and regression-test selection, ddmin |
-| `cexval/campaign.py` | step 2: per-CVE campaign (CV, G1/G2, regression suite, coverage, minimisation) |
-| `cexval/g3_afl.py` | step 3: AFL++ on every surviving LLM patch and a sample of surviving mutants |
+| `cexval/campaign.py` | step 2: per-CVE campaign (CV, G1/G1p/G2, regression suite, coverage, minimisation) |
+| `cexval/g3_afl.py` | step 3: AFL++ (G3) and AFL++ directed at the fix with MOpt (G3d) on every surviving LLM patch and a sample of surviving mutants |
 | `cexval/rt_recheck.py`, `cexval/deviations.py` | regression-test failures read with the three-arm rule; shape of output deviations |
 | `cexval/tce.py`, `cexval/mutant_kinds.py`, `cexval/fix_overlap.py`, `cexval/triage.py` | trivial compiler equivalence, kind of weakened check, LLM-vs-fix overlap, review sheet of survivors |
 | `cexval/analysis.py` | step 4: every number, table and figure reported in the paper (`results/analysis/`) |
@@ -75,7 +95,7 @@ python3 -m cexval.analysis        # rewrites results/summary.json and results/an
 git status --short results/       # nothing should change
 ```
 
-**2. Re-run one CVE end to end (about 15 min including setup).** Needs Ubuntu 24.04 (a VM or WSL2 is fine) or Docker
+**2. Re-run one CVE end to end (about 30 min including setup).** Needs Ubuntu 24.04 (a VM or WSL2 is fine) or Docker
 (see 3). This is the full pipeline, limited to one CVE: it rebuilds V− and V+, regenerates the inputs, re-judges both LLM
 patches and the weakened fixes, fuzzes the survivors and re-runs the analysis, in a separate results folder:
 
@@ -88,11 +108,13 @@ for r in results results-check; do python3 -c "import json,sys;d=json.load(open(
 
 (`sudo -E` is only there so that every run can get its own empty network namespace, which Ubuntu 24.04 does not allow
 ordinary users by default; see *Determinism* below. Use it for every `cexval` command, so that the work tree keeps one owner.)
-Setup and this one-CVE run were tested on a clean Ubuntu 24.04 install, with identical verdicts to ours.
+`setup.sh` was tested on a clean Ubuntu 24.04 install.
 
-**3. Re-run the whole study (about 4–5 h, 30 GB of disk, 2 vCPU / 8 GB RAM).** Results go to `results-rerun/`, so the
-published `results/` stay as they are; every step resumes where it stopped, so just start the script again after an
-interruption.
+**3. Re-run the whole study (about 5 h on 8 CPU threads, 3 h on 16, 9 h on 4; about 100 GB of disk; 16 GB RAM).**
+Results go to `results-rerun/`, so the published `results/` stay as they are; every step resumes where it stopped, so
+just start the script again after an interruption. The campaign and AFL++ run in parallel: `CEXVAL_JOBS` campaign
+processes (default: half the CPU threads; each runs two executions at a time) and `CEXVAL_G3_JOBS` AFL++ instances
+(default: one per CPU thread).
 
 ```bash
 # Option A: Docker, on any OS (no network inside the container, so name lookups fail at once)
@@ -101,7 +123,7 @@ docker run --rm -it --network none -v "$PWD:/cexval" cexval ./scripts/run_all.sh
 
 # Option B: Ubuntu 24.04
 ./scripts/setup.sh
-sudo -E ./scripts/run_all.sh      # replicate -> campaign -> post-processing -> G3 -> analysis -> PDFs
+sudo -E ./scripts/run_all.sh      # replicate -> campaign -> post-processing -> G3/G3d -> analysis
 ```
 
 At the end, `results-rerun/analysis/` holds *your* numbers, tables and figures: `diff -r results/analysis
@@ -112,13 +134,14 @@ The individual steps, if you want to run them one by one (each resumes; `--only 
 ```bash
 export CEXVAL_WORK=$PWD/work CEXVAL_RESULTS=$PWD/results-rerun
 python3 -m cexval.replicate                     # ~35 min: V-/V+ for 123 CVEs, stock and exact-buffer libpcap
-python3 -m cexval.campaign                      # ~2 h: ~1 min per CVE (~25 min for the two infinite-loop CVEs)
+python3 -m cexval.campaign --shard 0/4 &        # ~12 CPU-hours in all: run n shards (0/n ... n-1/n) in parallel
+python3 -m cexval.campaign --shard 1/4 & ...; wait
 python3 -m cexval.tce                           # trivially equivalent mutants (identical code and data)
 python3 -m cexval.mutant_kinds                  # what each mutant weakens (captured / claimed length / value / hunk)
 python3 -m cexval.fix_overlap                   # LLM patch vs developer fix (memorisation signal)
-python3 -m cexval.rt_recheck                    # three-arm reading of failing regression tests
+python3 -m cexval.rt_recheck                    # three-arm reading of failing regression tests (also takes --shard)
 python3 -m cexval.deviations                    # shape of behavioural deviations (prints less / more / other)
-python3 -m cexval.g3_afl --shard 0/2 & python3 -m cexval.g3_afl --shard 1/2; wait   # ~1.5 h: 30 s of AFL++ per survivor
+python3 -m cexval.g3_afl --shard 0/8 & ...; wait  # ~13 CPU-hours: G3 and G3d, 20,000 executions each per survivor
 python3 -m cexval.analysis                      # summary.json, analysis/macros.tex, analysis/tables, analysis/figures
 ```
 
@@ -128,9 +151,21 @@ a copy of the paper's LaTeX sources.
 **Other LLMs.** The 121 prompts are in `data/prompts/txt/` (exactly what AI-SSD's Phase 2 would send). Put one answer per
 CVE in `data/llm_responses/<model>/<CVE>.txt` and run the campaign: every model folder is evaluated the same way.
 
-Budgets are environment variables (`CEXVAL_G1`, `CEXVAL_G2B`, `CEXVAL_G2T`, `CEXVAL_G3S`, `CEXVAL_SEED`); the defaults are the
-ones used in the paper. Every input is generated from a fixed seed, so a re-run produces the same inputs and verdicts
-(timings, and AFL++'s exploration in G3, vary with the machine).
+Budgets are environment variables; the defaults are the ones used in the paper:
+
+| variable | default | meaning |
+|---|---|---|
+| `CEXVAL_MAX_MUTANTS` | 0 (all) | weakened fixes tested per CVE |
+| `CEXVAL_G1`, `CEXVAL_G1P` | 1000, 600 | G1 and G1p inputs per CVE |
+| `CEXVAL_G2T`, `CEXVAL_G2B`, `CEXVAL_G2C` | 2000, 1000, 400 | G2a cut points, G2b and G2c inputs per CVE |
+| `CEXVAL_REACH` | 300 | inputs checked with gcov for executing the fix (G1p's seeds) |
+| `CEXVAL_G3E`, `CEXVAL_G3S` | 20000, 120 | AFL++ executions per candidate and configuration, and the time cap in seconds |
+| `CEXVAL_G3_MUTANTS` | 200 | surviving mutants fuzzed by G3 and G3d (0 = all) |
+| `CEXVAL_SEED` | 20261201 | seed of every random choice |
+| `CEXVAL_JOBS`, `CEXVAL_G3_JOBS` | threads/2, threads | parallel campaign processes and AFL++ instances |
+
+Every input, and every AFL++ run, starts from a fixed seed, so a re-run produces the same inputs and, up to timing
+(hangs, AFL++'s time cap), the same verdicts.
 
 **Determinism.** Every execution runs in an empty network namespace (`unshare -n` as root, `unshare -rn` otherwise).
 Most PoC command lines lack `-n`, so tcpdump resolves addresses; with a reachable resolver a lookup can stall for the
@@ -152,27 +187,9 @@ variants and reports where their V−/V+ verdicts differ.
 
 ## Results
 
-Headline numbers (all generated into `results/analysis/macros.tex` by `cexval.analysis`; per-CVE records in `results/campaign/`):
-
-| | |
-|---|---|
-| CVEs studied (replicated on both harnesses) | 122 of 123 |
-| Related inputs generated | 104,401 (49,061 vulnerability-relevant) |
-| LLM patches accepted by conventional validation (build + PoC + SAST) | 148 of 240 |
-| … rejected by a counterexample | 1 |
-| … deviating from V+ on legitimate inputs | 18 |
-| … still overflowing on further PoCs committed with the fix | 2 |
-| Accepted on stock libpcap but over-reading on the PoC itself | 2 |
-| Weakened fixes accepted by conventional validation | 278 |
-| … rejected by counterexamples (G1–G3) | 21 (7.6%) |
-| … rejected by counterexamples or the regression suite | 37 (13.3%) |
-| … whose weakened line no G1/G2 input executes | 148 |
-| Median time to the first rejecting counterexample | 3.33 s of execution |
-| Median wall time to check one candidate on all inputs | 3.7 s (2 vCPU) |
-
-In short: passing the PoC is weak evidence. Counterexamples derived from the PoC reject weakened capture-length checks that an
-input reaches, within seconds. Weakened checks that no input executes, and claimed-length checks still backed by a capture check,
-mostly stay invisible, to our inputs and to the regression suite alike. See Section V of the paper.
+The headline numbers are in [`results/analysis/headline.md`](results/analysis/headline.md), every number reported in the
+paper is in [`results/analysis/macros.tex`](results/analysis/macros.tex) (both generated by `cexval.analysis`), and the
+per-CVE records are in `results/campaign/` and `results/g3/`. See Section V of the paper for the discussion.
 
 ## Safety
 

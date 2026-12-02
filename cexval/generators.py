@@ -8,14 +8,25 @@ only the crashing ("focus") packet is changed.
   G1  PoC-seeded mutation      AFL-style havoc on the focus packet: bit flips,
                                interesting 8/16/32-bit values, small arithmetic,
                                block deletion/duplication, truncation
+  G1p patch-reaching havoc     the same havoc, seeded with the generated inputs
+                               that execute the lines the developer fix changed
+                               (measured with gcov on V+) instead of the PoC
+                               alone: inputs that trigger the patch, after
+                               Eberlein et al., "Which Inputs Trigger My Patch?"
   G2  vulnerability-directed   (a) capture-length sweep: the focus packet cut at
                                every length, probing each bounds check on the
                                path to the vulnerable read; (b) boundary values
                                derived from the developer fix (integer constants
                                the fix compares against, +/-1) written at the
-                               input bytes that control the V- crash
+                               input bytes that control the V- crash; (c) the
+                               same for the constants the LLM patches' own
+                               checks use: a patch-based description of what
+                               the candidate guards, after PVDF (Sha et al.)
   G3  coverage-guided fuzzing  AFL++ on the candidate build, seeded with the
-                               trigger and G1/G2 discriminating inputs (afl.py)
+                               trigger and G1/G2 inputs; G3d directs it at the
+                               fix (feedback only from the files the fix
+                               changes, seeds that execute the fix, MOpt
+                               mutation scheduling) (g3_afl.py)
 """
 from __future__ import annotations
 
@@ -37,7 +48,7 @@ GENERIC_BOUNDARIES = [0, 1, 2, 3, 4, 7, 8, 0x7F, 0x80, 0xFF, 0x100, 0x7FFF, 0x80
 
 @dataclass
 class GenInput:
-    gen: str          # G1 | G2T | G2B | SEED
+    gen: str          # SEED | G1 | G1P | G2T | G2B | G2C
     desc: str
     capture: pcapio.Capture
 
@@ -129,16 +140,22 @@ def _havoc_once(data: bytearray, rng: random.Random) -> Tuple[bytearray, str]:
     return data, f"rand8@{pos}"
 
 
-def g1_havoc(base: pcapio.Capture, count: int, seed: int) -> Iterator[GenInput]:
+def g1_havoc(base: pcapio.Capture, count: int, seed: int, seeds: Optional[Sequence[bytes]] = None,
+             gen: str = "G1", seen: Optional[set] = None) -> Iterator[GenInput]:
+    """``count`` distinct inputs, each 1, 2 or 4 stacked havoc operations applied to the
+    focus packet of the PoC or, for G1p, to the focus packet of one of ``seeds``."""
     rng = random.Random(seed)
-    seen = {bytes(_focus(base).data)}
-    tries = 0
-    while count > 0 and tries < count * 20:
+    seen = seen if seen is not None else set()
+    seen.add(bytes(_focus(base).data))
+    starts = list(seeds) if seeds else [bytes(_focus(base).data)]
+    tries, budget = 0, count
+    while count > 0 and tries < budget * 20:
         tries += 1
         cap = base.copy()
         pkt = _focus(cap)
-        data = bytearray(pkt.data)
-        descs = []
+        k = rng.randrange(len(starts))
+        data = bytearray(starts[k])
+        descs = [f"seed{k}"] if seeds else []
         for _ in range(1 << rng.randint(0, 2)):
             data, d = _havoc_once(data, rng)
             descs.append(d)
@@ -147,7 +164,7 @@ def g1_havoc(base: pcapio.Capture, count: int, seed: int) -> Iterator[GenInput]:
         seen.add(bytes(data))
         _set_len(pkt, data)
         count -= 1
-        yield GenInput("G1", "+".join(descs), cap)
+        yield GenInput(gen, "+".join(descs), cap)
 
 
 # ---------------------------------------------------------------- G2a: capture-length sweep
@@ -230,6 +247,42 @@ def sensitive_offsets(base: pcapio.Capture, differs: Callable[[pcapio.Capture], 
         if differs(cap):
             out.append(i)
     return out
+
+
+def g2_llm_boundary(base: pcapio.Capture, offsets: Sequence[int], llm_consts: Sequence[int],
+                    count: int, seed: int) -> Iterator[GenInput]:
+    """G2c: boundary values (c-1, c, c+1) of the integer constants on the lines the LLM
+    patches added that the developer fix does not use, written as 8/16/32-bit big/little-
+    endian integers at the sensitive offsets. They probe the checks a candidate added
+    itself, where it can differ from the developer fix."""
+    rng = random.Random(seed)
+    data0 = bytes(_focus(base).data)
+    L = len(data0)
+    vals = sorted({c + d for c in llm_consts for d in (-1, 0, 1) if 0 <= c + d <= 0xFFFFFFFF})
+    items = []
+    for off in offsets:
+        for v in vals:
+            if v <= 0xFF:
+                items.append((off, 1, ">", v))
+            for w in (2, 4):
+                if v < 256 ** w and off + w <= L:
+                    items += [(off, w, ">", v), (off, w, "<", v)]
+    items = list(dict.fromkeys(items))
+    rng.shuffle(items)
+    seen = {data0}
+    n = 0
+    for off, w, en, v in items:
+        if n >= count:
+            break
+        data = bytearray(data0)
+        data[off:off + w] = struct.pack({1: "B", 2: en + "H", 4: en + "I"}[w], v)
+        if bytes(data) in seen:
+            continue
+        seen.add(bytes(data))
+        cap = base.copy()
+        _focus(cap).data = data
+        n += 1
+        yield GenInput("G2C", f"llm:{w}{'BE' if en == '>' else 'LE'}={v:#x}@{off}", cap)
 
 
 def g2_boundary(base: pcapio.Capture, offsets: Sequence[int], fix_consts: Sequence[int],

@@ -319,7 +319,10 @@ def generate(path: str, vminus_text: str, vplus_text: str) -> List[Mutant]:
 
 
 def sample(mutants: List[Mutant], k: int, seed: int) -> List[Mutant]:
-    """Operator-stratified sample of at most k mutants (round-robin over operators)."""
+    """Operator-stratified sample of at most k mutants (round-robin over operators); k <= 0
+    keeps every mutant. The order does not depend on k, so a mutant keeps its id."""
+    if k <= 0:
+        k = len(mutants)
     rng = random.Random(seed)
     by_op: Dict[str, List[Mutant]] = {}
     for mu in mutants:

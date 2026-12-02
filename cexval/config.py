@@ -93,9 +93,16 @@ MAX_OUTPUT_BYTES = 64 * 1024 * 1024  # per-file cap inherited by children (runaw
 
 # Counterexample-search budgets (per CVE / per candidate).
 BUDGET = {
-    "g1_mutants": int(os.environ.get("CEXVAL_G1", "300")),     # PoC-seeded havoc inputs
-    "g2_boundary": int(os.environ.get("CEXVAL_G2B", "400")),   # diff-directed boundary values
-    "g2_truncation": int(os.environ.get("CEXVAL_G2T", "320")), # max truncation points (+ <=92 extensions)
-    "g3_seconds": int(os.environ.get("CEXVAL_G3S", "30")),     # AFL++ time per candidate
+    "g1_mutants": int(os.environ.get("CEXVAL_G1", "1000")),     # G1: PoC-seeded havoc inputs
+    "g1_patch": int(os.environ.get("CEXVAL_G1P", "600")),       # G1p: havoc on inputs that execute the fix
+    "g2_boundary": int(os.environ.get("CEXVAL_G2B", "1000")),   # G2b: fix-derived boundary values
+    "g2_llm": int(os.environ.get("CEXVAL_G2C", "400")),         # G2c: boundary values from the LLM patches' checks
+    "g2_truncation": int(os.environ.get("CEXVAL_G2T", "2000")), # G2a: max truncation points (+ <=92 extensions)
+    "reach_sample": int(os.environ.get("CEXVAL_REACH", "300")), # inputs checked (gcov) for executing the fix
+    "g3_execs": int(os.environ.get("CEXVAL_G3E", "20000")),     # AFL++ executions per candidate and configuration
+    "g3_seconds": int(os.environ.get("CEXVAL_G3S", "120")),     # ... capped at this many seconds
+    "g3_mutants": int(os.environ.get("CEXVAL_G3_MUTANTS", "200")),  # surviving mutants fuzzed (0 = all)
 }
+# Weakened fixes (mutants) tested per CVE; 0 = every mutant the operators generate.
+MAX_MUTANTS = int(os.environ.get("CEXVAL_MAX_MUTANTS", "0"))
 SEED = int(os.environ.get("CEXVAL_SEED", "20261201"))

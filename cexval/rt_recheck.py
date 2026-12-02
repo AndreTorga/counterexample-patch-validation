@@ -9,7 +9,7 @@ every candidate with a regression-suite difference, all tests on V-, V+ and the
 candidate and classifies each test with the same rule as the counterexamples
 (differential.judge). It adds ``rt3`` to each candidate record.
 
-    python3 -m cexval.rt_recheck
+    python3 -m cexval.rt_recheck [--shard i/n]
 """
 from __future__ import annotations
 
@@ -23,9 +23,15 @@ from .differential import judge, input_class
 from .subjects import subjects_by_cve
 
 
-def main():
+def main(argv=None):
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--shard", default="0/1", help="i/n: process every n-th CVE starting at i")
+    args = ap.parse_args(argv)
+    si, sn = (int(x) for x in args.shard.split("/"))
     subj = subjects_by_cve()
-    for f in sorted((config.RESULTS / "campaign").glob("CVE-*.json")):
+    files = sorted((config.RESULTS / "campaign").glob("CVE-*.json"))
+    for f in [f for k, f in enumerate(files) if k % sn == si]:
         d = json.loads(f.read_text())
         cands = [c for c in d.get("candidates", []) if (c.get("rt") or {}).get("failing", 0) > 0 and "rt3" not in c]
         if not cands:

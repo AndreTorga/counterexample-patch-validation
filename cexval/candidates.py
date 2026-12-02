@@ -22,7 +22,6 @@ sys.path.insert(0, str(config.AISSD_PIPELINE))
 import patch_generator as pg  # noqa: E402  (AI-SSD Phase 2: response parsing / application)
 
 LLM_RESPONSES = config.DATA / "llm_responses"
-MAX_MUTANTS = 6
 
 
 @dataclass
@@ -73,7 +72,7 @@ def llm_candidates(s: Subject, cb: CveBuild, models: Optional[List[str]] = None)
     return out
 
 
-def mutant_candidates(s: Subject, cb: CveBuild, k: int = MAX_MUTANTS) -> List[Candidate]:
+def mutant_candidates(s: Subject, cb: CveBuild, k: Optional[int] = None) -> List[Candidate]:
     pool: List[mutants.Mutant] = []
     for rel in s.revert_files:
         if not rel.endswith(".c"):
@@ -82,7 +81,7 @@ def mutant_candidates(s: Subject, cb: CveBuild, k: int = MAX_MUTANTS) -> List[Ca
         if a is None or b is None:
             continue
         pool += mutants.generate(rel, a.decode("latin-1"), b.decode("latin-1"))
-    picked = mutants.sample(pool, k, seed=config.SEED + int(s.cve.split("-")[-1]))
+    picked = mutants.sample(pool, config.MAX_MUTANTS if k is None else k, seed=config.SEED + int(s.cve.split("-")[-1]))
     out = []
     for mu in picked:
         out.append(Candidate(f"mut:{mu.mid}", "mutant", {mu.file: mu.content.encode("latin-1")},

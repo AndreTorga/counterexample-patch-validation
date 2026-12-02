@@ -39,8 +39,10 @@ class CveBuild:
     """One CVE's build tree plus the binaries built from it."""
 
     def __init__(self, subject: Subject, root: Optional[Path] = None, cc: Optional[str] = None,
-                 cflags: Optional[str] = None, ldflags: Optional[str] = None):
+                 cflags: Optional[str] = None, ldflags: Optional[str] = None,
+                 extra_env: Optional[Dict[str, str]] = None):
         self.s = subject
+        self.extra_env = dict(extra_env or {})
         self.cc = cc or config.CC
         self.cflags = cflags or config.CFLAGS
         self.ldflags = ldflags if ldflags is not None else config.LDFLAGS
@@ -60,6 +62,7 @@ class CveBuild:
         env["CC"] = self.cc
         env["CFLAGS"] = self.cflags
         env["LDFLAGS"] = self.ldflags
+        env.update(self.extra_env)
         return env
 
     def _save(self):
@@ -171,7 +174,11 @@ class CveBuild:
             out = None
             if ok:
                 out = self.bin / name
-                shutil.copy2(self.tree / "tcpdump", out)
+                # copy, then rename: a binary still executing (e.g. after an interrupted run) is
+                # replaced instead of failing with "text file busy"
+                tmp = self.bin / f".{name}.tmp"
+                shutil.copy2(self.tree / "tcpdump", tmp)
+                os.replace(tmp, out)
                 if stock_too:
                     self.relink_stock(name)
         finally:

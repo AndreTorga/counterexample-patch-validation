@@ -1,16 +1,19 @@
 """Per-CVE campaign: conventional validation, then counterexample-guided validation.
 
-    python3 -m cexval.campaign [--only CVE-...] [--no-mutants] [--no-llm]
+    python3 -m cexval.campaign [--only CVE-...] [--no-mutants] [--no-llm] [--shard i/n]
 
 For every replicated CVE:
   1. derive related inputs from the trigger (G1 PoC-seeded mutation, G2T
-     capture-length sweep, G2B fix-derived boundary values) and run them on V-
-     and V+ (cached; shared by every candidate of the CVE);
-  2. for every candidate (LLM patches, fix mutants): build it, apply AI-SSD's
+     capture-length sweep, G2B fix-derived and G2C LLM-patch-derived boundary
+     values) and run them on V- and V+ (cached; shared by every candidate);
+  2. measure with gcov which of them execute the lines the developer fix changed
+     and derive G1P (havoc seeded with those inputs); run these on V- and V+ too;
+  3. for every candidate (LLM patches, fix mutants): build it, apply AI-SSD's
      conventional validation (build, PoC, SAST for LLM patches), then run the
      usable inputs and tcpdump's regression suite and derive the three-arm
      verdict; minimise the first vulnerability counterexample.
-Results: results/campaign/<CVE>.json (one record per CVE, resumable).
+Results: results/campaign/<CVE>.json (one record per CVE, resumable). Shards (--shard
+i/n) take every n-th CVE, so n processes can share the work.
 """
 from __future__ import annotations
 
@@ -33,7 +36,7 @@ from .minimize import minimize_bytes
 from .subjects import Subject, load_subjects
 
 OUT = config.RESULTS / "campaign"
-GEN_ORDER = ["G2T", "G2B", "G1"]
+GEN_ORDER = ["G2T", "G2B", "G2C", "G1", "G1P"]
 
 
 def _o2d(o: runner.Outcome) -> Dict:
@@ -83,6 +86,7 @@ class CveCampaign:
             self.base = trigger
             self.inputs = [("SEED", "trigger", trigger)]
             self.rec["focus_packet"] = None
+            self.offs = []
             return
         base, k = G.focus_capture(trigger, lambda c: fails(self._run(self.vm, c)))
         self.base = base
@@ -102,6 +106,17 @@ class CveCampaign:
                     consts += G.fix_constants(a.decode("latin-1"), b.decode("latin-1"))
         consts = sorted(set(consts))
         self.rec["fix_constants"] = consts[:64]
+        # constants the LLM patches' own added lines use that the developer fix does not (G2C)
+        llm_consts = set()
+        vfile = git_show(self.s.parent, self.s.file_path)
+        if vfile is not None:
+            vtext = vfile.decode("utf-8", "replace")
+            for c in llm_candidates(self.s, self.cb):
+                new = c.files.get(self.s.file_path)
+                if not c.apply_error and new is not None:
+                    llm_consts.update(G.fix_constants(vtext, new.decode("utf-8", "replace")))
+        llm_consts = sorted(llm_consts - set(consts))
+        self.rec["llm_constants"] = llm_consts[:64]
 
         ts = time.monotonic()
         offs = G.sensitive_offsets(base, lambda c: self._run(self.vm, c).behaviour() != base_key, 384)
@@ -109,45 +124,60 @@ class CveCampaign:
         self.rec["timing"]["sensitivity_scan_s"] = round(time.monotonic() - ts, 2)
         if len(offs) < 4:  # nothing distinguishes: fall back to every offset
             offs = list(range(len(focus.data)))
-        inputs = [("SEED", "focus-prefix of trigger", base)]
-        inputs += [(g.gen, g.desc, g.capture) for g in G.g2_truncation(base, config.BUDGET["g2_truncation"])]
-        inputs += [(g.gen, g.desc, g.capture) for g in G.g2_boundary(base, offs, consts, config.BUDGET["g2_boundary"], seed)]
-        inputs += [(g.gen, g.desc, g.capture) for g in G.g1_havoc(base, config.BUDGET["g1_mutants"], seed)]
+        self.offs, self.seed = offs, seed
+        gens = [G.g2_truncation(base, config.BUDGET["g2_truncation"]),
+                G.g2_boundary(base, offs, consts, config.BUDGET["g2_boundary"], seed),
+                G.g2_llm_boundary(base, offs, llm_consts, config.BUDGET["g2_llm"], seed),
+                G.g1_havoc(base, config.BUDGET["g1_mutants"], seed)]
+        inputs, self.seen = [("SEED", "focus-prefix of trigger", base)], {base.to_bytes()}
+        for g in (x for gen in gens for x in gen):
+            key = g.capture.to_bytes()
+            if key not in self.seen:          # the same input from two generators is run once
+                self.seen.add(key)
+                inputs.append((g.gen, g.desc, g.capture))
         self.inputs = inputs
         self.rec["timing"]["input_generation_s"] = round(time.monotonic() - t0, 2)
 
-    def run_references(self):
-        """Write the inputs and run them on V- and V+."""
+    def run_references(self, items=None):
+        """Write the inputs (``items``, default all of make_inputs') and run them on V- and V+.
+        Can be called again to add inputs; the index and the input statistics accumulate."""
         t0 = time.monotonic()
-        self.index = []
-        counters = Counter()
-        for gen, desc, cap in self.inputs:
-            counters[gen] += 1
-            iid = f"{gen}_{counters[gen]:04d}"
-            self.index.append({"iid": iid, "gen": gen, "desc": desc, "path": self._write(cap, iid)})
-        pairs = [(x["iid"], x["path"]) for x in self.index]
-        self.om = runner.run_many(self.vm, pairs, self.s.flags, timeout=self.timeout)
-        self.op = runner.run_many(self.vp, pairs, self.s.flags, timeout=self.timeout)
+        if not hasattr(self, "index"):
+            self.index, self.om, self.op, self._counters = [], {}, {}, Counter()
+            self.rec["hang_confirm_vplus"] = {"checked": 0, "refuted": 0}
+        new = []
+        for gen, desc, cap in (self.inputs if items is None else items):
+            self._counters[gen] += 1
+            iid = f"{gen}_{self._counters[gen]:04d}"
+            new.append({"iid": iid, "gen": gen, "desc": desc, "path": self._write(cap, iid)})
+        pairs = [(x["iid"], x["path"]) for x in new]
+        om = runner.run_many(self.vm, pairs, self.s.flags, timeout=self.timeout)
+        op = runner.run_many(self.vp, pairs, self.s.flags, timeout=self.timeout)
         # a V+ hang excludes the input; make sure it is a real one
-        paths = dict(pairs)
-        chk, ref = runner.confirm_hangs(self.vp, self.op, paths, self.s.flags, [i for i, _ in pairs],
+        chk, ref = runner.confirm_hangs(self.vp, op, dict(pairs), self.s.flags, [i for i, _ in pairs],
                                         timeout=max(2.0, 2 * self.timeout), max_checks=20)
-        self.rec["hang_confirm_vplus"] = {"checked": chk, "refuted": ref}
-        cls = Counter()
+        self.rec["hang_confirm_vplus"]["checked"] += chk
+        self.rec["hang_confirm_vplus"]["refuted"] += ref
+        self.om.update(om)
+        self.op.update(op)
+        for x in new:
+            x["class"] = input_class(self.om[x["iid"]], self.op[x["iid"]])
+        self.index += new
+        cls = Counter(x["class"] for x in self.index)
         per_gen = {}
         for x in self.index:
-            c = input_class(self.om[x["iid"]], self.op[x["iid"]])
-            x["class"] = c
-            cls[c] += 1
-            per_gen.setdefault(x["gen"], Counter())[c] += 1
+            per_gen.setdefault(x["gen"], Counter())[x["class"]] += 1
         self.rec["inputs"] = {"total": len(self.index), "classes": dict(cls),
                               "per_gen": {g: dict(v) for g, v in per_gen.items()},
                               "vminus_sites": dict(Counter(
                                   (self.om[x["iid"]].dissector or self.om[x["iid"]].func or "-")
                                   for x in self.index if self.om[x["iid"]].crashed).most_common(10))}
-        self.rec["timing"]["reference_runs_s"] = round(time.monotonic() - t0, 2)
-        self.rec["timing"]["reference_exec_cpu_s"] = round(sum(o.elapsed for o in self.om.values()) +
-                                                            sum(o.elapsed for o in self.op.values()), 2)
+        tm = self.rec["timing"]
+        tm["reference_runs_s"] = round(tm.get("reference_runs_s", 0) + time.monotonic() - t0, 2)
+        tm["reference_exec_cpu_s"] = round(sum(o.elapsed for o in self.om.values()) +
+                                           sum(o.elapsed for o in self.op.values()), 2)
+
+    def write_inputs(self):
         (self.dir / "inputs.json").write_text(json.dumps(
             [{**x, "vminus": _o2d(self.om[x["iid"]]), "vplus": _o2d(self.op[x["iid"]])} for x in self.index]))
 
@@ -191,13 +221,11 @@ class CveCampaign:
             return
         self.cov_lines["POC"] = self.cov.run_inputs([self.cb.trigger()], self.s.flags, self.timeout)
         for g in GEN_ORDER:
-            paths = [x["path"] for x in self.index if x["gen"] == g and x["class"] != "VPLUS_FAIL"]
-            self.cov_lines[g] = self.cov.run_inputs(paths, self.s.flags, self.timeout) if paths else {}
+            self._cover(g)
         tsel = time.monotonic()
         self.rt_sel = self.cov.test_selection(self.rt)
         # lines the developer fix added/changed, and how many of them each source executes
         import difflib
-        fixcov = {}
         self.fix_added: Dict[str, set] = {}
         for f in files:
             a, b = git_show(self.s.parent, f), git_show(self.s.fix_commit, f)
@@ -205,8 +233,19 @@ class CveCampaign:
                 continue
             sm = difflib.SequenceMatcher(a=a.decode("latin-1").splitlines(), b=b.decode("latin-1").splitlines(),
                                          autojunk=False)
-            added = {j + 1 for tag, i1, i2, j1, j2 in sm.get_opcodes() if tag != "equal" for j in range(j1, j2)}
-            self.fix_added[f] = added
+            self.fix_added[f] = {j + 1 for tag, i1, i2, j1, j2 in sm.get_opcodes() if tag != "equal"
+                                 for j in range(j1, j2)}
+        self._fix_rows()
+        self.rec["timing"]["coverage_s"] = round(tsel - t0, 2)
+        self.rec["timing"]["rt_selection_s"] = round(time.monotonic() - tsel, 2)
+
+    def _cover(self, g: str):
+        paths = [x["path"] for x in self.index if x["gen"] == g and x["class"] != "VPLUS_FAIL"]
+        self.cov_lines[g] = self.cov.run_inputs(paths, self.s.flags, self.timeout) if paths else {}
+
+    def _fix_rows(self):
+        fixcov = {}
+        for f, added in self.fix_added.items():
             row = {"added_lines": len(added)}
             for src, per_file in self.cov_lines.items():
                 row[src] = len(added & per_file.get(f, set()))
@@ -216,8 +255,40 @@ class CveCampaign:
         self.rec["coverage"] = {"fix_lines": fixcov,
                                 "rt_selected": {f: len(v) for f, v in self.rt_sel.items()},
                                 "rt_total": len(self.rt)}
-        self.rec["timing"]["coverage_s"] = round(tsel - t0, 2)
-        self.rec["timing"]["rt_selection_s"] = round(time.monotonic() - tsel, 2)
+
+    def make_patch_inputs(self):
+        """G1P: inputs that trigger the patch. Run a sample of the inputs on the gcov build of V+,
+        keep those that execute a line the developer fix changed, and apply havoc to them."""
+        t0 = time.monotonic()
+        info = {"checked": 0, "reach": 0, "seeds": 0, "fallback": True}
+        self.rec["g1p"] = info
+        if not getattr(self, "fix_added", None) or not self.base.packets():
+            return
+        rng = random.Random(self.seed + 1)
+        pool = [x for x in self.index if x["class"] != "VPLUS_FAIL"]
+        sample = rng.sample(pool, min(len(pool), config.BUDGET["reach_sample"]))
+        reach = []
+        for x in sample:
+            ex = self.cov.run_inputs([x["path"]], self.s.flags, self.timeout)
+            x["reach_fix"] = any(ex.get(f, set()) & added for f, added in self.fix_added.items())
+            if x["reach_fix"]:
+                reach.append(x)
+        info.update(checked=len(sample), reach=len(reach))
+        seeds = []
+        for x in reach:
+            cap = pcapio.load(x["path"])
+            if cap.packets():
+                seeds.append(bytes(cap.packets()[-1].data))
+        seeds = list(dict.fromkeys(seeds))
+        info.update(seeds=len(seeds), fallback=not seeds)
+        new = [(g.gen, g.desc, g.capture) for g in
+               G.g1_havoc(self.base, config.BUDGET["g1_patch"], self.seed + 1, seeds=seeds or None, gen="G1P",
+                          seen={bytes(c.packets()[-1].data) for _, _, c in self.inputs if c.packets()})]
+        self.inputs += new
+        self.run_references(new)
+        self._cover("G1P")
+        self._fix_rows()
+        self.rec["timing"]["g1p_s"] = round(time.monotonic() - t0, 2)
 
     # ------------------------------------------------------------------ candidates
     def evaluate(self, cand: Candidate, sast_base) -> Dict:
@@ -374,6 +445,9 @@ class CveCampaign:
         self.run_references()
         self.run_regression_reference()
         self.run_coverage()
+        if getattr(self, "cov_lines", None):
+            self.make_patch_inputs()
+        self.write_inputs()
         sast_base = None
         cands: List[Candidate] = []
         if do_llm:
@@ -405,11 +479,13 @@ def main(argv=None):
     ap.add_argument("--no-mutants", action="store_true")
     ap.add_argument("--no-llm", action="store_true")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--shard", default="0/1", help="i/n: process every n-th CVE starting at i")
     args = ap.parse_args(argv)
     only = [c for c in args.only.split(",") if c] or None
     OUT.mkdir(parents=True, exist_ok=True)
     rep = json.load(open(config.RESULTS / "replication.json"))
-    subjects = [s for s in load_subjects(only) if s.cve in rep]
+    si, sn = (int(x) for x in args.shard.split("/"))
+    subjects = [s for k, s in enumerate(x for x in load_subjects(only) if x.cve in rep) if k % sn == si]
     for i, s in enumerate(subjects, 1):
         out = OUT / f"{s.cve}.json"
         if out.exists() and not args.force:

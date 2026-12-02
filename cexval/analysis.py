@@ -120,9 +120,24 @@ def candidates(camp):
             yield cve, d, c
 
 
+GENS = ("G1", "G1P", "G2T", "G2B", "G2C")
+GEN_KEYS = {"G1": "GOne", "G1P": "GOneP", "G2T": "GTwoT", "G2B": "GTwoB", "G2C": "GTwoC"}
+
+
+def afl_runs(g3, cve, cid):
+    """(G3, G3d) results of a candidate; each None if that configuration did not fuzz it."""
+    r = g3.get(cve, {}).get("candidates", {}).get(cid) or {}
+    d = r.get("directed") or {}
+    return (r if "fuzz" in r else None), (d if "fuzz" in d else None)
+
+
 def g3_result(g3, cve, cid):
-    r = g3.get(cve, {}).get("candidates", {}).get(cid)
-    return r if r and "fuzz" in r else None
+    """AFL++ evidence on a candidate, G3 and G3d combined (None if neither fuzzed it)."""
+    plain, directed = afl_runs(g3, cve, cid)
+    if plain is None and directed is None:
+        return None
+    return {"rejected": bool((plain or {}).get("rejected") or (directed or {}).get("rejected")),
+            "plain": plain, "directed": directed}
 
 
 def rt_hit(c):
@@ -178,6 +193,7 @@ def main(argv=None):
     prompts = len(list((config.DATA / "prompts").glob("CVE-*.json")))
     M["NpromptCves"] = str(prompts)
     M["GthreeSeconds"] = str(config.BUDGET["g3_seconds"])
+    M["GthreeExecs"] = f"{config.BUDGET['g3_execs']:,}"
 
     # inputs and the developer fix as a reference
     tot_inputs = sum(d["inputs"]["total"] for d in camp.values())
@@ -198,6 +214,22 @@ def main(argv=None):
         for g, v in d["inputs"]["per_gen"].items():
             vpf_gen[g] += v.get("VPLUS_FAIL", 0)
     S["inputs"]["vplus_fail_per_gen"] = dict(vpf_gen)
+    per_gen_tot = Counter()
+    for d in camp.values():
+        for g, v in d["inputs"]["per_gen"].items():
+            per_gen_tot[g] += sum(v.values())
+    S["inputs"]["per_gen"] = dict(per_gen_tot)
+    for gname, key in GEN_KEYS.items():
+        M[f"Ninputs{key}"] = f"{per_gen_tot[gname]:,}"
+        M[f"MedInputs{key}"] = f"{median([sum(d['inputs']['per_gen'].get(gname, {}).values()) for d in camp.values()]):.0f}"
+    for k, key in (("g1_mutants", "GOne"), ("g1_patch", "GOneP"), ("g2_boundary", "GTwoB"),
+                   ("g2_llm", "GTwoC"), ("g2_truncation", "GTwoT"), ("reach_sample", "Reach"),
+                   ("g3_mutants", "GThreeMutants")):
+        M[f"Budget{key}"] = f"{config.BUDGET[k]:,}"
+    g1p = [d.get("g1p") or {} for d in camp.values()]
+    M["NcvesGOnePSeeds"] = str(sum(1 for x in g1p if x.get("seeds")))
+    M["MedGOnePReachPct"] = f"{median([100 * x['reach'] / x['checked'] for x in g1p if x.get('checked')]):.0f}"
+    M["NcvesGTwoC"] = str(sum(1 for d in camp.values() if d.get("llm_constants")))
     # where does V+ fail? in the very function the CVE fixed, or elsewhere
     same_fn = []
     for c in vplus_fail_cves:
@@ -305,6 +337,10 @@ def main(argv=None):
     M["NllmRejected"] = str(rej_all)
     M["NllmRejectedGOneTwo"] = str(v_all["REJECTED"])
     M["NllmRejectedGThree"] = str(v_all["REJECTED_G3"])
+    for key, idx in (("GThreePlain", 0), ("GThreeD", 1)):
+        M[f"NllmRejected{key}"] = str(sum(
+            1 for cve, d, c in llm_cv if (c.get("ce") or {}).get("verdict") != "REJECTED"
+            and (afl_runs(g3, cve, c["cid"])[idx] or {}).get("rejected")))
     M["NllmDeviates"] = str(v_all["DEVIATES"])
     M["NllmAgrees"] = str(v_all["AGREES"])
     M["PctLlmFar"] = pct(rej_all, len(llm_cv))
@@ -375,6 +411,8 @@ def main(argv=None):
         M[f"Pct{tag}DevGTwoT"] = pct(gens["G2T"], ngen)
         M[f"Pct{tag}DevGTwoB"] = pct(gens["G2B"], ngen)
         M[f"Pct{tag}DevGOne"] = pct(gens["G1"], ngen)
+        M[f"Pct{tag}DevGOneP"] = pct(gens["G1P"], ngen)
+        M[f"Pct{tag}DevGTwoC"] = pct(gens["G2C"], ngen)
         dev_stats[kind] = {"cands": ncand, "relation": dict(rel), "by_gen": dict(gens)}
     S["rq2"] = {"per_model": rq2, "all": dict(v_all), "ce_types": dict(ce_types), "same_site": same_site,
                 "min_bytes": mins, "rt_fail": len(rt_fail_llm), "agreement": agr, "deviations": dev_stats}
@@ -410,14 +448,16 @@ def main(argv=None):
     for cve, d, c in mut_cv:
         pg = c.get("ce_per_gen") or {}
         k = False
-        for gname in ("G1", "G2T", "G2B", "SEED"):
+        for gname in GENS + ("SEED",):
             if (pg.get(gname) or {}).get("first_reject"):
                 by_gen[gname] += 1
                 k = True
         r3 = g3_result(g3, cve, c["cid"])
         k3 = bool(r3 and r3.get("rejected"))
-        if k3:
+        if r3 and (r3["plain"] or {}).get("rejected"):
             by_gen["G3"] += 1
+        if r3 and (r3["directed"] or {}).get("rejected"):
+            by_gen["G3D"] += 1
         killed_any12 += k
         beh = rejected(c) or (c.get("ce") or {}).get("verdict") == "DEVIATES"
         killed_beh += beh
@@ -425,7 +465,7 @@ def main(argv=None):
         rt_kill += rt
         union += (k or k3 or rt)
         cov = c.get("mut_line_cov") or {}
-        path = "on" if cov.get("POC") else ("gen" if any(cov.get(g) for g in ("G1", "G2T", "G2B")) else "off")
+        path = "on" if cov.get("POC") else ("gen" if any(cov.get(g) for g in GENS) else "off")
         onpath[(path, "killed" if (k or k3) else "survived")] += 1
         kind = (kinds.get(f"{cve}|{c['cid']}") or {}).get("kind", "VALUE")
         backed = bool((kinds.get(f"{cve}|{c['cid']}") or {}).get("backed"))
@@ -447,9 +487,17 @@ def main(argv=None):
     n = len(mut_cv)
     M["NmutKilledGOneTwo"] = str(killed_any12)
     M["PctMutKilledGOneTwo"] = pct(killed_any12, n)
-    for gname, key in (("G1", "GOne"), ("G2T", "GTwoT"), ("G2B", "GTwoB"), ("G3", "GThree")):
+    for gname, key in list(GEN_KEYS.items()) + [("G3", "GThree"), ("G3D", "GThreeD")]:
         M[f"NmutKilled{key}"] = str(by_gen[gname])
         M[f"PctMutKilled{key}"] = pct(by_gen[gname], n)
+    # AFL++ on the mutants it fuzzed: the two configurations side by side
+    fz = [afl_runs(g3, cve, c["cid"]) for cve, d, c in mut_cv]
+    both = [(a, b) for a, b in fz if a is not None and b is not None]
+    M["NmutFuzzedBoth"] = str(len(both))
+    M["NmutFuzzedGThreeKilled"] = str(sum(1 for a, b in both if a.get("rejected")))
+    M["NmutFuzzedGThreeDKilled"] = str(sum(1 for a, b in both if b.get("rejected")))
+    M["NmutFuzzedOnlyGThreeD"] = str(sum(1 for a, b in both if b.get("rejected") and not a.get("rejected")))
+    M["NmutFuzzedOnlyGThree"] = str(sum(1 for a, b in both if a.get("rejected") and not b.get("rejected")))
     M["NmutKilledRt"] = str(rt_kill)
     M["PctMutKilledRt"] = pct(rt_kill, n)
     M["NmutKilledBehav"] = str(killed_beh)
@@ -610,12 +658,17 @@ def main(argv=None):
     M["MaxTtfcSeconds"] = f"{max(ttfc):.2f}" if ttfc else "0"
     M["MedCveTotalSeconds"] = f"{median(tot):.0f}"
     M["MedCovSeconds"] = f"{median(covt):.1f}"
-    for gname, key in (("G1", "GOne"), ("G2T", "GTwoT"), ("G2B", "GTwoB")):
-        M[f"MedTtfc{key}"] = f"{median(ttfc_gen[gname]):.2f}"
+    for gname, key in GEN_KEYS.items():
+        M[f"MedTtfc{key}"] = f"{median(ttfc_gen[gname]):.2f}" if ttfc_gen[gname] else "--"
     g3_runs = [r for d in g3.values() for r in d.get("candidates", {}).values() if r.get("fuzz")]
-    M["NgthreeRuns"] = str(len(g3_runs))
-    M["MedGthreeExecs"] = f"{median([r['fuzz']['execs_done'] for r in g3_runs]):,.0f}" if g3_runs else "0"
-    M["NgthreeRejected"] = str(sum(1 for r in g3_runs if r.get("rejected")))
+    g3d_runs = [r["directed"] for d in g3.values() for r in d.get("candidates", {}).values()
+                if (r.get("directed") or {}).get("fuzz")]
+    for key, runs in (("gthree", g3_runs), ("gthreed", g3d_runs)):
+        K = key[0].upper() + key[1:]
+        M[f"N{key}Runs"] = str(len(runs))
+        M[f"Med{K}Execs"] = f"{median([r['fuzz']['execs_done'] for r in runs]):,.0f}" if runs else "0"
+        M[f"Med{K}Edges"] = f"{median([r['fuzz'].get('edges_found', 0) for r in runs]):,.0f}" if runs else "0"
+        M[f"N{key}Rejected"] = str(sum(1 for r in runs if r.get("rejected")))
     S["rq5"] = {"ce_s": ce_times, "ttfc": ttfc, "ttfc_gen": {k: v for k, v in ttfc_gen.items()},
                 "cv_s": cv_times, "ref_s": ref, "total_s": tot}
 
@@ -629,7 +682,36 @@ def main(argv=None):
     _DERIVED_PATH.write_text(json.dumps(_DERIVED, indent=1, sort_keys=True))
     figures(S, M)
     tables(S, M, rq1, rq2)
+    headline(M)
     print(json.dumps({k: M[k] for k in sorted(M)}, indent=0))
+
+
+def headline(M):
+    """analysis/headline.md: the main numbers as a Markdown table (linked from the README)."""
+    g = lambda k: M.get(k, "?")
+    rows = [
+        ("CVEs studied (replicated on both harnesses)", f"{g('NcvesStudy')} of {g('NcvesAissdConfirmed')}"),
+        ("Related inputs generated", f"{g('NinputsTotal')} ({g('NinputsVuln')} vulnerability-relevant)"),
+        ("… per generator: G1 / G1p / G2a / G2b / G2c",
+         " / ".join(g(f"Ninputs{k}") for k in ("GOne", "GOneP", "GTwoT", "GTwoB", "GTwoC"))),
+        ("LLM patches accepted by conventional validation (build + PoC + SAST)", f"{g('NllmCv')} of {g('NllmTotal')}"),
+        ("… rejected by a counterexample (G1–G3d)", f"{g('NllmRejected')} ({g('PctLlmFar')}%)"),
+        ("… rejected only by AFL++: G3 / G3d", f"{g('NllmRejectedGThreePlain')} / {g('NllmRejectedGThreeD')}"),
+        ("… deviating from V+ on legitimate inputs", g("NllmDeviates")),
+        ("… still overflowing on further PoCs committed with the fix", g("NllmRtVuln")),
+        ("Accepted on stock libpcap but over-reading on the PoC itself", g("NllmStockOnly")),
+        ("Weakened fixes accepted by conventional validation", g("NmutCv")),
+        ("… rejected by counterexamples (G1–G3d)", f"{g('NmutKilledUnionCe')} ({g('PctMutKilledUnionCe')}%)"),
+        ("… rejected per generator: G1 / G1p / G2a / G2b / G2c / G3 / G3d",
+         " / ".join(g(f"NmutKilled{k}") for k in ("GOne", "GOneP", "GTwoT", "GTwoB", "GTwoC", "GThree", "GThreeD"))),
+        ("… rejected by counterexamples or the regression suite", f"{g('NmutKilledUnion')} ({g('PctMutKilledUnion')}%)"),
+        ("… whose weakened line no G1/G2 input executes", g("NmutOffPath")),
+        ("Median time to the first rejecting counterexample", f"{g('MedTtfcSeconds')} s of execution"),
+        ("Median wall time to check one candidate on all inputs", f"{g('MedCeSeconds')} s"),
+    ]
+    text = ("<!-- generated by cexval/analysis.py from results/ -- do not edit -->\n"
+            "| | |\n|---|---|\n" + "".join(f"| {a} | {b} |\n" for a, b in rows))
+    (OUT / "headline.md").write_text(text)
 
 
 def tables(S, M, rq1, rq2):
@@ -704,11 +786,10 @@ def figures(S, M):
     # Fig: discovery on positive controls by generator vs regression suite
     r3 = S["rq3"]
     n = max(1, r3["cv"])
-    labels = ["G1\nhavoc", "G2a\nlength", "G2b\nvalues", "G3\nAFL++", "Regr.\nsuite", "Any"]
-    vals = [r3["by_gen"].get("G1", 0), r3["by_gen"].get("G2T", 0), r3["by_gen"].get("G2B", 0),
-            r3["by_gen"].get("G3", 0), r3["rt"], r3["union"]]
+    labels = ["G1", "G1p", "G2a", "G2b", "G2c", "G3", "G3d", "Regr.\nsuite", "Any"]
+    vals = [r3["by_gen"].get(g, 0) for g in ("G1", "G1P", "G2T", "G2B", "G2C", "G3", "G3D")] + [r3["rt"], r3["union"]]
     fig, ax = plt.subplots(figsize=(3.4, 1.5))
-    colors = ["#4C72B0", "#4C72B0", "#4C72B0", "#55A868", "#C44E52", "#8172B2"]
+    colors = ["#4C72B0"] * 5 + ["#55A868"] * 2 + ["#C44E52", "#8172B2"]
     bars = ax.bar(range(len(vals)), [100 * v / n for v in vals], color=colors, width=0.65)
     for b, v in zip(bars, vals):
         ax.text(b.get_x() + b.get_width() / 2, b.get_height() + 1, str(v), ha="center", va="bottom", fontsize=7)
@@ -723,8 +804,9 @@ def figures(S, M):
 
     # Fig: time to first rejecting counterexample (CDF), per generator
     fig, ax = plt.subplots(figsize=(3.4, 1.4))
-    for gname, lab, col in (("G2T", "G2a length sweep", "#4C72B0"), ("G2B", "G2b boundary values", "#DD8452"),
-                            ("G1", "G1 PoC-seeded", "#55A868")):
+    for gname, lab, col in (("G2T", "G2a length sweep", "#4C72B0"), ("G2B", "G2b fix values", "#DD8452"),
+                            ("G2C", "G2c LLM values", "#937860"), ("G1", "G1 PoC-seeded", "#55A868"),
+                            ("G1P", "G1p patch-reaching", "#C44E52")):
         xs = sorted(S["rq5"]["ttfc_gen"].get(gname, []))
         if xs:
             ys = [(i + 1) / len(xs) for i in range(len(xs))]
