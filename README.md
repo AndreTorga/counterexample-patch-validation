@@ -110,7 +110,7 @@ for r in results results-check; do python3 -c "import json,sys;d=json.load(open(
 ordinary users by default; see *Determinism* below. Use it for every `cexval` command, so that the work tree keeps one owner.)
 `setup.sh` was tested on a clean Ubuntu 24.04 install.
 
-**3. Re-run the whole study (about 5 h on 8 CPU threads, 3 h on 16, 9 h on 4; about 100 GB of disk; 16 GB RAM).**
+**3. Re-run the whole study (6.3 h on a 6-core, 12-thread laptop, a Ryzen 5 5600H with 13 GB of RAM; about 100 GB of disk).**
 Results go to `results-rerun/`, so the published `results/` stay as they are; every step resumes where it stopped, so
 just start the script again after an interruption. The campaign and AFL++ run in parallel: `CEXVAL_JOBS` campaign
 processes (default: half the CPU threads; each runs two executions at a time) and `CEXVAL_G3_JOBS` AFL++ instances
@@ -134,14 +134,14 @@ The individual steps, if you want to run them one by one (each resumes; `--only 
 ```bash
 export CEXVAL_WORK=$PWD/work CEXVAL_RESULTS=$PWD/results-rerun
 python3 -m cexval.replicate                     # ~35 min: V-/V+ for 123 CVEs, stock and exact-buffer libpcap
-python3 -m cexval.campaign --shard 0/4 &        # ~12 CPU-hours in all: run n shards (0/n ... n-1/n) in parallel
+python3 -m cexval.campaign --shard 0/4 &        # ~15 h in all: run n shards (0/n ... n-1/n) in parallel
 python3 -m cexval.campaign --shard 1/4 & ...; wait
 python3 -m cexval.tce                           # trivially equivalent mutants (identical code and data)
 python3 -m cexval.mutant_kinds                  # what each mutant weakens (captured / claimed length / value / hunk)
 python3 -m cexval.fix_overlap                   # LLM patch vs developer fix (memorisation signal)
 python3 -m cexval.rt_recheck                    # three-arm reading of failing regression tests (also takes --shard)
 python3 -m cexval.deviations                    # shape of behavioural deviations (prints less / more / other)
-python3 -m cexval.g3_afl --shard 0/8 & ...; wait  # ~13 CPU-hours: G3 and G3d, 20,000 executions each per survivor
+python3 -m cexval.g3_afl --shard 0/8 & ...; wait  # ~17 h in all: G3 and G3d, 20,000 executions each per survivor
 python3 -m cexval.analysis                      # summary.json, analysis/macros.tex, analysis/tables, analysis/figures
 ```
 

@@ -130,14 +130,26 @@
   "CVE-2016-7975": [
    "tcp_print"
   ],
+  "CVE-2017-11543": [
+   "compressed_sl_print"
+  ],
   "CVE-2017-12996": [
    "pimv2_print"
   ],
   "CVE-2017-12998": [
    "isis_print_mt_port_cap_subtlv"
   ],
+  "CVE-2017-12999": [
+   "isis_print_mt_capability_subtlv"
+  ],
   "CVE-2017-13001": [
    "xid_map_enter"
+  ],
+  "CVE-2017-13018": [
+   "pgm_print"
+  ],
+  "CVE-2017-13021": [
+   "frag6_print"
   ],
   "CVE-2017-13023": [
    "mobility_opt_print"

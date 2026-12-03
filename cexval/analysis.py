@@ -438,6 +438,7 @@ def main(argv=None):
     mut_cv = [x for x in groups["mutant"] if x[2].get("cv")]
     M["NmutCv"] = str(len(mut_cv))
     by_gen = Counter()
+    only_gen = Counter()          # mutants that exactly one generator rejects
     killed_any12 = 0
     killed_beh = 0
     rt_kill = 0
@@ -458,6 +459,11 @@ def main(argv=None):
             by_gen["G3"] += 1
         if r3 and (r3["directed"] or {}).get("rejected"):
             by_gen["G3D"] += 1
+        who = [g for g in GENS + ("SEED",) if (pg.get(g) or {}).get("first_reject")]
+        who += ["G3"] if r3 and (r3["plain"] or {}).get("rejected") else []
+        who += ["G3D"] if r3 and (r3["directed"] or {}).get("rejected") else []
+        if len(who) == 1:
+            only_gen[who[0]] += 1
         killed_any12 += k
         beh = rejected(c) or (c.get("ce") or {}).get("verdict") == "DEVIATES"
         killed_beh += beh
@@ -490,6 +496,17 @@ def main(argv=None):
     for gname, key in list(GEN_KEYS.items()) + [("G3", "GThree"), ("G3D", "GThreeD")]:
         M[f"NmutKilled{key}"] = str(by_gen[gname])
         M[f"PctMutKilled{key}"] = pct(by_gen[gname], n)
+        M[f"NmutOnly{key}"] = str(only_gen[gname])
+    # how far into its sequence each generator's first rejecting input lies (all accepted candidates)
+    late = {"G1": 300, "G2B": 400}
+    for gname, key in GEN_KEYS.items():
+        idx = [(((c.get("ce_per_gen") or {}).get(gname) or {}).get("first_reject") or {}).get("index")
+               for _, _, c in llm_cv + mut_cv]
+        idx = [i for i in idx if i is not None]
+        M[f"Nrej{key}"] = str(len(idx))
+        M[f"MedRejIndex{key}"] = f"{median(idx):.0f}" if idx else "--"
+        if gname in late:
+            M[f"Nrej{key}Late"] = str(sum(1 for i in idx if i > late[gname]))
     # AFL++ on the mutants it fuzzed: the two configurations side by side
     fz = [afl_runs(g3, cve, c["cid"]) for cve, d, c in mut_cv]
     both = [(a, b) for a, b in fz if a is not None and b is not None]
@@ -804,11 +821,11 @@ def figures(S, M):
 
     # Fig: time to first rejecting counterexample (CDF), per generator
     fig, ax = plt.subplots(figsize=(3.4, 1.4))
-    for gname, lab, col in (("G2T", "G2a length sweep", "#4C72B0"), ("G2B", "G2b fix values", "#DD8452"),
-                            ("G2C", "G2c LLM values", "#937860"), ("G1", "G1 PoC-seeded", "#55A868"),
-                            ("G1P", "G1p patch-reaching", "#C44E52")):
+    for gname, lab, col in (("G2T", "G2a length", "#4C72B0"), ("G2B", "G2b fix values", "#DD8452"),
+                            ("G2C", "G2c LLM values", "#937860"), ("G1", "G1 havoc", "#55A868"),
+                            ("G1P", "G1p patch havoc", "#C44E52")):
         xs = sorted(S["rq5"]["ttfc_gen"].get(gname, []))
-        if xs:
+        if len(xs) >= 5:        # a CDF of fewer points says little
             ys = [(i + 1) / len(xs) for i in range(len(xs))]
             ax.step(xs, ys, where="post", label=f"{lab} (n={len(xs)})", color=col)
     xs = sorted(S["rq5"]["ttfc"])
@@ -816,12 +833,13 @@ def figures(S, M):
         ax.step(xs, [(i + 1) / len(xs) for i in range(len(xs))], where="post", color="black", lw=1.4,
                 label=f"round-robin (n={len(xs)})")
     ax.set_xscale("log")
-    ax.set_xlabel("execution time to first rejecting counterexample [s]")
+    ax.set_xlabel("execution time to first rejection [s]")
     ax.set_ylabel("CDF")
-    ax.legend(fontsize=6, frameon=False, loc="upper left")
+    ax.legend(fontsize=5.5, frameon=False, loc="upper left", bbox_to_anchor=(1.0, 1.02), handlelength=1.2)
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout(pad=0.3)
-    fig.savefig(figdir / "ttfc.pdf", metadata={"CreationDate": None, "ModDate": None})
+    fig.savefig(figdir / "ttfc.pdf", bbox_inches="tight", pad_inches=0.02,
+                metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
 
 
