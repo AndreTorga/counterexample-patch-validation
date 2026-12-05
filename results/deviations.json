@@ -3,7 +3,7 @@
   "cve": "CVE-2016-7923",
   "cid": "mut:DG0",
   "kind": "mutant",
-  "n_benign": 1382,
+  "n_benign": 1384,
   "n_dev": 20,
   "by_gen": {
    "G2B": 8,
@@ -37,7 +37,7 @@
   "cve": "CVE-2016-7923",
   "cid": "mut:BW1",
   "kind": "mutant",
-  "n_benign": 1382,
+  "n_benign": 1384,
   "n_dev": 38,
   "by_gen": {
    "G2B": 7,
@@ -67,6 +67,39 @@
    }
   ]
  },
+ "CVE-2016-7929|llm:gemini-3.5-flash-lite": {
+  "cve": "CVE-2016-7929",
+  "cid": "llm:gemini-3.5-flash-lite",
+  "kind": "llm",
+  "n_benign": 825,
+  "n_dev": 21,
+  "by_gen": {
+   "G2B": 20,
+   "G1P": 1
+  },
+  "checked": 21,
+  "relation": {
+   "PRINTS_OTHER": 21
+  },
+  "examples": [
+   {
+    "iid": "G2B_0001",
+    "gen": "G2B",
+    "desc": "rel:4LE=0x4a@4",
+    "rel": "PRINTS_OTHER",
+    "vplus": "[|juniper_hdr], length 808464432",
+    "cand": "30:30:30:30:30:30 > 00:00:30:30:30:30, ethertype Unknown (0x3030), length 808464426: "
+   },
+   {
+    "iid": "G2B_0027",
+    "gen": "G2B",
+    "desc": "rel:4LE=0x4e@4",
+    "rel": "PRINTS_OTHER",
+    "vplus": "[|juniper_hdr], length 808464432",
+    "cand": "30:30:30:30:30:30 > 00:00:30:30:30:30, ethertype Unknown (0x3030), length 808464426: "
+   }
+  ]
+ },
  "CVE-2016-7934|mut:RH17": {
   "cve": "CVE-2016-7934",
   "cid": "mut:RH17",
@@ -88,7 +121,7 @@
     "desc": "gen:4LE=0x7fffffff@16",
     "rel": "PRINTS_OTHER",
     "vplus": "    208.21.2.184.1512 > 10.1.1.99.domain: udp/rtp 57323 c31 +* 4652 3815804996 52785920 !ext",
-    "cand": "    208.21.2.184.1512 > 10.1.1.99.domain: udp/rtp 20940 c64 * 224 31597 52785920 [|rtp]"
+    "cand": "    208.21.2.184.1512 > 10.1.1.99.domain: udp/rtp 20940 c0 + 224 29301 52785920 !ext"
    },
    {
     "iid": "G1_0087",
@@ -96,13 +129,13 @@
     "desc": "int32@90+int32@16",
     "rel": "PRINTS_OTHER",
     "vplus": "    208.21.2.184.1512 > 10.1.1.99.domain: udp/rtp 57323 c31 +* 4652 3815804996 52785920 !ext",
-    "cand": "    208.21.2.184.1512 > 10.1.1.99.domain: udp/rtp 20940 c64 + 224 29553 52785920 !ext"
+    "cand": "    208.21.2.184.1512 > 10.1.1.99.domain: udp/rtp 20940 c64  224 31486 52785920 [|rtp]"
    }
   ]
  },
- "CVE-2016-7940|llm:sonnet": {
+ "CVE-2016-7940|llm:claude-sonnet-5-5": {
   "cve": "CVE-2016-7940",
-  "cid": "llm:sonnet",
+  "cid": "llm:claude-sonnet-5-5",
   "kind": "llm",
   "n_benign": 1162,
   "n_dev": 286,
@@ -134,6 +167,41 @@
    }
   ]
  },
+ "CVE-2016-7975|llm:qwen2.5-7b": {
+  "cve": "CVE-2016-7975",
+  "cid": "llm:qwen2.5-7b",
+  "kind": "llm",
+  "n_benign": 1325,
+  "n_dev": 28,
+  "by_gen": {
+   "G2B": 15,
+   "G2C": 6,
+   "G1": 4,
+   "G1P": 3
+  },
+  "checked": 25,
+  "relation": {
+   "PRINTS_OTHER": 25
+  },
+  "examples": [
+   {
+    "iid": "G2B_0014",
+    "gen": "G2B",
+    "desc": "fix:2LE=0x2@55",
+    "rel": "PRINTS_OTHER",
+    "vplus": "    48.48.48.48.12336 > 48.48.48.48.12336: Flags [.U], seq 808464432:808476688, ack 808464432, win 12336, urg 12336, options [unknown-48,eol], length 12256",
+    "cand": "    48.48.48.48.12336 > 48.48.48.48.12336: Flags [.U], seq 808464432:808476688, ack 808464432, win 12336, urg 12336, options [[bad opt]"
+   },
+   {
+    "iid": "G2B_0035",
+    "gen": "G2B",
+    "desc": "fix:1BE=0x2@55",
+    "rel": "PRINTS_OTHER",
+    "vplus": "    48.48.48.48.12336 > 48.48.48.48.12336: Flags [.U], seq 808464432:808476688, ack 808464432, win 12336, urg 12336, options [unknown-48,[bad opt]>",
+    "cand": "    48.48.48.48.12336 > 48.48.48.48.12336: Flags [.U], seq 808464432:808476688, ack 808464432, win 12336, urg 12336, options [[bad opt]"
+   }
+  ]
+ },
  "CVE-2016-7983|mut:RH19": {
   "cve": "CVE-2016-7983",
   "cid": "mut:RH19",
@@ -158,9 +226,9 @@
    }
   ]
  },
- "CVE-2016-8575|llm:haiku": {
+ "CVE-2016-8575|llm:claude-sonnet-5-5": {
   "cve": "CVE-2016-8575",
-  "cid": "llm:haiku",
+  "cid": "llm:claude-sonnet-5-5",
   "kind": "llm",
   "n_benign": 563,
   "n_dev": 47,
@@ -227,16 +295,85 @@
    }
   ]
  },
- "CVE-2017-12895|llm:sonnet": {
-  "cve": "CVE-2017-12895",
-  "cid": "llm:sonnet",
+ "CVE-2017-11542|llm:claude-haiku-5-5": {
+  "cve": "CVE-2017-11542",
+  "cid": "llm:claude-haiku-5-5",
   "kind": "llm",
-  "n_benign": 1134,
-  "n_dev": 81,
+  "n_benign": 1613,
+  "n_dev": 8,
+  "by_gen": {
+   "G2C": 2,
+   "G1": 4,
+   "G1P": 2
+  },
+  "checked": 8,
+  "relation": {
+   "PRINTS_OTHER": 8
+  },
+  "examples": [
+   {
+    "iid": "G2C_0023",
+    "gen": "G2C",
+    "desc": "llm:2LE=0x14@34",
+    "rel": "PRINTS_OTHER",
+    "vplus": "    48.48.48.48 > 48.48.48.48: igmp pimv1 Query[|pim]",
+    "cand": "    48.48.48.48 > 48.48.48.48: igmp pimv1[|pim]"
+   },
+   {
+    "iid": "G2C_0132",
+    "gen": "G2C",
+    "desc": "llm:4LE=0x14@34",
+    "rel": "PRINTS_OTHER",
+    "vplus": "    48.48.48.48 > 48.48.48.48: igmp pimv1 Query[|pim]",
+    "cand": "    48.48.48.48 > 48.48.48.48: igmp pimv1[|pim]"
+   }
+  ]
+ },
+ "CVE-2017-11542|llm:gemini-3.5-flash-lite": {
+  "cve": "CVE-2017-11542",
+  "cid": "llm:gemini-3.5-flash-lite",
+  "kind": "llm",
+  "n_benign": 1613,
+  "n_dev": 8,
+  "by_gen": {
+   "G2C": 2,
+   "G1": 4,
+   "G1P": 2
+  },
+  "checked": 8,
+  "relation": {
+   "PRINTS_OTHER": 8
+  },
+  "examples": [
+   {
+    "iid": "G2C_0023",
+    "gen": "G2C",
+    "desc": "llm:2LE=0x14@34",
+    "rel": "PRINTS_OTHER",
+    "vplus": "    48.48.48.48 > 48.48.48.48: igmp pimv1 Query[|pim]",
+    "cand": "    48.48.48.48 > 48.48.48.48: igmp pimv1[|pim]"
+   },
+   {
+    "iid": "G2C_0132",
+    "gen": "G2C",
+    "desc": "llm:4LE=0x14@34",
+    "rel": "PRINTS_OTHER",
+    "vplus": "    48.48.48.48 > 48.48.48.48: igmp pimv1 Query[|pim]",
+    "cand": "    48.48.48.48 > 48.48.48.48: igmp pimv1[|pim]"
+   }
+  ]
+ },
+ "CVE-2017-12895|llm:claude-haiku-5-5": {
+  "cve": "CVE-2017-12895",
+  "cid": "llm:claude-haiku-5-5",
+  "kind": "llm",
+  "n_benign": 1217,
+  "n_dev": 83,
   "by_gen": {
    "G2B": 37,
+   "G2C": 6,
    "G1": 10,
-   "G1P": 34
+   "G1P": 30
   },
   "checked": 25,
   "relation": {
@@ -261,51 +398,17 @@
    }
   ]
  },
- "CVE-2017-12985|llm:haiku": {
+ "CVE-2017-12985|llm:claude-haiku-5-5": {
   "cve": "CVE-2017-12985",
-  "cid": "llm:haiku",
+  "cid": "llm:claude-haiku-5-5",
   "kind": "llm",
-  "n_benign": 1082,
-  "n_dev": 91,
-  "by_gen": {
-   "G2B": 40,
-   "G1": 28,
-   "G1P": 23
-  },
-  "checked": 25,
-  "relation": {
-   "PRINTS_LESS": 25
-  },
-  "examples": [
-   {
-    "iid": "G2B_0001",
-    "gen": "G2B",
-    "desc": "fix:1BE=0x0@40",
-    "rel": "PRINTS_LESS",
-    "vplus": "05:27:12.808464432 IP6 (class 0x33, flowlabel 0x03030, hlim 48, next-header Options (0) payload length: 12336) 3030:3030:3030:3030:3030:3030:3030:3030 > 3030:3030:3030:3030:3030:3030:3030:3030: HBH [trunc] [|HBH]",
-    "cand": "05:27:12.808464432 IP6 (class 0x33, flowlabel 0x03030, hlim 48, next-header Options (0) payload length: 12336) 3030:3030:3030:3030:3030:3030:3030:3030 > 3030:3030:3030:3030:3030:3030:3030:3030: HBH [trunc] "
-   },
-   {
-    "iid": "G2B_0006",
-    "gen": "G2B",
-    "desc": "fix:4BE=0x1@40",
-    "rel": "PRINTS_LESS",
-    "vplus": "05:27:12.808464432 IP6 (class 0x33, flowlabel 0x03030, hlim 48, next-header Options (0) payload length: 12336) 3030:3030:3030:3030:3030:3030:3030:3030 > 3030:3030:3030:3030:3030:3030:3030:3030: HBH (pad1)[trunc] [|HBH]",
-    "cand": "05:27:12.808464432 IP6 (class 0x33, flowlabel 0x03030, hlim 48, next-header Options (0) payload length: 12336) 3030:3030:3030:3030:3030:3030:3030:3030 > 3030:3030:3030:3030:3030:3030:3030:3030: HBH (pad1)[trunc] "
-   }
-  ]
- },
- "CVE-2017-12985|llm:sonnet": {
-  "cve": "CVE-2017-12985",
-  "cid": "llm:sonnet",
-  "kind": "llm",
-  "n_benign": 1082,
-  "n_dev": 120,
+  "n_benign": 1080,
+  "n_dev": 131,
   "by_gen": {
    "G2T": 1,
    "G2B": 40,
    "G1": 45,
-   "G1P": 34
+   "G1P": 45
   },
   "checked": 25,
   "relation": {
@@ -327,6 +430,94 @@
     "rel": "PRINTS_OTHER",
     "vplus": "05:27:12.808464432 IP6 (class 0x33, flowlabel 0x03030, hlim 48, next-header Options (0) payload length: 12336) 3030:3030:3030:3030:3030:3030:3030:3030 > 3030:3030:3030:3030:3030:3030:3030:3030: HBH [trunc] [|HBH]",
     "cand": "05:27:12.808464432 IP6 (class 0x33, flowlabel 0x03030, hlim 48, next-header Options (0) payload length: 12336) 3030:3030:3030:3030:3030:3030:3030:3030 > 3030:3030:3030:3030:3030:3030:3030:3030: HBH [trunc] [|ip6]"
+   }
+  ]
+ },
+ "CVE-2017-12988|llm:claude-haiku-5-5": {
+  "cve": "CVE-2017-12988",
+  "cid": "llm:claude-haiku-5-5",
+  "kind": "llm",
+  "n_benign": 3106,
+  "n_dev": 18,
+  "by_gen": {
+   "G1": 15,
+   "G1P": 3
+  },
+  "checked": 18,
+  "relation": {
+   "SAME": 18
+  },
+  "examples": []
+ },
+ "CVE-2017-12991|llm:claude-haiku-5-5": {
+  "cve": "CVE-2017-12991",
+  "cid": "llm:claude-haiku-5-5",
+  "kind": "llm",
+  "n_benign": 2734,
+  "n_dev": 2523,
+  "by_gen": {
+   "G2T": 1836,
+   "G2B": 5,
+   "G2C": 1,
+   "G1": 341,
+   "G1P": 340
+  },
+  "checked": 25,
+  "relation": {
+   "PRINTS_OTHER": 25
+  },
+  "examples": [
+   {
+    "iid": "G2T_0158",
+    "gen": "G2T",
+    "desc": "caplen=1141/65535",
+    "rel": "PRINTS_OTHER",
+    "vplus": "\t      AS Path (2), length: 128?570455040 1078001664 1233780736 41987089 571539455 4294967295 4294967295 4294967295 4294901962 33554432 3007316225 37749248 2147746816 64 84148224 6602768 134218313 ????2323646980 28867952",
+    "cand": "\t      AS Path (2), length: 128?570455040 1078001664 1233780736 41987089 571539455 4294967295 4294967295 4294967295 4294901962 33554432 3007316225 37749248 2147746816 64 84148224 6602768 134218313 ????2323646980 28867952"
+   },
+   {
+    "iid": "G2T_0159",
+    "gen": "G2T",
+    "desc": "caplen=1177/65535",
+    "rel": "PRINTS_OTHER",
+    "vplus": "\t      AS Path (2), length: 128?570455040 1078001664 1233780736 41987089 571539455 4294967295 4294967295 4294967295 4294901962 33554432 3007316225 37749248 2147746816 64 84148224 6602768 134218313 ????2323646980 28867952",
+    "cand": "\t      AS Path (2), length: 128?570455040 1078001664 1233780736 41987089 571539455 4294967295 4294967295 4294967295 4294901962 33554432 3007316225 37749248 2147746816 64 84148224 6602768 134218313 ????2323646980 28867952"
+   }
+  ]
+ },
+ "CVE-2017-12991|llm:gemini-3.5-flash-lite": {
+  "cve": "CVE-2017-12991",
+  "cid": "llm:gemini-3.5-flash-lite",
+  "kind": "llm",
+  "n_benign": 2734,
+  "n_dev": 2560,
+  "by_gen": {
+   "G2T": 1857,
+   "G2B": 5,
+   "G2C": 1,
+   "G1": 344,
+   "G1P": 353
+  },
+  "checked": 25,
+  "relation": {
+   "PRINTS_OTHER": 25
+  },
+  "examples": [
+   {
+    "iid": "G2T_0137",
+    "gen": "G2T",
+    "desc": "caplen=382/65535",
+    "rel": "PRINTS_OTHER",
+    "vplus": "\t    Origin AS: 78385408",
+    "cand": "\t    Origin AS: 78385408[|BGP]"
+   },
+   {
+    "iid": "G2T_0138",
+    "gen": "G2T",
+    "desc": "caplen=418/65535",
+    "rel": "PRINTS_OTHER",
+    "vplus": "\t    Origin AS: 78385408",
+    "cand": "\t    Origin AS: 78385408[|BGP]"
    }
   ]
  },
@@ -499,6 +690,41 @@
    }
   ]
  },
+ "CVE-2017-12999|llm:qwen2.5-coder-7b": {
+  "cve": "CVE-2017-12999",
+  "cid": "llm:qwen2.5-coder-7b",
+  "kind": "llm",
+  "n_benign": 2678,
+  "n_dev": 2455,
+  "by_gen": {
+   "G2T": 1753,
+   "G2B": 31,
+   "G1": 251,
+   "G1P": 420
+  },
+  "checked": 25,
+  "relation": {
+   "PRINTS_LESS": 25
+  },
+  "examples": [
+   {
+    "iid": "G2T_0155",
+    "gen": "G2T",
+    "desc": "caplen=1033/65535",
+    "rel": "PRINTS_LESS",
+    "vplus": "\t      Area address (length: 20): 14.0100.0014.0100.0100.1401.0001.0014.0100.0100.14",
+    "cand": "\t      0x0000:  1414 0100 0014 0100 0100 1401 0001 0014"
+   },
+   {
+    "iid": "G2T_0156",
+    "gen": "G2T",
+    "desc": "caplen=1069/65535",
+    "rel": "PRINTS_LESS",
+    "vplus": "\t      Area address (length: 20): 14.0100.0014.0100.0100.1401.0001.0014.0100.0100.14",
+    "cand": "\t      0x0000:  1414 0100 0014 0100 0100 1401 0001 0014"
+   }
+  ]
+ },
  "CVE-2017-12999|mut:BW0": {
   "cve": "CVE-2017-12999",
   "cid": "mut:BW0",
@@ -533,36 +759,106 @@
    }
   ]
  },
- "CVE-2017-13010|llm:sonnet": {
-  "cve": "CVE-2017-13010",
-  "cid": "llm:sonnet",
+ "CVE-2017-13000|llm:qwen2.5-coder-7b": {
+  "cve": "CVE-2017-13000",
+  "cid": "llm:qwen2.5-coder-7b",
   "kind": "llm",
-  "n_benign": 1157,
-  "n_dev": 4,
+  "n_benign": 188,
+  "n_dev": 2,
   "by_gen": {
-   "G1": 2,
-   "G1P": 2
+   "G1": 1,
+   "G1P": 1
   },
-  "checked": 4,
+  "checked": 2,
   "relation": {
-   "PRINTS_LESS": 4
+   "PRINTS_OTHER": 2
   },
   "examples": [
    {
-    "iid": "G1_0103",
+    "iid": "G1_0799",
     "gen": "G1",
-    "desc": "append8+int16@51",
-    "rel": "PRINTS_LESS",
-    "vplus": "05:27:12.808464432 IP6 (class 0xc3, flowlabel 0x03030, hlim 48, next-header TCP (6) payload length: 12336) 3030:3030:3030:3030:3030:3030:3030:3030.10288 > 3030:3030:3030:3030:3030:3030:3030:3030.12336: Flags [.U], seq 80",
-    "cand": "05:27:12.808464432 IP6 (class 0xc3, flowlabel 0x03030, hlim 48, next-header TCP (6) payload length: 12336) 3030:3030:3030:3030:3030:3030:3030:3030.10288 > 3030:3030:3030:3030:3030:3030:3030:3030.12336: Flags [.U], seq 80"
+    "desc": "int16@1",
+    "rel": "PRINTS_OTHER",
+    "vplus": "11:30:55.515816 IEEE 802.15.4 Beacon packet seq 00 none < ffab:cdff ",
+    "cand": "11:30:55.515816 IEEE 802.15.4 Beacon packet seq 00 none < [|802.15.4]"
    },
    {
-    "iid": "G1_0447",
-    "gen": "G1",
-    "desc": "int16@51",
-    "rel": "PRINTS_LESS",
-    "vplus": "05:27:12.808464432 IP6 (class 0xc3, flowlabel 0x03030, hlim 48, next-header TCP (6) payload length: 12336) 3030:3030:3030:3030:3030:3030:3030:3030.10288 > 3030:3030:3030:3030:3030:3030:3030:3030.12336: Flags [.U], seq 80",
-    "cand": "05:27:12.808464432 IP6 (class 0xc3, flowlabel 0x03030, hlim 48, next-header TCP (6) payload length: 12336) 3030:3030:3030:3030:3030:3030:3030:3030.10288 > 3030:3030:3030:3030:3030:3030:3030:3030.12336: Flags [.U], seq 80"
+    "iid": "G1P_0266",
+    "gen": "G1P",
+    "desc": "seed260+int16@24+dup2@1",
+    "rel": "PRINTS_OTHER",
+    "vplus": "11:30:55.515816 IEEE 802.15.4 Beacon packet seq eb none < cdeb:ffab ",
+    "cand": "11:30:55.515816 IEEE 802.15.4 Beacon packet seq eb none < [|802.15.4]"
+   }
+  ]
+ },
+ "CVE-2017-13009|llm:gemini-3.5-flash-lite": {
+  "cve": "CVE-2017-13009",
+  "cid": "llm:gemini-3.5-flash-lite",
+  "kind": "llm",
+  "n_benign": 1015,
+  "n_dev": 397,
+  "by_gen": {
+   "G2T": 4,
+   "G2B": 52,
+   "G2C": 21,
+   "G1": 185,
+   "G1P": 135
+  },
+  "checked": 25,
+  "relation": {
+   "PRINTS_OTHER": 25
+  },
+  "examples": [
+   {
+    "iid": "G2T_0044",
+    "gen": "G2T",
+    "desc": "caplen=43/48",
+    "rel": "PRINTS_OTHER",
+    "vplus": "05:27:12.808464432 IP6 (class 0x33, flowlabel 0x03030, hlim 48, next-header Mobile IP (old) (62) payload length: 12336) 3030:3030:3030:3030:3030:3030:3030:3030 > 3030:3030:3030:3030:3030:3030:3030:3030: mobility: BA[|MOB",
+    "cand": "05:27:12.808464432 IP6 (class 0x33, flowlabel 0x03030, hlim 48, next-header Mobile IP (old) (62) payload length: 12336) 3030:3030:3030:3030:3030:3030:3030:3030 > 3030:3030:3030:3030:3030:3030:3030:3030: [|MOBILITY]"
+   },
+   {
+    "iid": "G2T_0045",
+    "gen": "G2T",
+    "desc": "caplen=44/48",
+    "rel": "PRINTS_OTHER",
+    "vplus": "05:27:12.808464432 IP6 (class 0x33, flowlabel 0x03030, hlim 48, next-header Mobile IP (old) (62) payload length: 12336) 3030:3030:3030:3030:3030:3030:3030:3030 > 3030:3030:3030:3030:3030:3030:3030:3030: mobility: BA[|MOB",
+    "cand": "05:27:12.808464432 IP6 (class 0x33, flowlabel 0x03030, hlim 48, next-header Mobile IP (old) (62) payload length: 12336) 3030:3030:3030:3030:3030:3030:3030:3030 > 3030:3030:3030:3030:3030:3030:3030:3030: [|MOBILITY]"
+   }
+  ]
+ },
+ "CVE-2017-13013|llm:claude-sonnet-5-5": {
+  "cve": "CVE-2017-13013",
+  "cid": "llm:claude-sonnet-5-5",
+  "kind": "llm",
+  "n_benign": 1239,
+  "n_dev": 136,
+  "by_gen": {
+   "G2B": 31,
+   "G1": 48,
+   "G1P": 57
+  },
+  "checked": 25,
+  "relation": {
+   "PRINTS_OTHER": 25
+  },
+  "examples": [
+   {
+    "iid": "G2B_0009",
+    "gen": "G2B",
+    "desc": "fix:2BE=0x2@19",
+    "rel": "PRINTS_OTHER",
+    "vplus": "06:41:17.1048579 ARP, Unknown Hardware (65280) (len 0), Unknown Protocol (0x8b01) (len 0), Unknown (516) ",
+    "cand": "06:41:17.1048579 [|ARP]"
+   },
+   {
+    "iid": "G2B_0012",
+    "gen": "G2B",
+    "desc": "fix:2BE=0x5@19",
+    "rel": "PRINTS_OTHER",
+    "vplus": "06:41:17.1048579 ARP, Unknown Hardware (65280) (len 0), Unknown Protocol (0x8b01) (len 0), Unknown (1284) ",
+    "cand": "06:41:17.1048579 [|ARP]"
    }
   ]
  },
@@ -600,52 +896,16 @@
    }
   ]
  },
- "CVE-2017-13018|llm:haiku": {
-  "cve": "CVE-2017-13018",
-  "cid": "llm:haiku",
+ "CVE-2017-13017|llm:qwen2.5-7b": {
+  "cve": "CVE-2017-13017",
+  "cid": "llm:qwen2.5-7b",
   "kind": "llm",
-  "n_benign": 1771,
-  "n_dev": 19,
+  "n_benign": 1450,
+  "n_dev": 41,
   "by_gen": {
-   "G2B": 7,
-   "G1": 7,
-   "G1P": 5
-  },
-  "checked": 19,
-  "relation": {
-   "PRINTS_OTHER": 19
-  },
-  "examples": [
-   {
-    "iid": "G2B_0037",
-    "gen": "G2B",
-    "desc": "fix:1BE=0x2@89",
-    "rel": "PRINTS_OTHER",
-    "vplus": "    128.121.89.107 > 89.89.16.63: 128.121.89.107.4 > 89.89.16.63.225: PGM, length 0 0x3414eb1f0022 UNKNOWN type 0x1f OPTS LEN 225 OPT_1F [13]  OPT_06 [26]  NAK LIST[Bad option, length 0 < 4] [32611]",
-    "cand": "    128.121.89.107 > 89.89.16.63: 128.121.89.107.4 > 89.89.16.63.225: PGM, length 0 0x3414eb1f0022 UNKNOWN type 0x1f OPTS LEN 225 OPT_1F [13]  OPT_06 [26]  NAK LIST [|OPT]"
-   },
-   {
-    "iid": "G2B_0227",
-    "gen": "G2B",
-    "desc": "rel:2LE=0x1e@62",
-    "rel": "PRINTS_OTHER",
-    "vplus": "    128.121.89.107 > 89.89.16.63: 128.121.89.107.4 > 89.89.16.63.225: PGM, length 0 0x3414eb1f0022 UNKNOWN type 0x1f OPTS LEN 225 OPT_1F [13]  OPT_06 [30] [Bad option, length 0 < 4] [32611]",
-    "cand": "    128.121.89.107 > 89.89.16.63: 128.121.89.107.4 > 89.89.16.63.225: PGM, length 0 0x3414eb1f0022 UNKNOWN type 0x1f OPTS LEN 225 OPT_1F [13]  OPT_06 [30]  [|OPT]"
-   }
-  ]
- },
- "CVE-2017-13019|llm:haiku": {
-  "cve": "CVE-2017-13019",
-  "cid": "llm:haiku",
-  "kind": "llm",
-  "n_benign": 1869,
-  "n_dev": 540,
-  "by_gen": {
-   "G2T": 22,
-   "G2B": 196,
-   "G2C": 58,
-   "G1": 146,
-   "G1P": 118
+   "G2B": 2,
+   "G1": 18,
+   "G1P": 21
   },
   "checked": 25,
   "relation": {
@@ -653,26 +913,26 @@
   },
   "examples": [
    {
-    "iid": "G2T_0072",
-    "gen": "G2T",
-    "desc": "caplen=71/95",
+    "iid": "G2B_0032",
+    "gen": "G2B",
+    "desc": "fix:1BE=0x1@87",
     "rel": "PRINTS_OTHER",
-    "vplus": "    128.121.89.107 > 89.89.16.63: 128.121.89.107.4 > 89.89.16.63.225: PGM, length 0 0x3414eb1f0022 UNKNOWN type 0x1f OPTS LEN 225 OPT_1F [13]  [|OPT]",
-    "cand": "    128.121.89.107 > 89.89.16.63: 128.121.89.107.4 > 89.89.16.63.225: PGM, length 0 0x3414eb1f0022 UNKNOWN type 0x1f OPTS LEN 225 OPT_1F [13] [Bad OPT_LENGTH option, length 12 != 4]"
+    "vplus": "    251.73.86.150.syslog > 126.172.217.192.dhcpv6-client: dhcp6 relay-reply (linkaddr=300:10ed:ff:f01:f:0:7f:7f peeraddr=ffb6:3a64::c1:2300:581c:d00 (reconfigure-message for ???(00))[|dhcp6ext])",
+    "cand": "    251.73.86.150.syslog > 126.172.217.192.dhcpv6-client: dhcp6 relay-reply (linkaddr=300:10ed:ff:f01:f:0:7f:7f peeraddr=ffb6:3a64::c1:2300:581c:d00 (reconfigure-message[|dhcp6ext])"
    },
    {
-    "iid": "G2T_0073",
-    "gen": "G2T",
-    "desc": "caplen=72/95",
+    "iid": "G2B_0102",
+    "gen": "G2B",
+    "desc": "fix:4LE=0x1@87",
     "rel": "PRINTS_OTHER",
-    "vplus": "    128.121.89.107 > 89.89.16.63: 128.121.89.107.4 > 89.89.16.63.225: PGM, length 0 0x3414eb1f0022 UNKNOWN type 0x1f OPTS LEN 225 OPT_1F [13]  [|OPT]",
-    "cand": "    128.121.89.107 > 89.89.16.63: 128.121.89.107.4 > 89.89.16.63.225: PGM, length 0 0x3414eb1f0022 UNKNOWN type 0x1f OPTS LEN 225 OPT_1F [13] [Bad OPT_LENGTH option, length 12 != 4]"
+    "vplus": "    251.73.86.150.syslog > 126.172.217.192.dhcpv6-client: dhcp6 relay-reply (linkaddr=300:10ed:ff:f01:f:0:7f:7f peeraddr=ffb6:3a64::c1:2300:581c:d00 (reconfigure-message for ???(00))[|dhcp6ext])",
+    "cand": "    251.73.86.150.syslog > 126.172.217.192.dhcpv6-client: dhcp6 relay-reply (linkaddr=300:10ed:ff:f01:f:0:7f:7f peeraddr=ffb6:3a64::c1:2300:581c:d00 (reconfigure-message[|dhcp6ext])"
    }
   ]
  },
- "CVE-2017-13022|llm:haiku": {
+ "CVE-2017-13022|llm:claude-haiku-5-5": {
   "cve": "CVE-2017-13022",
-  "cid": "llm:haiku",
+  "cid": "llm:claude-haiku-5-5",
   "kind": "llm",
   "n_benign": 1138,
   "n_dev": 31,
@@ -738,38 +998,73 @@
    }
   ]
  },
- "CVE-2017-13025|llm:sonnet": {
-  "cve": "CVE-2017-13025",
-  "cid": "llm:sonnet",
+ "CVE-2017-13023|llm:qwen2.5-coder-7b": {
+  "cve": "CVE-2017-13023",
+  "cid": "llm:qwen2.5-coder-7b",
   "kind": "llm",
-  "n_benign": 1285,
-  "n_dev": 177,
+  "n_benign": 1345,
+  "n_dev": 272,
   "by_gen": {
-   "G2B": 94,
-   "G1": 55,
-   "G1P": 28
+   "G2T": 2,
+   "G2B": 143,
+   "G2C": 36,
+   "G1": 59,
+   "G1P": 32
   },
   "checked": 25,
   "relation": {
-   "PRINTS_OTHER": 22,
-   "PRINTS_MORE": 3
+   "PRINTS_OTHER": 25
   },
   "examples": [
    {
-    "iid": "G2B_0002",
-    "gen": "G2B",
-    "desc": "fix:2BE=0xf@56",
+    "iid": "G2T_0069",
+    "gen": "G2T",
+    "desc": "caplen=68/100",
     "rel": "PRINTS_OTHER",
-    "vplus": "14:32:13.8916227 IP6 (class 0x50, flowlabel 0x00004, hlim 0, next-header Mobile IP (old) (62) payload length: 7168) ffc3:b2a1:200:400::6238:2949 > 9675:86dd:73f0:2c:1c7f:ffff:ebc3:b2a1: mobility: BRR[|MOBILITY]",
-    "cand": "14:32:13.8916227 IP6 (class 0x50, flowlabel 0x00004, hlim 0, next-header Mobile IP (old) (62) payload length: 7168) ffc3:b2a1:200:400::6238:2949 > 9675:86dd:73f0:2c:1c7f:ffff:ebc3:b2a1: mobility: BRR(type-0x07: len=62)[|"
+    "vplus": "07:53:17.131862 IP6 (class 0x50, flowlabel 0x00004, hlim 0, next-header Mobile IP (old) (62) payload length: 7168) d400:7fa1:0:400::6238:2949 > 9675:86dd:7300:2c:1c7f:ffff:ffc3:b2a1: mobility: BU seq#=116 A lifetime=1587",
+    "cand": "07:53:17.131862 IP6 (class 0x50, flowlabel 0x00004, hlim 0, next-header Mobile IP (old) (62) payload length: 7168) d400:7fa1:0:400::6238:2949 > 9675:86dd:7300:2c:1c7f:ffff:ffc3:b2a1: mobility: BU seq#=116 A lifetime=1587"
    },
    {
-    "iid": "G2B_0011",
-    "gen": "G2B",
-    "desc": "fix:2BE=0x3@56",
+    "iid": "G2T_0070",
+    "gen": "G2T",
+    "desc": "caplen=69/100",
     "rel": "PRINTS_OTHER",
-    "vplus": "14:32:13.8916227 IP6 (class 0x50, flowlabel 0x00004, hlim 0, next-header Mobile IP (old) (62) payload length: 7168) ffc3:b2a1:200:400::6238:2949 > 9675:86dd:73f0:2c:1c7f:ffff:ebc3:b2a1: mobility: BRR[|MOBILITY]",
-    "cand": "14:32:13.8916227 IP6 (class 0x50, flowlabel 0x00004, hlim 0, next-header Mobile IP (old) (62) payload length: 7168) ffc3:b2a1:200:400::6238:2949 > 9675:86dd:73f0:2c:1c7f:ffff:ebc3:b2a1: mobility: BRR(type-0x07: len=62)[|"
+    "vplus": "07:53:17.131862 IP6 (class 0x50, flowlabel 0x00004, hlim 0, next-header Mobile IP (old) (62) payload length: 7168) d400:7fa1:0:400::6238:2949 > 9675:86dd:7300:2c:1c7f:ffff:ffc3:b2a1: mobility: BU seq#=116 A lifetime=1587",
+    "cand": "07:53:17.131862 IP6 (class 0x50, flowlabel 0x00004, hlim 0, next-header Mobile IP (old) (62) payload length: 7168) d400:7fa1:0:400::6238:2949 > 9675:86dd:7300:2c:1c7f:ffff:ffc3:b2a1: mobility: BU seq#=116 A lifetime=1587"
+   }
+  ]
+ },
+ "CVE-2017-13028|llm:gemini-3.5-flash-lite": {
+  "cve": "CVE-2017-13028",
+  "cid": "llm:gemini-3.5-flash-lite",
+  "kind": "llm",
+  "n_benign": 1194,
+  "n_dev": 19,
+  "by_gen": {
+   "G2T": 9,
+   "G1": 6,
+   "G1P": 4
+  },
+  "checked": 19,
+  "relation": {
+   "PRINTS_LESS": 19
+  },
+  "examples": [
+   {
+    "iid": "G2T_0044",
+    "gen": "G2T",
+    "desc": "caplen=43/90",
+    "rel": "PRINTS_LESS",
+    "vplus": "    18.0.0.15.16896 > 107.95.83.32.bootpc: BOOTP/DHCP, unknown (0x00) [|bootp]",
+    "cand": "    18.0.0.15.16896 > 107.95.83.32.bootpc:  [|bootp]"
+   },
+   {
+    "iid": "G2T_0045",
+    "gen": "G2T",
+    "desc": "caplen=44/90",
+    "rel": "PRINTS_LESS",
+    "vplus": "    18.0.0.15.16896 > 107.95.83.32.bootpc: BOOTP/DHCP, unknown (0x00) [|bootp]",
+    "cand": "    18.0.0.15.16896 > 107.95.83.32.bootpc:  [|bootp]"
    }
   ]
  },
@@ -777,17 +1072,16 @@
   "cve": "CVE-2017-13032",
   "cid": "mut:DD3",
   "kind": "mutant",
-  "n_benign": 1759,
-  "n_dev": 20,
+  "n_benign": 2096,
+  "n_dev": 8,
   "by_gen": {
    "G2B": 2,
    "G1": 5,
-   "G1P": 13
+   "G1P": 1
   },
-  "checked": 20,
+  "checked": 8,
   "relation": {
-   "PRINTS_MORE": 19,
-   "PRINTS_OTHER": 1
+   "PRINTS_MORE": 8
   },
   "examples": [
    {
@@ -808,17 +1102,52 @@
    }
   ]
  },
+ "CVE-2017-13037|llm:claude-sonnet-5-5": {
+  "cve": "CVE-2017-13037",
+  "cid": "llm:claude-sonnet-5-5",
+  "kind": "llm",
+  "n_benign": 1454,
+  "n_dev": 135,
+  "by_gen": {
+   "G2B": 70,
+   "G2C": 16,
+   "G1": 19,
+   "G1P": 30
+  },
+  "checked": 25,
+  "relation": {
+   "PRINTS_OTHER": 25
+  },
+  "examples": [
+   {
+    "iid": "G2B_0029",
+    "gen": "G2B",
+    "desc": "fix:2BE=0x1@37",
+    "rel": "PRINTS_OTHER",
+    "vplus": "06:29:34.131840 IP (tos 0xe2,ECT(0), id 32, offset 0, flags [+, DF, rsvd], proto ICMP (1), length 65319, options (timestamp TS{[bad length 14]TSONLY ^ 16790640@ 1229070338@ 17167635@},unknown 245 [bad length 19]), bad ck",
+    "cand": "06:29:34.131840 IP (tos 0xe2,ECT(0), id 32, offset 0, flags [+, DF, rsvd], proto ICMP (1), length 65319, options (timestamp[|ip]), bad cksum a09b (->8fa8)!)"
+   },
+   {
+    "iid": "G2B_0039",
+    "gen": "G2B",
+    "desc": "fix:4BE=0x0@37",
+    "rel": "PRINTS_OTHER",
+    "vplus": "06:29:34.131840 IP (tos 0xe2,ECT(0), id 32, offset 0, flags [+, DF, rsvd], proto ICMP (1), length 65319, options (timestamp TS{[bad length 14]TSONLY ^ 112@ 1229070338@ 17167635@},unknown 245 [bad length 19]), bad cksum a",
+    "cand": "06:29:34.131840 IP (tos 0xe2,ECT(0), id 32, offset 0, flags [+, DF, rsvd], proto ICMP (1), length 65319, options (timestamp[|ip]), bad cksum a09b (->c4a8)!)"
+   }
+  ]
+ },
  "CVE-2017-13037|mut:DG5": {
   "cve": "CVE-2017-13037",
   "cid": "mut:DG5",
   "kind": "mutant",
-  "n_benign": 1381,
-  "n_dev": 147,
+  "n_benign": 1454,
+  "n_dev": 161,
   "by_gen": {
    "G2B": 88,
-   "G2C": 7,
+   "G2C": 20,
    "G1": 19,
-   "G1P": 33
+   "G1P": 34
   },
   "checked": 25,
   "relation": {
@@ -847,16 +1176,17 @@
   "cve": "CVE-2017-13039",
   "cid": "mut:DG12",
   "kind": "mutant",
-  "n_benign": 1754,
-  "n_dev": 20,
+  "n_benign": 1891,
+  "n_dev": 26,
   "by_gen": {
    "G2B": 9,
+   "G2C": 3,
    "G1": 5,
-   "G1P": 6
+   "G1P": 9
   },
-  "checked": 20,
+  "checked": 25,
   "relation": {
-   "PRINTS_OTHER": 20
+   "PRINTS_OTHER": 25
   },
   "examples": [
    {
@@ -881,12 +1211,13 @@
   "cve": "CVE-2017-13039",
   "cid": "mut:DG20",
   "kind": "mutant",
-  "n_benign": 1754,
-  "n_dev": 36,
+  "n_benign": 1891,
+  "n_dev": 26,
   "by_gen": {
    "G2B": 14,
+   "G2C": 4,
    "G1": 3,
-   "G1P": 19
+   "G1P": 5
   },
   "checked": 25,
   "relation": {
@@ -911,16 +1242,50 @@
    }
   ]
  },
- "CVE-2017-13041|llm:haiku": {
-  "cve": "CVE-2017-13041",
-  "cid": "llm:haiku",
+ "CVE-2017-13042|llm:qwen2.5-7b": {
+  "cve": "CVE-2017-13042",
+  "cid": "llm:qwen2.5-7b",
   "kind": "llm",
-  "n_benign": 1158,
-  "n_dev": 83,
+  "n_benign": 1293,
+  "n_dev": 3,
   "by_gen": {
-   "G2B": 40,
-   "G1": 23,
-   "G1P": 20
+   "G2B": 3
+  },
+  "checked": 3,
+  "relation": {
+   "PRINTS_OTHER": 3
+  },
+  "examples": [
+   {
+    "iid": "G2B_0213",
+    "gen": "G2B",
+    "desc": "fix:1BE=0x4@73",
+    "rel": "PRINTS_OTHER",
+    "vplus": "\tDHCPv6-Data (8)",
+    "cand": "\tDHCPv6-Data (8)Invalid DHCPv6 option length  (invalid)"
+   },
+   {
+    "iid": "G2B_0265",
+    "gen": "G2B",
+    "desc": "fix:4LE=0x4@73",
+    "rel": "PRINTS_OTHER",
+    "vplus": "\tDHCPv6-Data (8)",
+    "cand": "\tDHCPv6-Data (8)Invalid DHCPv6 option length  (invalid)"
+   }
+  ]
+ },
+ "CVE-2017-13043|llm:claude-haiku-5-5": {
+  "cve": "CVE-2017-13043",
+  "cid": "llm:claude-haiku-5-5",
+  "kind": "llm",
+  "n_benign": 1823,
+  "n_dev": 203,
+  "by_gen": {
+   "G2T": 15,
+   "G2B": 89,
+   "G2C": 15,
+   "G1": 53,
+   "G1P": 31
   },
   "checked": 25,
   "relation": {
@@ -928,33 +1293,106 @@
   },
   "examples": [
    {
-    "iid": "G2B_0001",
-    "gen": "G2B",
-    "desc": "fix:2LE=0x1@20",
+    "iid": "G2T_0111",
+    "gen": "G2T",
+    "desc": "caplen=110/256",
     "rel": "PRINTS_OTHER",
-    "vplus": "03:32:08.002213 IP6 truncated-ip6 - 238 bytes missing!(class 0x03, flowlabel 0xc9c37, hlim 6, next-header ICMPv6 (58) payload length: 256) a072:7f00:1:7f00:1:e01a:17:6785 > c903::a002:8018:fe30:0:204: ICMP6, who-are-you ",
-    "cand": "03:32:08.002213 IP6 truncated-ip6 - 238 bytes missing!(class 0x03, flowlabel 0xc9c37, hlim 6, next-header ICMPv6 (58) payload length: 256) a072:7f00:1:7f00:1:e01a:17:6785 > c903::a002:8018:fe30:0:204: ICMP6, who-are-you "
+    "vplus": "\t    AFI: IPv4 (1), SAFI: Multicast VPN (5), nh-length: 0, no SNPA",
+    "cand": "\t    AFI: IPv4 (1), SAFI: Multicast VPN (5), nh-length: 0, no SNPA[|BGP]"
    },
    {
-    "iid": "G2B_0019",
-    "gen": "G2B",
-    "desc": "fix:1BE=0x1@20",
+    "iid": "G2T_0112",
+    "gen": "G2T",
+    "desc": "caplen=111/256",
     "rel": "PRINTS_OTHER",
-    "vplus": "03:32:08.002213 IP6 truncated-ip6 - 242 bytes missing!(class 0x03, flowlabel 0xc9c37, hlim 6, next-header ICMPv6 (58) payload length: 260) a072:7f00:1:7f00:1:e01a:17:6785 > c903::a002:8018:fe30:0:204: ICMP6, who-are-you ",
-    "cand": "03:32:08.002213 IP6 truncated-ip6 - 242 bytes missing!(class 0x03, flowlabel 0xc9c37, hlim 6, next-header ICMPv6 (58) payload length: 260) a072:7f00:1:7f00:1:e01a:17:6785 > c903::a002:8018:fe30:0:204: ICMP6, who-are-you "
+    "vplus": "\t    AFI: IPv4 (1), SAFI: Multicast VPN (5), nh-length: 0, no SNPA",
+    "cand": "\t    AFI: IPv4 (1), SAFI: Multicast VPN (5), nh-length: 0, no SNPA[|BGP]"
    }
   ]
  },
- "CVE-2017-13044|llm:haiku": {
-  "cve": "CVE-2017-13044",
-  "cid": "llm:haiku",
+ "CVE-2017-13043|llm:gemini-3.5-flash-lite": {
+  "cve": "CVE-2017-13043",
+  "cid": "llm:gemini-3.5-flash-lite",
   "kind": "llm",
-  "n_benign": 1482,
-  "n_dev": 58,
+  "n_benign": 1823,
+  "n_dev": 203,
+  "by_gen": {
+   "G2T": 15,
+   "G2B": 89,
+   "G2C": 15,
+   "G1": 53,
+   "G1P": 31
+  },
+  "checked": 25,
+  "relation": {
+   "PRINTS_OTHER": 25
+  },
+  "examples": [
+   {
+    "iid": "G2T_0111",
+    "gen": "G2T",
+    "desc": "caplen=110/256",
+    "rel": "PRINTS_OTHER",
+    "vplus": "\t    AFI: IPv4 (1), SAFI: Multicast VPN (5), nh-length: 0, no SNPA",
+    "cand": "\t    AFI: IPv4 (1), SAFI: Multicast VPN (5), nh-length: 0, no SNPA[|BGP]"
+   },
+   {
+    "iid": "G2T_0112",
+    "gen": "G2T",
+    "desc": "caplen=111/256",
+    "rel": "PRINTS_OTHER",
+    "vplus": "\t    AFI: IPv4 (1), SAFI: Multicast VPN (5), nh-length: 0, no SNPA",
+    "cand": "\t    AFI: IPv4 (1), SAFI: Multicast VPN (5), nh-length: 0, no SNPA[|BGP]"
+   }
+  ]
+ },
+ "CVE-2017-13043|llm:qwen2.5-coder-7b": {
+  "cve": "CVE-2017-13043",
+  "cid": "llm:qwen2.5-coder-7b",
+  "kind": "llm",
+  "n_benign": 1823,
+  "n_dev": 218,
+  "by_gen": {
+   "G2T": 15,
+   "G2B": 99,
+   "G2C": 16,
+   "G1": 56,
+   "G1P": 32
+  },
+  "checked": 25,
+  "relation": {
+   "PRINTS_OTHER": 25
+  },
+  "examples": [
+   {
+    "iid": "G2T_0111",
+    "gen": "G2T",
+    "desc": "caplen=110/256",
+    "rel": "PRINTS_OTHER",
+    "vplus": "\t    AFI: IPv4 (1), SAFI: Multicast VPN (5), nh-length: 0, no SNPA",
+    "cand": "\t    AFI: IPv4 (1), SAFI: Multicast VPN (5), nh-length: 0, no SNPA[|BGP]"
+   },
+   {
+    "iid": "G2T_0112",
+    "gen": "G2T",
+    "desc": "caplen=111/256",
+    "rel": "PRINTS_OTHER",
+    "vplus": "\t    AFI: IPv4 (1), SAFI: Multicast VPN (5), nh-length: 0, no SNPA",
+    "cand": "\t    AFI: IPv4 (1), SAFI: Multicast VPN (5), nh-length: 0, no SNPA[|BGP]"
+   }
+  ]
+ },
+ "CVE-2017-13044|llm:claude-haiku-5-5": {
+  "cve": "CVE-2017-13044",
+  "cid": "llm:claude-haiku-5-5",
+  "kind": "llm",
+  "n_benign": 1581,
+  "n_dev": 65,
   "by_gen": {
    "G2B": 24,
+   "G2C": 3,
    "G1": 9,
-   "G1P": 25
+   "G1P": 29
   },
   "checked": 25,
   "relation": {
@@ -979,16 +1417,17 @@
    }
   ]
  },
- "CVE-2017-13044|llm:sonnet": {
+ "CVE-2017-13044|llm:gemini-3.5-flash-lite": {
   "cve": "CVE-2017-13044",
-  "cid": "llm:sonnet",
+  "cid": "llm:gemini-3.5-flash-lite",
   "kind": "llm",
-  "n_benign": 1482,
-  "n_dev": 42,
+  "n_benign": 1581,
+  "n_dev": 65,
   "by_gen": {
-   "G2B": 14,
-   "G1": 8,
-   "G1P": 20
+   "G2B": 24,
+   "G2C": 3,
+   "G1": 9,
+   "G1P": 29
   },
   "checked": 25,
   "relation": {
@@ -996,20 +1435,104 @@
   },
   "examples": [
    {
-    "iid": "G2B_0225",
+    "iid": "G2B_0010",
     "gen": "G2B",
-    "desc": "rel:2LE=0x39@47",
+    "desc": "fix:1BE=0x2@47",
     "rel": "PRINTS_LESS",
     "vplus": "\tDHCPv4-Data (6)",
     "cand": "\tDHCPv4-Data (6) (invalid)"
    },
    {
-    "iid": "G2B_0247",
+    "iid": "G2B_0013",
     "gen": "G2B",
-    "desc": "rel:1BE=0x39@47",
+    "desc": "fix:1BE=0x1@47",
     "rel": "PRINTS_LESS",
     "vplus": "\tDHCPv4-Data (6)",
     "cand": "\tDHCPv4-Data (6) (invalid)"
+   }
+  ]
+ },
+ "CVE-2017-13044|llm:qwen2.5-7b": {
+  "cve": "CVE-2017-13044",
+  "cid": "llm:qwen2.5-7b",
+  "kind": "llm",
+  "n_benign": 1581,
+  "n_dev": 186,
+  "by_gen": {
+   "G2B": 88,
+   "G2C": 11,
+   "G1": 10,
+   "G1P": 77
+  },
+  "checked": 25,
+  "relation": {
+   "PRINTS_LESS": 13,
+   "PRINTS_OTHER": 12
+  },
+  "examples": [
+   {
+    "iid": "G2B_0011",
+    "gen": "G2B",
+    "desc": "fix:4LE=0x0@47",
+    "rel": "PRINTS_LESS",
+    "vplus": "\tDHCPv4-Data (6)",
+    "cand": "\tDHCPv4-Data (6) (invalid)"
+   },
+   {
+    "iid": "G2B_0013",
+    "gen": "G2B",
+    "desc": "fix:1BE=0x1@47",
+    "rel": "PRINTS_LESS",
+    "vplus": "\tDHCPv4-Data (6)",
+    "cand": "\tDHCPv4-Data (6) (invalid)"
+   }
+  ]
+ },
+ "CVE-2017-13046|llm:claude-haiku-5-5": {
+  "cve": "CVE-2017-13046",
+  "cid": "llm:claude-haiku-5-5",
+  "kind": "llm",
+  "n_benign": 1809,
+  "n_dev": 1,
+  "by_gen": {
+   "G1": 1
+  },
+  "checked": 1,
+  "relation": {
+   "PRINTS_LESS": 1
+  },
+  "examples": [
+   {
+    "iid": "G1_0071",
+    "gen": "G1",
+    "desc": "append58+del12@80",
+    "rel": "PRINTS_LESS",
+    "vplus": "\t  PMSI Tunnel (22), length: 1, Flags [+1]: ",
+    "cand": "\t  PMSI Tunnel (22), length: 1, Flags [+1]: [|BGP]"
+   }
+  ]
+ },
+ "CVE-2017-13046|llm:gemini-3.5-flash-lite": {
+  "cve": "CVE-2017-13046",
+  "cid": "llm:gemini-3.5-flash-lite",
+  "kind": "llm",
+  "n_benign": 1809,
+  "n_dev": 1,
+  "by_gen": {
+   "G1": 1
+  },
+  "checked": 1,
+  "relation": {
+   "PRINTS_LESS": 1
+  },
+  "examples": [
+   {
+    "iid": "G1_0071",
+    "gen": "G1",
+    "desc": "append58+del12@80",
+    "rel": "PRINTS_LESS",
+    "vplus": "\t  PMSI Tunnel (22), length: 1, Flags [+1]: ",
+    "cand": "\t  PMSI Tunnel (22), length: 1, Flags [+1]: [|BGP]"
    }
   ]
  },
@@ -1053,7 +1576,7 @@
   "cve": "CVE-2017-13051",
   "cid": "mut:DD6",
   "kind": "mutant",
-  "n_benign": 1642,
+  "n_benign": 1745,
   "n_dev": 2,
   "by_gen": {
    "G2B": 2
@@ -1205,9 +1728,9 @@
    }
   ]
  },
- "CVE-2017-5482|llm:sonnet": {
+ "CVE-2017-5482|llm:claude-sonnet-5-5": {
   "cve": "CVE-2017-5482",
-  "cid": "llm:sonnet",
+  "cid": "llm:claude-sonnet-5-5",
   "kind": "llm",
   "n_benign": 554,
   "n_dev": 51,
@@ -1239,20 +1762,20 @@
    }
   ]
  },
- "CVE-2017-5483|llm:sonnet": {
+ "CVE-2017-5483|llm:claude-sonnet-5-5": {
   "cve": "CVE-2017-5483",
-  "cid": "llm:sonnet",
+  "cid": "llm:claude-sonnet-5-5",
   "kind": "llm",
-  "n_benign": 705,
-  "n_dev": 6,
+  "n_benign": 694,
+  "n_dev": 7,
   "by_gen": {
    "G2B": 2,
    "G1": 1,
-   "G1P": 3
+   "G1P": 4
   },
-  "checked": 6,
+  "checked": 7,
   "relation": {
-   "PRINTS_OTHER": 6
+   "PRINTS_OTHER": 7
   },
   "examples": [
    {
@@ -1277,13 +1800,13 @@
   "cve": "CVE-2017-5483",
   "cid": "mut:BW1",
   "kind": "mutant",
-  "n_benign": 705,
-  "n_dev": 76,
+  "n_benign": 694,
+  "n_dev": 69,
   "by_gen": {
    "G2B": 56,
-   "G2C": 2,
+   "G2C": 4,
    "G1": 1,
-   "G1P": 17
+   "G1P": 8
   },
   "checked": 25,
   "relation": {
@@ -1308,85 +1831,15 @@
    }
   ]
  },
- "CVE-2018-14463|llm:haiku": {
-  "cve": "CVE-2018-14463",
-  "cid": "llm:haiku",
-  "kind": "llm",
-  "n_benign": 1565,
-  "n_dev": 113,
-  "by_gen": {
-   "G2B": 64,
-   "G2C": 6,
-   "G1": 24,
-   "G1P": 19
-  },
-  "checked": 25,
-  "relation": {
-   "PRINTS_OTHER": 25
-  },
-  "examples": [
-   {
-    "iid": "G2B_0014",
-    "gen": "G2B",
-    "desc": "fix:1BE=0x1@7",
-    "rel": "PRINTS_OTHER",
-    "vplus": "    250.219.91.20 > 209.150.251.64: vrrp 250.219.91.20 > 209.150.251.64: VRRPv2, Advertisement, (ttl 254), vrid 2, prio 0, authtype simple, intvl 255s, length 262, addrs:[|vrrp]",
-    "cand": "    250.219.91.20 > 209.150.251.64: vrrp 250.219.91.20 > 209.150.251.64: VRRPv2, Advertisement, (ttl 254), vrid 2, prio 0[|vrrp]"
-   },
-   {
-    "iid": "G2B_0024",
-    "gen": "G2B",
-    "desc": "fix:1BE=0x2@7",
-    "rel": "PRINTS_OTHER",
-    "vplus": "    250.219.91.20 > 209.150.251.64: vrrp 250.219.91.20 > 209.150.251.64: VRRPv2, Advertisement, (ttl 254), vrid 2, prio 0, authtype simple, intvl 255s, length 518, addrs:[|vrrp]",
-    "cand": "    250.219.91.20 > 209.150.251.64: vrrp 250.219.91.20 > 209.150.251.64: VRRPv2, Advertisement, (ttl 254), vrid 2, prio 0[|vrrp]"
-   }
-  ]
- },
- "CVE-2018-14463|llm:sonnet": {
-  "cve": "CVE-2018-14463",
-  "cid": "llm:sonnet",
-  "kind": "llm",
-  "n_benign": 1565,
-  "n_dev": 113,
-  "by_gen": {
-   "G2B": 64,
-   "G2C": 6,
-   "G1": 24,
-   "G1P": 19
-  },
-  "checked": 25,
-  "relation": {
-   "PRINTS_OTHER": 25
-  },
-  "examples": [
-   {
-    "iid": "G2B_0014",
-    "gen": "G2B",
-    "desc": "fix:1BE=0x1@7",
-    "rel": "PRINTS_OTHER",
-    "vplus": "    250.219.91.20 > 209.150.251.64: vrrp 250.219.91.20 > 209.150.251.64: VRRPv2, Advertisement, (ttl 254), vrid 2, prio 0, authtype simple, intvl 255s, length 262, addrs:[|vrrp]",
-    "cand": "    250.219.91.20 > 209.150.251.64: vrrp 250.219.91.20 > 209.150.251.64: VRRPv2, Advertisement, (ttl 254), vrid 2, prio 0[|vrrp]"
-   },
-   {
-    "iid": "G2B_0024",
-    "gen": "G2B",
-    "desc": "fix:1BE=0x2@7",
-    "rel": "PRINTS_OTHER",
-    "vplus": "    250.219.91.20 > 209.150.251.64: vrrp 250.219.91.20 > 209.150.251.64: VRRPv2, Advertisement, (ttl 254), vrid 2, prio 0, authtype simple, intvl 255s, length 518, addrs:[|vrrp]",
-    "cand": "    250.219.91.20 > 209.150.251.64: vrrp 250.219.91.20 > 209.150.251.64: VRRPv2, Advertisement, (ttl 254), vrid 2, prio 0[|vrrp]"
-   }
-  ]
- },
- "CVE-2018-14467|llm:haiku": {
+ "CVE-2018-14467|llm:gemini-3.5-flash-lite": {
   "cve": "CVE-2018-14467",
-  "cid": "llm:haiku",
+  "cid": "llm:gemini-3.5-flash-lite",
   "kind": "llm",
-  "n_benign": 2211,
-  "n_dev": 86,
+  "n_benign": 2290,
+  "n_dev": 98,
   "by_gen": {
    "G1": 44,
-   "G1P": 42
+   "G1P": 54
   },
   "checked": 25,
   "relation": {
@@ -1398,16 +1851,196 @@
     "gen": "G1",
     "desc": "del15@66+arith8@43+arith8@119+rand8@25",
     "rel": "PRINTS_OTHER",
-    "vplus": "\t      Multiprotocol Extensions (1), length: 0",
-    "cand": "\t      Multiprotocol Extensions (1), length: 0[|BGP]"
+    "vplus": "\t\tAFI Unknown (128), SAFI Reserved (0)",
+    "cand": "\t\t(invalid length)"
    },
    {
     "iid": "G1_0019",
     "gen": "G1",
     "desc": "del9@135+int32@101+int16@118+append14",
     "rel": "PRINTS_OTHER",
-    "vplus": "\t      Multiprotocol Extensions (1), length: 0",
-    "cand": "\t      Multiprotocol Extensions (1), length: 0[|BGP]"
+    "vplus": "\t\tAFI Unknown (128), SAFI Reserved (0)",
+    "cand": "\t\t(invalid length)"
+   }
+  ]
+ },
+ "CVE-2018-14469|llm:claude-haiku-5-5": {
+  "cve": "CVE-2018-14469",
+  "cid": "llm:claude-haiku-5-5",
+  "kind": "llm",
+  "n_benign": 1936,
+  "n_dev": 1936,
+  "by_gen": {
+   "G2T": 84,
+   "G2B": 813,
+   "G2C": 202,
+   "G1": 513,
+   "G1P": 324
+  },
+  "checked": 25,
+  "relation": {
+   "PRINTS_OTHER": 25
+  },
+  "examples": [
+   {
+    "iid": "G2T_0001",
+    "gen": "G2T",
+    "desc": "caplen=0/100",
+    "rel": "PRINTS_OTHER",
+    "vplus": "    (n: doi=0 proto=128 type=#24577) [|#126] (len mismatch: isakmp 4278190080/ip 268)",
+    "cand": "    (n: [|n]) (len mismatch: isakmp 4278190080/ip 268)"
+   },
+   {
+    "iid": "G2T_0002",
+    "gen": "G2T",
+    "desc": "caplen=1/100",
+    "rel": "PRINTS_OTHER",
+    "vplus": "    (n: doi=0 proto=128 type=#24577) [|#126] (len mismatch: isakmp 4278190080/ip 268)",
+    "cand": "    (n: [|n]) (len mismatch: isakmp 4278190080/ip 268)"
+   }
+  ]
+ },
+ "CVE-2018-14469|llm:gemini-3.5-flash-lite": {
+  "cve": "CVE-2018-14469",
+  "cid": "llm:gemini-3.5-flash-lite",
+  "kind": "llm",
+  "n_benign": 1936,
+  "n_dev": 409,
+  "by_gen": {
+   "G2T": 2,
+   "G2B": 247,
+   "G2C": 48,
+   "G1": 78,
+   "G1P": 34
+  },
+  "checked": 25,
+  "relation": {
+   "PRINTS_LESS": 3,
+   "PRINTS_OTHER": 22
+  },
+  "examples": [
+   {
+    "iid": "G2T_0083",
+    "gen": "G2T",
+    "desc": "caplen=82/100",
+    "rel": "PRINTS_LESS",
+    "vplus": "    (n: doi=ipsec proto=#16 type=REPLAY-STATUS spi= [|n]) (len mismatch: isakmp 620756992/ip 268)",
+    "cand": "    (n: [|n]) (len mismatch: isakmp 620756992/ip 268)"
+   },
+   {
+    "iid": "G2T_0084",
+    "gen": "G2T",
+    "desc": "caplen=83/100",
+    "rel": "PRINTS_OTHER",
+    "vplus": "    (n: doi=ipsec proto=#16 type=REPLAY-STATUS spi=04) [|#126] (len mismatch: isakmp 620756992/ip 268)",
+    "cand": "    (n: [|n]) (len mismatch: isakmp 620756992/ip 268)"
+   }
+  ]
+ },
+ "CVE-2018-14469|llm:qwen2.5-7b": {
+  "cve": "CVE-2018-14469",
+  "cid": "llm:qwen2.5-7b",
+  "kind": "llm",
+  "n_benign": 1936,
+  "n_dev": 185,
+  "by_gen": {
+   "G2B": 119,
+   "G2C": 32,
+   "G1": 21,
+   "G1P": 13
+  },
+  "checked": 25,
+  "relation": {
+   "PRINTS_OTHER": 25
+  },
+  "examples": [
+   {
+    "iid": "G2B_0033",
+    "gen": "G2B",
+    "desc": "rel:2LE=0x14@81",
+    "rel": "PRINTS_OTHER",
+    "vplus": "    (n: doi=ipsec proto=#16 type=#20 spi=00 data=(1b...)) [|#126] (len mismatch: isakmp 620756992/ip 268)",
+    "cand": "    (n: doi=ipsec proto=#16 type=#20 spi=00) [|#126] (len mismatch: isakmp 620756992/ip 268)"
+   },
+   {
+    "iid": "G2B_0036",
+    "gen": "G2B",
+    "desc": "rel:4LE=0xf@81",
+    "rel": "PRINTS_OTHER",
+    "vplus": "    (n: doi=ipsec proto=#16 type=#15 spi=00 data=(00...)) [|#126] (len mismatch: isakmp 620756992/ip 268)",
+    "cand": "    (n: doi=ipsec proto=#16 type=#15 spi=00) [|#126] (len mismatch: isakmp 620756992/ip 268)"
+   }
+  ]
+ },
+ "CVE-2018-14469|llm:qwen2.5-coder-7b": {
+  "cve": "CVE-2018-14469",
+  "cid": "llm:qwen2.5-coder-7b",
+  "kind": "llm",
+  "n_benign": 1936,
+  "n_dev": 190,
+  "by_gen": {
+   "G2T": 1,
+   "G2B": 119,
+   "G2C": 35,
+   "G1": 21,
+   "G1P": 14
+  },
+  "checked": 25,
+  "relation": {
+   "PRINTS_OTHER": 25
+  },
+  "examples": [
+   {
+    "iid": "G2T_0084",
+    "gen": "G2T",
+    "desc": "caplen=83/100",
+    "rel": "PRINTS_OTHER",
+    "vplus": "    (n: doi=ipsec proto=#16 type=REPLAY-STATUS spi=04) [|#126] (len mismatch: isakmp 620756992/ip 268)",
+    "cand": "    (n: doi=ipsec proto=#16 type=REPLAY-STATUS spi=04 [|n]) (len mismatch: isakmp 620756992/ip 268)"
+   },
+   {
+    "iid": "G2B_0033",
+    "gen": "G2B",
+    "desc": "rel:2LE=0x14@81",
+    "rel": "PRINTS_OTHER",
+    "vplus": "    (n: doi=ipsec proto=#16 type=#20 spi=00 data=(1b...)) [|#126] (len mismatch: isakmp 620756992/ip 268)",
+    "cand": "    (n: doi=ipsec proto=#16 type=#20 spi=00 [|n]) (len mismatch: isakmp 620756992/ip 268)"
+   }
+  ]
+ },
+ "CVE-2018-14470|llm:gemini-3.5-flash-lite": {
+  "cve": "CVE-2018-14470",
+  "cid": "llm:gemini-3.5-flash-lite",
+  "kind": "llm",
+  "n_benign": 1571,
+  "n_dev": 76,
+  "by_gen": {
+   "G2T": 10,
+   "G2B": 32,
+   "G2C": 3,
+   "G1": 13,
+   "G1P": 18
+  },
+  "checked": 25,
+  "relation": {
+   "PRINTS_OTHER": 25
+  },
+  "examples": [
+   {
+    "iid": "G2T_0047",
+    "gen": "G2T",
+    "desc": "caplen=46/76",
+    "rel": "PRINTS_OTHER",
+    "vplus": "18:12:16.000000 IP 208.21.42.58.6697 > 110.228.104.254.30952: babel 2 (2056) [|babel]",
+    "cand": "18:12:16.000000 IP 208.21.42.58.6697 > 110.228.104.254.30952: babel 2 (2056) (invalid)"
+   },
+   {
+    "iid": "G2T_0048",
+    "gen": "G2T",
+    "desc": "caplen=47/76",
+    "rel": "PRINTS_OTHER",
+    "vplus": "18:12:16.000000 IP 208.21.42.58.6697 > 110.228.104.254.30952: babel 2 (2056) [|babel]",
+    "cand": "18:12:16.000000 IP 208.21.42.58.6697 > 110.228.104.254.30952: babel 2 (2056) (invalid)"
    }
   ]
  },
@@ -1415,7 +2048,7 @@
   "cve": "CVE-2018-14470",
   "cid": "mut:BW0",
   "kind": "mutant",
-  "n_benign": 1481,
+  "n_benign": 1571,
   "n_dev": 1,
   "by_gen": {
    "G1": 1
@@ -1435,16 +2068,17 @@
    }
   ]
  },
- "CVE-2018-14881|llm:haiku": {
+ "CVE-2018-14881|llm:claude-haiku-5-5": {
   "cve": "CVE-2018-14881",
-  "cid": "llm:haiku",
+  "cid": "llm:claude-haiku-5-5",
   "kind": "llm",
-  "n_benign": 2051,
-  "n_dev": 424,
+  "n_benign": 2337,
+  "n_dev": 462,
   "by_gen": {
    "G2B": 172,
+   "G2C": 53,
    "G1": 92,
-   "G1P": 160
+   "G1P": 145
   },
   "checked": 25,
   "relation": {
@@ -1456,16 +2090,16 @@
     "gen": "G2B",
     "desc": "fix:2LE=0x2@213",
     "rel": "PRINTS_OTHER",
-    "vplus": "\t\tRestart Flags: [none], Restart Time 0s",
-    "cand": "\t\t(invalid)"
+    "vplus": "\t      Graceful Restart (64), length: 0",
+    "cand": "\t      Graceful Restart (64), length: 0 (bogus)"
    },
    {
     "iid": "G2B_0010",
     "gen": "G2B",
     "desc": "fix:4LE=0x1@214",
     "rel": "PRINTS_OTHER",
-    "vplus": "\t\tRestart Flags: [none], Restart Time 0s",
-    "cand": "\t\t(invalid)"
+    "vplus": "\t      Graceful Restart (64), length: 0",
+    "cand": "\t      Graceful Restart (64), length: 0 (bogus)"
    }
   ]
  }

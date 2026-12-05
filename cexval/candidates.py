@@ -54,6 +54,10 @@ def llm_candidates(s: Subject, cb: CveBuild, models: Optional[List[str]] = None)
         if not rp.exists() or v_file_b is None or not s.f_name:
             continue
         resp = rp.read_text(errors="replace")
+        if not resp.strip():   # no answer (e.g. the prompt exceeded the model's context window)
+            out.append(Candidate(f"llm:{m}", "llm", dict(cb.vminus_files()), meta={"model": m, "mode": "empty"},
+                                 apply_error="empty answer"))
+            continue
         v_file = v_file_b.decode("utf-8", "replace")
         patch = pg.build_patched_file_from_response(resp, s.f_name, v_file)
         files = dict(cb.vminus_files())

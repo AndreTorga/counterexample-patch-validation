@@ -4,7 +4,7 @@
  "CVE-2016-7924|mut:DG0": false,
  "CVE-2016-7924|mut:BW1": false,
  "CVE-2016-7924|mut:DG3": false,
- "CVE-2016-7924|mut:RH4": true,
+ "CVE-2016-7924|mut:RH4": false,
  "CVE-2016-7924|mut:DG5": false,
  "CVE-2016-7924|mut:DG7": false,
  "CVE-2016-7925|mut:DG0": false,

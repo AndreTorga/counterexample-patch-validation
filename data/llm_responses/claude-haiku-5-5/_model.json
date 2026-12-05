@@ -1,0 +1,14 @@
+{
+ "profile": "claude-haiku",
+ "provider": "openai",
+ "model": "claude-haiku-5-5",
+ "endpoint": "https://api.anthropic.com/v1/",
+ "temperature": null,
+ "max_tokens": 16384,
+ "num_ctx": null,
+ "timeout_s": 600,
+ "attempt": 1,
+ "feedback_rounds": 0,
+ "ai_ssd_commit": "cf46579b26902df6fbd0ec65541760a70569bc84",
+ "generated_by": "cexval.gen_patches"
+}

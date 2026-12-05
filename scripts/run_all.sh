@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # End-to-end reproduction of every number in the paper.
-# About 5 h on 8 CPU threads (3 h on 16, 9 h on 4), ~100 GB of disk, 16 GB RAM.
+# 6.3 h with two models' patches on a 6-core, 12-thread laptop (13 GB RAM); roughly 25 min more per
+# further model in data/llm_responses/. About 100 GB of disk.
 #   1. replicate AI-SSD's V-/V+ verdicts for the 123 confirmed tcpdump CVEs
 #   2. counterexample campaign: conventional validation of every LLM patch and every weakened
 #      fix, then G1, G1p, G2a, G2b, G2c and the regression suite
@@ -10,8 +11,8 @@
 #   5. analysis: summary.json, and the numbers (macros.tex), tables and figures under analysis/
 # Steps 2 and 4 run in parallel: CEXVAL_JOBS campaign processes (default: half the CPU threads;
 # each runs two executions at a time) and CEXVAL_G3_JOBS AFL++ instances (default: one per thread).
-# Steps 0 (prompt reconstruction) and the LLM calls are optional: the prompts and
-# the model responses used in the paper are committed under data/.
+# Steps 0 (prompt reconstruction) and the LLM calls (scripts/gen_models.sh) are optional: the
+# prompts and the model responses are committed under data/.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export CEXVAL_WORK="${CEXVAL_WORK:-$PWD/work}"

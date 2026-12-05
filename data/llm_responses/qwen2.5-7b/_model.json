@@ -1,0 +1,14 @@
+{
+ "profile": "ollama-proxy-qwen-7b",
+ "provider": "ollama",
+ "model": "qwen2.5:7b",
+ "endpoint": "http://localhost:11434/api/chat",
+ "temperature": 0.2,
+ "max_tokens": 16384,
+ "num_ctx": 32768,
+ "timeout_s": 1800,
+ "attempt": 1,
+ "feedback_rounds": 0,
+ "ai_ssd_commit": "cf46579b26902df6fbd0ec65541760a70569bc84",
+ "generated_by": "cexval.gen_patches"
+}

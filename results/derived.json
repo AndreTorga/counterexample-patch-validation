@@ -124,6 +124,9 @@
   "CVE-2019-15167": "confined"
  },
  "vplus_fail_functions": {
+  "CVE-2016-7924": [
+   "sig_print"
+  ],
   "CVE-2016-7932": [
    "pimv2_print"
   ],
@@ -144,9 +147,6 @@
   ],
   "CVE-2017-13001": [
    "xid_map_enter"
-  ],
-  "CVE-2017-13018": [
-   "pgm_print"
   ],
   "CVE-2017-13021": [
    "frag6_print"

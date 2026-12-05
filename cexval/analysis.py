@@ -11,6 +11,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import random
+import re
 import statistics as st
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -36,6 +38,42 @@ def p90(xs):
         return 0.0
     xs = sorted(xs)
     return xs[min(len(xs) - 1, int(round(0.9 * (len(xs) - 1))))]
+
+
+# The LLMs whose patches are compared: one folder per model under data/llm_responses. Names for
+# tables and figures; a model not listed here is shown under its folder name.
+MODEL_NAMES = {"haiku": "Claude Haiku", "sonnet": "Claude Sonnet",
+               "claude-haiku-5-5": "Claude Haiku 5.5", "claude-sonnet-5-5": "Claude Sonnet 5.5",
+               "gpt-5.4-mini": "GPT-5.4 mini", "gpt-5-mini": "GPT-5 mini", "gpt-4.1-mini": "GPT-4.1 mini",
+               "gpt-4.1-nano": "GPT-4.1 nano", "gpt-4": "GPT-4", "gpt-3.5-turbo": "GPT-3.5 Turbo",
+               "qwen2.5-coder-32b": "Qwen2.5-Coder 32B", "qwen2.5-32b": "Qwen2.5 32B",
+               "qwen2.5-coder-7b": "Qwen2.5-Coder 7B", "qwen2.5-7b": "Qwen2.5 7B",
+               "qwen2.5-coder-14b": "Qwen2.5-Coder 14B", "qwen2.5-14b": "Qwen2.5 14B",
+               "qwen2.5-coder-1.5b": "Qwen2.5-Coder 1.5B", "qwen2.5-1.5b": "Qwen2.5 1.5B",
+               "qwen3-coder-30b": "Qwen3-Coder 30B", "deepseek-coder-6.7b": "DeepSeek-Coder 6.7B",
+               "deepseek-coder-1.3b": "DeepSeek-Coder 1.3B", "codestral-22b": "Codestral 22B"}
+SHORT_NAMES = {"haiku": "Haiku", "sonnet": "Sonnet"}     # row labels of the RQ1/RQ4 tables
+_DIGITS = "Zero One Two Three Four Five Six Seven Eight Nine".split()
+
+
+def model_name(tag):
+    if tag.startswith("gemini-") and tag not in MODEL_NAMES:      # gemini-3.5-flash -> Gemini 3.5 Flash
+        return " ".join(w if w[0].isdigit() else w.capitalize() for w in tag.split("-"))
+    return MODEL_NAMES.get(tag, tag)
+
+
+def short_name(tag):
+    return SHORT_NAMES.get(tag, model_name(tag))
+
+
+def model_stem(tag):
+    """Name of a model inside LaTeX macros: haiku -> Haiku, gpt-5.4-mini -> GptFiveFourMini."""
+    return "".join(_DIGITS[int(x)] if x.isdigit() else x.capitalize() for x in re.findall(r"[a-z]+|\d", tag.lower()))
+
+
+def model_order(tags):
+    known = list(MODEL_NAMES)
+    return sorted(tags, key=lambda t: (known.index(t) if t in known else len(known), t))
 
 
 def load():
@@ -255,7 +293,7 @@ def main(argv=None):
     S["fix_coverage"] = {"added": added, "poc": poc, "generated": gen}
 
     # ------------------------------------------------------------ RQ1: conventional validation
-    groups = {"haiku": [], "sonnet": [], "mutant": []}
+    groups = {"mutant": []}
     tce = json.load(open(RES / "tce.json")) if (RES / "tce.json").exists() else {}
     n_tce = 0
     for cve, d, c in candidates(camp):
@@ -272,7 +310,7 @@ def main(argv=None):
         mitig = sum(1 for _, _, c in items if c.get("poc_mitigated"))
         cv = sum(1 for _, _, c in items if c.get("cv"))
         rq1[g] = {"n": n, "stages": dict(st_), "poc_mitigated": mitig, "cv": cv}
-        G = {"haiku": "Haiku", "sonnet": "Sonnet", "mutant": "Mut"}[g]
+        G = "Mut" if g == "mutant" else model_stem(g)
         M[f"N{G}"] = str(n)
         M[f"N{G}ApplyFail"] = str(st_.get("APPLY_FAIL", 0))
         M[f"N{G}BuildFail"] = str(st_.get("BUILD_FAIL", 0))
@@ -284,7 +322,7 @@ def main(argv=None):
         M[f"Pct{G}Cv"] = pct(cv, n)
     # AI-SSD-faithful conventional validation: PoC judged on the stock-libpcap build
     for g, items in groups.items():
-        G = {"haiku": "Haiku", "sonnet": "Sonnet", "mutant": "Mut"}[g]
+        G = "Mut" if g == "mutant" else model_stem(g)
         cv_stock = [x for x in items if x[2].get("poc_mitigated_stock") and x[2].get("sast_ok", True)
                     and x[2]["stage"] not in ("APPLY_FAIL", "BUILD_FAIL", "ERROR")]
         exact_rej = [x for x in cv_stock if not x[2].get("poc_mitigated")]
@@ -292,7 +330,9 @@ def main(argv=None):
         M[f"N{G}StockOnly"] = str(len(exact_rej))
         rq1[g]["cv_stock"] = len(cv_stock)
         rq1[g]["stock_only"] = len(exact_rej)
-    llm_items = groups["haiku"] + groups["sonnet"]
+    models = model_order([g for g in groups if g != "mutant"])
+    llm_items = [x for g in models for x in groups[g]]
+    M["Nmodels"] = str(len(models))
     llm_cv_stock = [x for x in llm_items if x[2].get("poc_mitigated_stock") and x[2].get("sast_ok", True)
                     and x[2]["stage"] not in ("APPLY_FAIL", "BUILD_FAIL", "ERROR")]
     llm_stock_only = [x for x in llm_cv_stock if not x[2].get("poc_mitigated")]
@@ -320,12 +360,12 @@ def main(argv=None):
         return out
 
     rq2 = {}
-    for g in ("haiku", "sonnet"):
+    for g in models:
         items = [x for x in groups[g] if x[2].get("cv")]
         v = verdicts(items)
         rej = v["REJECTED"] + v["REJECTED_G3"]
         rq2[g] = {"cv": len(items), "verdicts": dict(v), "far": rej / len(items) if items else 0}
-        G = {"haiku": "Haiku", "sonnet": "Sonnet"}[g]
+        G = model_stem(g)
         M[f"N{G}Rejected"] = str(rej)
         M[f"N{G}RejectedGOneTwo"] = str(v["REJECTED"])
         M[f"N{G}RejectedGThree"] = str(v["REJECTED_G3"])
@@ -616,8 +656,8 @@ def main(argv=None):
         M[f"Nflag{tag}"] = str(v.get("flag", 0))
         M[f"Nacc{tag}"] = str(v.get("cv", 0))
     ovl_study = {cve: v for cve, v in ovl.items() if cve in camp}
-    for g in ("haiku", "sonnet"):
-        G = {"haiku": "Haiku", "sonnet": "Sonnet"}[g]
+    for g in models:
+        G = model_stem(g)
         n = sum(1 for v in ovl_study.values() if g in v)
         M[f"N{G}Applied"] = str(n)
         M[f"N{G}Verbatim"] = str(sum(1 for v in ovl_study.values() if (v.get(g) or {}).get("class") == "VERBATIM"))
@@ -641,6 +681,10 @@ def main(argv=None):
     M["PctMitFixInside"] = pct(fin["confined"]["mit"], fin["confined"]["n"])
     M["PctMitFixOutside"] = pct(fin["beyond"]["mit"], fin["beyond"]["n"])
     M["NcvesLocMismatch"] = str(sum(1 for cve, d in camp.items() if localisation(cve, d, None) == "mismatch"))
+
+    # ------------------------------------------------------------ the models compared
+    S["models"], tests = compare_models(M, camp, g3, groups, models, ovl_study, _rej_any)
+    S["models_tests"] = tests
 
     # ------------------------------------------------------------ RQ5: cost
     ce_times, ce_cpu, ttfc, ttfc_gen = [], [], [], defaultdict(list)
@@ -703,6 +747,106 @@ def main(argv=None):
     print(json.dumps({k: M[k] for k in sorted(M)}, indent=0))
 
 
+GEN_LABEL = {"G1": "G1", "G1P": "G1p", "G2T": "G2a", "G2B": "G2b", "G2C": "G2c"}
+
+
+def perm_test(succ, tot, iters=20000, seed=None):
+    """p-value of a chi-square test of independence on a k x 2 table (successes out of totals
+    per group), by permutation: exact enough for the small counts here, unlike the asymptotic test."""
+    import numpy as np
+    succ, tot = np.asarray(succ, float), np.asarray(tot, float)
+    keep = tot > 0
+    succ, tot = succ[keep], tot[keep]
+    S_, N = succ.sum(), tot.sum()
+    if len(tot) < 2 or S_ == 0 or S_ == N:
+        return 1.0
+
+    def chi2(a):
+        e1 = tot * S_ / N
+        e0 = tot - e1
+        return float((((a - e1) ** 2) / e1 + (((tot - a) - e0) ** 2) / e0).sum())
+
+    obs = chi2(succ)
+    rng = np.random.default_rng(config.SEED if seed is None else seed)
+    pool = np.zeros(int(N))
+    pool[:int(S_)] = 1
+    cuts = np.cumsum(tot.astype(int))[:-1]
+    hits = 0
+    for _ in range(iters):
+        rng.shuffle(pool)
+        if chi2(np.array([x.sum() for x in np.split(pool, cuts)])) >= obs - 1e-9:
+            hits += 1
+    return (hits + 1) / (iters + 1)
+
+
+def fmt_p(p):
+    return "$<$0.001" if p < 0.001 else f"{p:.3f}"
+
+
+def compare_models(M, camp, g3, groups, models, ovl_study, rej_any):
+    """Outcome of every model's patches, side by side: conventional validation, then what
+    counterexamples and the fix commit's other PoCs find among the accepted ones."""
+    prompted = {p.stem for p in (config.DATA / "prompts").glob("CVE-*.json")} & set(camp)
+    out = {}
+    for g in models:
+        items = groups[g]
+        st_ = Counter(c["stage"] for _, _, c in items)
+        acc = [x for x in items if x[2].get("cv")]
+        rej = [x for x in acc if rej_any(x[0], x[2])]
+        rej_ids = {(x[0], x[2]["cid"]) for x in rej}
+        inc = [x for x in acc if (x[0], x[2]["cid"]) not in rej_ids and rt_hit(x[2]) and any(
+            k in ("CE_VULN", "CE_DEFECT") and v for k, v in x[2].get("rt3", {}).get("counts", {}).items())]
+        inc_ids = {(x[0], x[2]["cid"]) for x in inc}
+        dev = [x for x in acc if (x[0], x[2]["cid"]) not in rej_ids | inc_ids
+               and (x[2].get("ce") or {}).get("verdict") == "DEVIATES"]
+        stock = [x for x in items if x[2].get("poc_mitigated_stock") and x[2].get("sast_ok", True)
+                 and x[2]["stage"] not in ("APPLY_FAIL", "BUILD_FAIL", "ERROR")]
+        first = Counter()
+        for cve, d, c in rej:
+            f = c.get("ce_first_roundrobin")
+            if rejected(c) and f:
+                first[GEN_LABEL.get(f["gen"], f["gen"])] += 1
+            else:
+                plain, directed = afl_runs(g3, cve, c["cid"])
+                first["G3" if (plain or {}).get("rejected") else "G3d"] += 1
+        agr = [c["ce"]["agreement"] for _, _, c in acc if c.get("ce")]
+        applied = {cve for cve, _, c in items if c["stage"] != "APPLY_FAIL"}   # overlap of real patches only
+        r = {"name": model_name(g), "prompts": len(prompted), "answers": len(items),
+             "missing": len(prompted - {cve for cve, _, _ in items}),
+             "apply_fail": st_.get("APPLY_FAIL", 0), "build_fail": st_.get("BUILD_FAIL", 0) + st_.get("ERROR", 0),
+             "poc_fail": st_.get("POC_FAIL", 0), "sast_fail": st_.get("SAST_FAIL", 0),
+             "mitigated": sum(1 for _, _, c in items if c.get("poc_mitigated")), "accepted": len(acc),
+             "rejected": len(rej), "rejected_afl_only": sum(1 for _, _, c in rej if not rejected(c)),
+             "incomplete": len(inc), "deviates": len(dev), "agrees": len(acc) - len(rej) - len(inc) - len(dev),
+             "agree_full": sum(1 for a in agr if a >= 0.99995),
+             "stock_accepted": len(stock), "stock_only": sum(1 for x in stock if not x[2].get("poc_mitigated")),
+             "first_generator": dict(first),
+             "novel": sum(1 for cve in applied if (ovl_study.get(cve, {}).get(g) or {}).get("class") == "NOVEL"),
+             "verbatim": sum(1 for cve in applied if (ovl_study.get(cve, {}).get(g) or {}).get("class") == "VERBATIM"),
+             "applied": len(applied),
+             "rejected_ids": sorted(rej_ids), "incomplete_ids": sorted(inc_ids)}
+        r["not_built"] = r["apply_fail"] + r["build_fail"]
+        out[g] = r
+        G = model_stem(g)
+        M[f"N{G}Missing"] = str(r["missing"])
+        M[f"N{G}NotBuilt"] = str(r["not_built"])
+        M[f"N{G}Incomplete"] = str(r["incomplete"])
+        M[f"N{G}Overturned"] = str(r["rejected"] + r["incomplete"])
+        M[f"Pct{G}FarWithRt"] = pct(r["rejected"] + r["incomplete"], r["accepted"])
+        if r["missing"]:
+            print(f"WARNING: {model_name(g)} has no answer for {r['missing']} of the {len(prompted)} CVEs")
+    tests = {}
+    if len(models) >= 2:
+        acc_ = [out[g]["accepted"] for g in models]
+        tests = {"mitigation": perm_test([out[g]["mitigated"] for g in models], [out[g]["answers"] for g in models]),
+                 "far": perm_test([out[g]["rejected"] for g in models], acc_),
+                 "far_with_rt": perm_test([out[g]["rejected"] + out[g]["incomplete"] for g in models], acc_)}
+        M["PModelsMitigation"] = fmt_p(tests["mitigation"])
+        M["PModelsFar"] = fmt_p(tests["far"])
+        M["PModelsFarWithRt"] = fmt_p(tests["far_with_rt"])
+    return out, tests
+
+
 def headline(M):
     """analysis/headline.md: the main numbers as a Markdown table (linked from the README)."""
     g = lambda k: M.get(k, "?")
@@ -739,10 +883,12 @@ def tables(S, M, rq1, rq2):
              "multi_file_fix": "Fix spans", "cwe": "CWE", "localisation": "Target function"}
     labels = {"multi": "$>$1 file", "single": "1 file", "confined": "in given function",
               "beyond": "also elsewhere", "VERBATIM": "verbatim", "PARTIAL": "partial", "NOVEL": "none",
-              "not applied": "not applied", "haiku": "Haiku", "sonnet": "Sonnet",
+              "not applied": "not applied",
               "match": "= crash site", "mismatch": "$\\neq$ crash site"}
+    labels.update({g: short_name(g) for g in S["rq4"].get("model", {})})
     pv = S.get("rq4_fisher_p", {})
     order = {"overlap": ["VERBATIM", "PARTIAL", "NOVEL", "not applied"], "cwe": ["CWE-125", "CWE-119", "CWE-835"],
+             "model": model_order(S["rq4"].get("model", {})),
              "fix_in_target": ["confined", "beyond"], "multi_file_fix": ["single", "multi"]}
     for key in ("model", "overlap", "fix_in_target", "multi_file_fix", "cwe"):
         t = S["rq4"].get(key, {})
@@ -769,7 +915,8 @@ def tables(S, M, rq1, rq2):
                     f"{v.get('deviates_only', 0)} & {v.get('rt', 0)} \\\\")
     (OUT / "tables" / "rq3_ops.tex").write_text("\n".join(rows) + "\n\\bottomrule\n")
     rows = []
-    for g, name in (("haiku", "LLM: Haiku"), ("sonnet", "LLM: Sonnet"), ("mutant", "Fix mutants")):
+    llm_rows = [(g, f"LLM: {short_name(g)}") for g in model_order([k for k in rq1 if k != "mutant"])]
+    for g, name in llm_rows + [("mutant", "Fix mutants")]:
         r = rq1[g]
         stg = r["stages"]
         rows.append(f"{name} & {r['n']} & {stg.get('APPLY_FAIL', 0) + stg.get('BUILD_FAIL', 0) + stg.get('ERROR', 0)} & "
@@ -790,6 +937,15 @@ def tables(S, M, rq1, rq2):
     rows.append("\\midrule")
     rows.append("All & " + " & ".join(str(tot[k]) for k in ("cv", "reached", "killed", "beh", "rt", "any")) + " \\\\")
     (OUT / "tables" / "rq3_kinds.tex").write_text("\n".join(rows) + "\n\\bottomrule\n")
+    # the models side by side: conventional validation, then what CEXVAL finds among the accepted
+    rows = []
+    for g in model_order(S.get("models", {})):
+        r = S["models"][g]
+        rows.append(f"{r['name']} & {r['answers']} & {r['not_built']} & {r['poc_fail']} & {r['sast_fail']} & "
+                    f"{r['accepted']} & {r['rejected']} & {r['incomplete']} & {r['deviates']} & "
+                    f"{pct(r['rejected'], r['accepted'])} & {pct(r['rejected'] + r['incomplete'], r['accepted'])} \\\\")
+    if rows:
+        (OUT / "tables" / "models.tex").write_text("\n".join(rows) + "\n\\bottomrule\n")
 
 
 def figures(S, M):
@@ -841,6 +997,43 @@ def figures(S, M):
     fig.savefig(figdir / "ttfc.pdf", bbox_inches="tight", pad_inches=0.02,
                 metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
+
+    # Fig: the models side by side. Each bar is a model's conventionally accepted patches; the
+    # segments say what CEXVAL makes of them (palette validated for adjacent segments, CVD-safe).
+    mods = model_order(S.get("models", {}))
+    if len(mods) >= 2:
+        segs = [("rejected", "rejected by a counterexample", "#f47230"),
+                ("incomplete", "fails the fix commit's other PoCs", "#6a4ce2"),
+                ("deviates", "deviates on legitimate input", "#f2a600"),
+                ("agrees", "agrees with V+", "#257de0")]
+        fig, ax = plt.subplots(figsize=(3.4, 0.62 + 0.24 * len(mods)))
+        ys = list(range(len(mods)))[::-1]
+        top = max(S["models"][g]["answers"] for g in mods) or 1
+        for y, g in zip(ys, mods):
+            r = S["models"][g]
+            left = 0
+            for key, _, col in segs:
+                if r[key]:
+                    ax.barh(y, r[key], left=left, height=0.62, color=col, edgecolor="white", linewidth=0.6)
+                    left += r[key]
+            ax.text(left + top * 0.015, y, f"{r['accepted']}/{r['answers']}"
+                    + (f", FAR {pct(r['rejected'], r['accepted'])}%" if r["accepted"] else ""),
+                    va="center", ha="left", fontsize=5.8, color="#333333")
+        ax.set_yticks(ys)
+        ax.set_ylim(-0.6, len(mods) - 0.4)
+        ax.set_yticklabels([S["models"][g]["name"] for g in mods], fontsize=6.5)
+        ax.set_xlim(0, top * 1.32)
+        ax.set_xticks(range(0, top + 1, 20 if top > 60 else 10))
+        ax.set_xlabel("patches accepted by conventional validation", fontsize=7)
+        ax.tick_params(axis="x", labelsize=6.5)
+        ax.spines[["top", "right"]].set_visible(False)
+        handles = [plt.Rectangle((0, 0), 1, 1, color=col) for _, _, col in segs]
+        ax.legend(handles, [lab for _, lab, _ in segs], fontsize=5.5, frameon=False, ncol=2,
+                  loc="lower left", bbox_to_anchor=(-0.02, 1.0), handlelength=1.0, columnspacing=1.0)
+        fig.tight_layout(pad=0.3)
+        fig.savefig(figdir / "models.pdf", bbox_inches="tight", pad_inches=0.02,
+                    metadata={"CreationDate": None, "ModDate": None})
+        plt.close(fig)
 
 
 if __name__ == "__main__":

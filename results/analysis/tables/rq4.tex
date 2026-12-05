@@ -1,17 +1,21 @@
-Model & Haiku & 120 & 49 & 2/9 & $<$0.01 \\
- & Sonnet & 120 & 74 & 1/9 &  \\
+Model & Claude Haiku 5.5 & 120 & 45 & 3/9 &  \\
+ & Claude Sonnet 5.5 & 120 & 71 & 1/6 &  \\
+ & Qwen2.5-Coder 7B & 120 & 8 & 2/3 &  \\
+ & Qwen2.5 7B & 120 & 7 & 1/4 &  \\
+ & Gemini 3.5 Flash Lite & 120 & 36 & 7/7 &  \\
 \midrule
-Overlap with fix & verbatim & 32 & 100 & 0/1 &  \\
- & partial & 69 & 75 & 0/4 &  \\
- & none & 139 & 46 & 3/13 &  \\
+Overlap with fix & verbatim & 38 & 100 & 0/0 &  \\
+ & partial & 142 & 51 & 1/8 &  \\
+ & none & 373 & 24 & 13/21 &  \\
+ & not applied & 47 & 0 & 0/0 &  \\
 \midrule
-Developer fix & in given function & 154 & 76 & 2/12 & $<$0.01 \\
- & also elsewhere & 86 & 36 & 1/6 &  \\
+Developer fix & in given function & 385 & 40 & 9/23 & $<$0.01 \\
+ & also elsewhere & 215 & 20 & 5/6 &  \\
 \midrule
-Fix spans & 1 file & 220 & 64 & 3/14 & 0.05 \\
- & $>$1 file & 20 & 40 & 0/4 &  \\
+Fix spans & 1 file & 550 & 35 & 14/27 & 0.02 \\
+ & $>$1 file & 50 & 18 & 0/2 &  \\
 \midrule
-CWE & CWE-125 & 176 & 64 & 3/14 &  \\
- & CWE-119 & 60 & 53 & 0/4 &  \\
- & CWE-835 & 4 & 75 & 0/0 &  \\
+CWE & CWE-125 & 440 & 36 & 12/24 &  \\
+ & CWE-119 & 150 & 26 & 2/5 &  \\
+ & CWE-835 & 10 & 30 & 0/0 &  \\
 \bottomrule

@@ -62,6 +62,7 @@ configurations get the same budget and a re-run explores the same way on any mac
 | `cexval/` | the extension (Python 3.10+) |
 | `cexval/replicate.py` | step 1: rebuild V−/V+ natively and replicate AI-SSD's verdicts |
 | `cexval/llm_prompts.py` | step 0: rebuild the Phase 2 prompts with AI-SSD's code |
+| `cexval/gen_patches.py` | optional: patches of AI-SSD's own models (OpenAI, Ollama), through AI-SSD's Phase 2 code and profiles |
 | `cexval/candidates.py`, `cexval/mutants.py` | LLM candidates and polarity-aware fix mutants (DG, RH, BW, DD); every mutant is tested by default |
 | `cexval/generators.py`, `cexval/pcapio.py` | G1 havoc, G1p havoc on patch-reaching inputs, G2 capture-length sweep and boundary values (fix-derived, capture-relative, generic; G2c: from the LLM patches' own checks), structure-preserving pcap/pcapng I/O |
 | `cexval/runner.py`, `cexval/differential.py` | ASan execution, behavioural signatures, three-arm verdict |
@@ -72,11 +73,11 @@ configurations get the same budget and a re-run explores the same way on any mac
 | `cexval/tce.py`, `cexval/mutant_kinds.py`, `cexval/fix_overlap.py`, `cexval/triage.py` | trivial compiler equivalence, kind of weakened check, LLM-vs-fix overlap, review sheet of survivors |
 | `cexval/analysis.py` | step 4: every number, table and figure reported in the paper (`results/analysis/`) |
 | `data/prompts/` | the 121 Phase 2 prompts (JSON and plain text) |
-| `data/llm_responses/{haiku,sonnet}/` | the raw model answers used in the paper |
+| `data/llm_responses/<model>/` | the raw model answers, one folder per model (`haiku`, `sonnet`: Claude; the others from `gen_patches`, with `_model.json` saying where they came from and `_calls.jsonl` logging every call) |
 | `data/cve_meta/` | NVD descriptions/CWEs of the 123 CVEs |
 | `results/` | `replication.json`, `campaign/<CVE>.json`, `g3/<CVE>.json`, `deviations.json`, `tce.json`, `mutant_kinds.json`, `fix_overlap.json`, `summary.json`, `derived.json` |
 | `results/analysis/` | the paper's numbers as LaTeX macros (`macros.tex`), its tables (`tables/`) and figures (`figures/`) |
-| `scripts/` | `setup.sh` (toolchain + era libpcap), `patch_libpcap_exact.py`, `run_all.sh` |
+| `scripts/` | `setup.sh` (toolchain + era libpcap), `patch_libpcap_exact.py`, `run_all.sh`, `gen_models.sh` (patches of AI-SSD's models) |
 
 ## Reproducing the results
 
@@ -148,8 +149,37 @@ python3 -m cexval.analysis                      # summary.json, analysis/macros.
 `python3 -m cexval.analysis --out DIR` writes `macros.tex`, `tables/` and `figures/` to `DIR` instead, e.g. straight into
 a copy of the paper's LaTeX sources.
 
-**Other LLMs.** The 121 prompts are in `data/prompts/txt/` (exactly what AI-SSD's Phase 2 would send). Put one answer per
-CVE in `data/llm_responses/<model>/<CVE>.txt` and run the campaign: every model folder is evaluated the same way.
+**4. Compare models, among them AI-SSD's own (a few hours, and access to the models).** AI-SSD ran its Phase 2 with
+OpenAI models and with Qwen models on an Ollama server, through the provider profiles in `ai-ssd/pipeline/profiles/`.
+`cexval.gen_patches` loads such a profile and calls AI-SSD's own `call_llm_api` with the same Phase 2 prompts, so each model
+answers as in an AI-SSD run: once per CVE, attempt 1, no feedback round (as Claude did). It runs no builds, so it can run on
+any machine that reaches the models; only `data/llm_responses/` has to be copied back. Secrets are read as AI-SSD reads them
+(`OPENAI_API_KEY` or `ai-ssd/pipeline/API-openai-key`; `ai-ssd/pipeline/API-ollama-proxy` for its proxy) and never written out.
+
+```bash
+pip install openai requests pandas pyyaml  # what AI-SSD's Phase 2 code needs
+python3 -m cexval.gen_patches --list        # AI-SSD's profiles; * marks its current campaign
+./scripts/gen_models.sh                     # that campaign's six models: GPT-5 mini, GPT-5.4 mini (OpenAI key) and
+                                            # Qwen2.5 / Qwen2.5-Coder 7B and 32B (AI-SSD's Ollama proxy)
+# one model at a time, e.g. a Qwen model on a local Ollama (first: ollama pull qwen2.5-coder:7b)
+python3 -m cexval.gen_patches --profile ollama-proxy-qwen-coder-7b --endpoint http://localhost:11434/api/chat --timeout 1800
+CEXVAL_RESULTS=$PWD/results-models sudo -E ./scripts/run_all.sh   # the whole study again, every model on the same inputs
+```
+
+Models AI-SSD has no profile for get one in `profiles/` here, all called through AI-SSD's same OpenAI path at the
+provider's OpenAI-compatible endpoint: `gemini.env` (key in `GEMINI_API_KEY`; `--model` picks the exact model) and
+`claude-haiku.env`, `claude-sonnet.env` (key in `ANTHROPIC_API_KEY`). The answers in `haiku/` and `sonnet/` were written
+by Claude agents that could only read the prompt file; the Claude profiles regenerate them through the API instead, into
+`claude-haiku-5-5/` and `claude-sonnet-5-5/`.
+
+The 121 prompts are about 0.5 M input tokens: an OpenAI model answers them in minutes, for at most a few dollars on the
+mini models (GPT-4: about $15). A 7B model on a local Ollama takes roughly 5 h on six CPU cores; the 32B models need a GPU
+or 24 GB of RAM. Answered CVEs are skipped, so
+an interrupted run resumes; a prompt longer than the model's context window gets an empty answer, which counts as a patch
+that could not be applied. With more models, the analysis also writes `analysis/tables/models.tex` and
+`analysis/figures/models.pdf`: per model, how many patches pass conventional validation, and how many of those a
+counterexample rejects, the fix commit's other PoCs expose, or that deviate from V+. Any other model works the same way:
+put one answer per CVE in `data/llm_responses/<model>/<CVE>.txt` (the prompts are in `data/prompts/txt/`).
 
 Budgets are environment variables; the defaults are the ones used in the paper:
 
@@ -175,9 +205,8 @@ re-run with a longer timeout. Where namespaces are unavailable (e.g. inside Dock
 
 **LLM patches.** The prompts in `data/prompts/` were produced by `python3 -m cexval.llm_prompts`. The answers in
 `data/llm_responses/` were produced once per prompt by Claude Haiku 5.5 and Claude Sonnet 5.5, each run as an isolated agent that
-could only read the prompt file and write its answer (no compilation, execution or retrieval). To evaluate other models, drop
-their raw answers into `data/llm_responses/<model>/<CVE>.txt` (one file per CVE, AI-SSD's SEARCH/REPLACE format); the campaign
-picks up every sub-directory. AI-SSD's own Phase 2 patch archives can be converted the same way.
+could only read the prompt file and write its answer (no compilation, execution or retrieval). Answers of AI-SSD's models
+come from `cexval.gen_patches` (see 4). The campaign picks up every sub-directory of `data/llm_responses/`.
 
 **Note on the exact-buffer libpcap.** Stock libpcap hands each packet to tcpdump inside a buffer sized by the capture's snapshot
 length, so a read past the end of a short packet is invisible to AddressSanitizer. `scripts/patch_libpcap_exact.py` copies every

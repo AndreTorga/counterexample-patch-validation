@@ -1,13 +1,27 @@
 {
  "CVE-2016-7923": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 9,
    "n_llm": 2,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
+   "n_dev": 9,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 9,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
    "n_dev": 9,
    "n_llm": 1,
    "recall": 0.0,
@@ -16,30 +30,72 @@
   }
  },
  "CVE-2016-7924": {
-  "haiku": {
+  "claude-haiku-5-5": {
+   "n_dev": 8,
+   "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "claude-sonnet-5-5": {
+   "n_dev": 8,
+   "n_llm": 9,
+   "recall": 0.375,
+   "precision": 0.333,
+   "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 8,
+   "n_llm": 5,
+   "recall": 0.25,
+   "precision": 0.4,
+   "class": "PARTIAL"
+  },
+  "qwen2.5-7b": {
    "n_dev": 8,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "qwen2.5-coder-7b": {
    "n_dev": 8,
-   "n_llm": 4,
-   "recall": 0.125,
-   "precision": 0.25,
-   "class": "PARTIAL"
+   "n_llm": 3,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
   }
  },
  "CVE-2016-7925": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 4,
-   "n_llm": 1,
+   "n_llm": 3,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
+   "n_dev": 4,
+   "n_llm": 4,
+   "recall": 0.5,
+   "precision": 0.5,
+   "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 4,
+   "n_llm": 2,
+   "recall": 0.25,
+   "precision": 0.5,
+   "class": "PARTIAL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 4,
+   "n_llm": 3,
+   "recall": 0.25,
+   "precision": 0.333,
+   "class": "PARTIAL"
+  },
+  "qwen2.5-coder-7b": {
    "n_dev": 4,
    "n_llm": 3,
    "recall": 0.25,
@@ -48,286 +104,636 @@
   }
  },
  "CVE-2016-7926": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 4,
    "n_llm": 2,
    "recall": 0.25,
    "precision": 0.5,
    "class": "PARTIAL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 4,
    "n_llm": 4,
    "recall": 1.0,
    "precision": 1.0,
    "class": "VERBATIM"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 4,
+   "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
   }
  },
  "CVE-2016-7927": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 3,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "gemini-3.5-flash-lite": {
+   "n_dev": 3,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 3,
+   "n_llm": 3,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
    "n_dev": 3,
    "n_llm": 4,
-   "recall": 0.667,
-   "precision": 0.5,
-   "class": "PARTIAL"
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
   }
  },
  "CVE-2016-7928": {
-  "haiku": {
+  "claude-haiku-5-5": {
+   "n_dev": 5,
+   "n_llm": 3,
+   "recall": 0.2,
+   "precision": 0.333,
+   "class": "PARTIAL"
+  },
+  "claude-sonnet-5-5": {
+   "n_dev": 5,
+   "n_llm": 6,
+   "recall": 0.8,
+   "precision": 0.667,
+   "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
    "n_dev": 5,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "qwen2.5-7b": {
    "n_dev": 5,
-   "n_llm": 2,
+   "n_llm": 3,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 5,
+   "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2016-7929": {
-  "haiku": {
+  "claude-haiku-5-5": {
+   "n_dev": 3,
+   "n_llm": 3,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "claude-sonnet-5-5": {
+   "n_dev": 3,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
    "n_dev": 3,
    "n_llm": 2,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "qwen2.5-coder-7b": {
    "n_dev": 3,
-   "n_llm": 2,
+   "n_llm": 9,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2016-7930": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 5,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 5,
    "n_llm": 4,
    "recall": 0.4,
    "precision": 0.5,
    "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 5,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 5,
+   "n_llm": 4,
+   "recall": 0.4,
+   "precision": 0.5,
+   "class": "PARTIAL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 5,
+   "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
   }
  },
  "CVE-2016-7931": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 6,
    "n_llm": 2,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 6,
    "n_llm": 1,
    "recall": 0.167,
    "precision": 1.0,
    "class": "PARTIAL"
-  }
- },
- "CVE-2016-7932": {
-  "haiku": {
-   "n_dev": 4,
-   "n_llm": 2,
-   "recall": 0.25,
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 6,
+   "n_llm": 4,
+   "recall": 0.333,
    "precision": 0.5,
    "class": "PARTIAL"
   },
-  "sonnet": {
+  "qwen2.5-7b": {
+   "n_dev": 6,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 6,
+   "n_llm": 4,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  }
+ },
+ "CVE-2016-7932": {
+  "claude-haiku-5-5": {
+   "n_dev": 4,
+   "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "claude-sonnet-5-5": {
    "n_dev": 4,
    "n_llm": 2,
    "recall": 0.5,
    "precision": 1.0,
    "class": "PARTIAL"
-  }
- },
- "CVE-2016-7933": {
-  "haiku": {
-   "n_dev": 3,
-   "n_llm": 3,
-   "recall": 1.0,
-   "precision": 1.0,
-   "class": "VERBATIM"
   },
-  "sonnet": {
-   "n_dev": 3,
-   "n_llm": 3,
-   "recall": 1.0,
-   "precision": 1.0,
-   "class": "VERBATIM"
-  }
- },
- "CVE-2016-7934": {
-  "haiku": {
-   "n_dev": 32,
-   "n_llm": 3,
+  "gemini-3.5-flash-lite": {
+   "n_dev": 4,
+   "n_llm": 4,
+   "recall": 0.25,
+   "precision": 0.25,
+   "class": "PARTIAL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 4,
+   "n_llm": 2,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
-   "n_dev": 32,
+  "qwen2.5-coder-7b": {
+   "n_dev": 4,
+   "n_llm": 2,
+   "recall": 0.25,
+   "precision": 0.5,
+   "class": "PARTIAL"
+  }
+ },
+ "CVE-2016-7933": {
+  "claude-haiku-5-5": {
+   "n_dev": 3,
    "n_llm": 3,
+   "recall": 1.0,
+   "precision": 1.0,
+   "class": "VERBATIM"
+  },
+  "claude-sonnet-5-5": {
+   "n_dev": 3,
+   "n_llm": 3,
+   "recall": 1.0,
+   "precision": 1.0,
+   "class": "VERBATIM"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 3,
+   "n_llm": 3,
+   "recall": 1.0,
+   "precision": 1.0,
+   "class": "VERBATIM"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 3,
+   "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 3,
+   "n_llm": 6,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  }
+ },
+ "CVE-2016-7934": {
+  "claude-haiku-5-5": {
+   "n_dev": 32,
+   "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "claude-sonnet-5-5": {
+   "n_dev": 32,
+   "n_llm": 6,
+   "recall": 0.125,
+   "precision": 0.667,
+   "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 32,
+   "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 32,
+   "n_llm": 4,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 32,
+   "n_llm": 6,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2016-7936": {
-  "haiku": {
+  "claude-haiku-5-5": {
+   "n_dev": 4,
+   "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "claude-sonnet-5-5": {
    "n_dev": 4,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "gemini-3.5-flash-lite": {
+   "n_dev": 4,
+   "n_llm": 4,
+   "recall": 0.5,
+   "precision": 0.5,
+   "class": "PARTIAL"
+  },
+  "qwen2.5-7b": {
    "n_dev": 4,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 4,
+   "n_llm": 7,
+   "recall": 0.75,
+   "precision": 0.429,
+   "class": "PARTIAL"
   }
  },
  "CVE-2016-7939": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 23,
    "n_llm": 3,
    "recall": 0.087,
    "precision": 0.667,
    "class": "PARTIAL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
+   "n_dev": 23,
+   "n_llm": 6,
+   "recall": 0.261,
+   "precision": 1.0,
+   "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
    "n_dev": 23,
    "n_llm": 1,
+   "recall": 0.043,
+   "precision": 1.0,
+   "class": "PARTIAL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 23,
+   "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 23,
+   "n_llm": 4,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2016-7940": {
-  "haiku": {
-   "n_dev": 30,
-   "n_llm": 2,
-   "recall": 0.033,
-   "precision": 0.5,
-   "class": "PARTIAL"
-  },
-  "sonnet": {
+  "claude-haiku-5-5": {
    "n_dev": 30,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
+  },
+  "claude-sonnet-5-5": {
+   "n_dev": 30,
+   "n_llm": 7,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 30,
+   "n_llm": 3,
+   "recall": 0.033,
+   "precision": 0.333,
+   "class": "PARTIAL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 30,
+   "n_llm": 6,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 30,
+   "n_llm": 7,
+   "recall": 0.033,
+   "precision": 0.143,
+   "class": "PARTIAL"
   }
  },
  "CVE-2016-7973": {
-  "haiku": {
+  "claude-haiku-5-5": {
+   "n_dev": 13,
+   "n_llm": 4,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "claude-sonnet-5-5": {
+   "n_dev": 13,
+   "n_llm": 4,
+   "recall": 0.077,
+   "precision": 0.25,
+   "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 13,
+   "n_llm": 4,
+   "recall": 0.077,
+   "precision": 0.25,
+   "class": "PARTIAL"
+  },
+  "qwen2.5-7b": {
    "n_dev": 13,
    "n_llm": 3,
    "recall": 0.077,
    "precision": 0.333,
    "class": "PARTIAL"
   },
-  "sonnet": {
+  "qwen2.5-coder-7b": {
    "n_dev": 13,
-   "n_llm": 1,
+   "n_llm": 3,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2016-7974": {
-  "haiku": {
+  "claude-haiku-5-5": {
+   "n_dev": 10,
+   "n_llm": 3,
+   "recall": 0.2,
+   "precision": 0.667,
+   "class": "PARTIAL"
+  },
+  "claude-sonnet-5-5": {
+   "n_dev": 10,
+   "n_llm": 4,
+   "recall": 0.3,
+   "precision": 0.75,
+   "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
    "n_dev": 10,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "qwen2.5-7b": {
    "n_dev": 10,
-   "n_llm": 3,
-   "recall": 0.1,
-   "precision": 0.333,
-   "class": "PARTIAL"
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 10,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
   }
  },
  "CVE-2016-7975": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 1,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 1,
-   "n_llm": 2,
+   "n_llm": 1,
    "recall": 1.0,
-   "precision": 0.5,
-   "class": "PARTIAL"
+   "precision": 1.0,
+   "class": "VERBATIM"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 1,
+   "n_llm": 6,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 1,
+   "n_llm": 5,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 1,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
   }
  },
  "CVE-2016-7983": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 3,
-   "n_llm": 1,
+   "n_llm": 6,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 3,
    "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 3,
+   "n_llm": 3,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 3,
+   "n_llm": 7,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 3,
+   "n_llm": 15,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2016-7985": {
-  "haiku": {
+  "claude-haiku-5-5": {
+   "n_dev": 7,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "claude-sonnet-5-5": {
    "n_dev": 7,
    "n_llm": 3,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "gemini-3.5-flash-lite": {
    "n_dev": 7,
-   "n_llm": 3,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 7,
+   "n_llm": 4,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 7,
+   "n_llm": 12,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2016-7992": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 12,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
+   "n_dev": 12,
+   "n_llm": 3,
+   "recall": 0.083,
+   "precision": 0.333,
+   "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 12,
+   "n_llm": 5,
+   "recall": 0.083,
+   "precision": 0.2,
+   "class": "PARTIAL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 12,
+   "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
    "n_dev": 12,
    "n_llm": 1,
    "recall": 0.0,
@@ -336,30 +742,72 @@
   }
  },
  "CVE-2016-8575": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 1,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
+   "n_dev": 1,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
    "n_dev": 1,
    "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 1,
+   "n_llm": 5,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 1,
+   "n_llm": 9,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2017-11541": {
-  "haiku": {
+  "claude-haiku-5-5": {
+   "n_dev": 1,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "claude-sonnet-5-5": {
    "n_dev": 1,
    "n_llm": 1,
    "recall": 1.0,
    "precision": 1.0,
    "class": "VERBATIM"
   },
-  "sonnet": {
+  "gemini-3.5-flash-lite": {
+   "n_dev": 1,
+   "n_llm": 4,
+   "recall": 1.0,
+   "precision": 0.25,
+   "class": "PARTIAL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 1,
+   "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
    "n_dev": 1,
    "n_llm": 1,
    "recall": 1.0,
@@ -368,174 +816,384 @@
   }
  },
  "CVE-2017-11542": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 1,
    "n_llm": 1,
-   "recall": 1.0,
-   "precision": 1.0,
-   "class": "VERBATIM"
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
+   "n_dev": 1,
+   "n_llm": 4,
+   "recall": 1.0,
+   "precision": 0.25,
+   "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
    "n_dev": 1,
    "n_llm": 1,
-   "recall": 1.0,
-   "precision": 1.0,
-   "class": "VERBATIM"
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 1,
+   "n_llm": 6,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 1,
+   "n_llm": 5,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
   }
  },
  "CVE-2017-11543": {
-  "haiku": {
+  "claude-haiku-5-5": {
+   "n_dev": 12,
+   "n_llm": 3,
+   "recall": 0.083,
+   "precision": 0.333,
+   "class": "PARTIAL"
+  },
+  "claude-sonnet-5-5": {
    "n_dev": 12,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "gemini-3.5-flash-lite": {
    "n_dev": 12,
-   "n_llm": 1,
+   "n_llm": 3,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 12,
+   "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 12,
+   "n_llm": 3,
+   "recall": 0.083,
+   "precision": 0.333,
+   "class": "PARTIAL"
   }
  },
  "CVE-2017-12893": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 1,
    "n_llm": 3,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 1,
-   "n_llm": 1,
+   "n_llm": 3,
+   "recall": 1.0,
+   "precision": 0.333,
+   "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 1,
+   "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 1,
+   "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 1,
+   "n_llm": 2,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2017-12894": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 34,
    "n_llm": 2,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 34,
    "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 34,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 34,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 34,
+   "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2017-12895": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 9,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 9,
    "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 9,
+   "n_llm": 3,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 9,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 9,
+   "n_llm": 6,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2017-12897": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 1,
-   "n_llm": 1,
+   "n_llm": 3,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
-   "n_dev": 1,
-   "n_llm": 1,
-   "recall": 0.0,
-   "precision": 0.0,
-   "class": "NOVEL"
-  }
- },
- "CVE-2017-12899": {
-  "haiku": {
+  "claude-sonnet-5-5": {
    "n_dev": 1,
    "n_llm": 2,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "gemini-3.5-flash-lite": {
    "n_dev": 1,
-   "n_llm": 4,
-   "recall": 1.0,
-   "precision": 0.25,
-   "class": "PARTIAL"
-  }
- },
- "CVE-2017-12901": {
-  "haiku": {
-   "n_dev": 23,
-   "n_llm": 5,
-   "recall": 0.043,
-   "precision": 0.2,
-   "class": "PARTIAL"
-  },
-  "sonnet": {
-   "n_dev": 23,
-   "n_llm": 10,
-   "recall": 0.043,
-   "precision": 0.1,
-   "class": "PARTIAL"
-  }
- },
- "CVE-2017-12985": {
-  "haiku": {
-   "n_dev": 5,
-   "n_llm": 1,
+   "n_llm": 2,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
-   "n_dev": 5,
-   "n_llm": 1,
-   "recall": 0.2,
-   "precision": 1.0,
-   "class": "PARTIAL"
-  }
- },
- "CVE-2017-12988": {
-  "haiku": {
+  "qwen2.5-7b": {
    "n_dev": 1,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "qwen2.5-coder-7b": {
+   "n_dev": 1,
+   "n_llm": 3,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  }
+ },
+ "CVE-2017-12899": {
+  "claude-haiku-5-5": {
    "n_dev": 1,
    "n_llm": 1,
    "recall": 1.0,
    "precision": 1.0,
    "class": "VERBATIM"
+  },
+  "claude-sonnet-5-5": {
+   "n_dev": 1,
+   "n_llm": 1,
+   "recall": 1.0,
+   "precision": 1.0,
+   "class": "VERBATIM"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 1,
+   "n_llm": 4,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 1,
+   "n_llm": 4,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  }
+ },
+ "CVE-2017-12901": {
+  "claude-haiku-5-5": {
+   "n_dev": 23,
+   "n_llm": 4,
+   "recall": 0.043,
+   "precision": 0.25,
+   "class": "PARTIAL"
+  },
+  "claude-sonnet-5-5": {
+   "n_dev": 23,
+   "n_llm": 11,
+   "recall": 0.348,
+   "precision": 0.727,
+   "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 23,
+   "n_llm": 9,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 23,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 23,
+   "n_llm": 6,
+   "recall": 0.043,
+   "precision": 0.167,
+   "class": "PARTIAL"
+  }
+ },
+ "CVE-2017-12985": {
+  "claude-haiku-5-5": {
+   "n_dev": 5,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "claude-sonnet-5-5": {
+   "n_dev": 5,
+   "n_llm": 2,
+   "recall": 0.4,
+   "precision": 1.0,
+   "class": "PARTIAL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 5,
+   "n_llm": 3,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 5,
+   "n_llm": 6,
+   "recall": 0.4,
+   "precision": 0.333,
+   "class": "PARTIAL"
+  }
+ },
+ "CVE-2017-12988": {
+  "claude-haiku-5-5": {
+   "n_dev": 1,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "claude-sonnet-5-5": {
+   "n_dev": 1,
+   "n_llm": 1,
+   "recall": 1.0,
+   "precision": 1.0,
+   "class": "VERBATIM"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 1,
+   "n_llm": 1,
+   "recall": 1.0,
+   "precision": 1.0,
+   "class": "VERBATIM"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 1,
+   "n_llm": 10,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
   }
  },
  "CVE-2017-12989": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 4,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
+   "n_dev": 4,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 4,
+   "n_llm": 3,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 4,
+   "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
    "n_dev": 4,
    "n_llm": 1,
    "recall": 0.0,
@@ -544,46 +1202,95 @@
   }
  },
  "CVE-2017-12990": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 31,
-   "n_llm": 3,
-   "recall": 0.032,
-   "precision": 0.333,
+   "n_llm": 5,
+   "recall": 0.065,
+   "precision": 0.4,
    "class": "PARTIAL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 31,
-   "n_llm": 6,
-   "recall": 0.097,
-   "precision": 0.5,
+   "n_llm": 4,
+   "recall": 0.032,
+   "precision": 0.25,
    "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 31,
+   "n_llm": 5,
+   "recall": 0.032,
+   "precision": 0.2,
+   "class": "PARTIAL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 31,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 31,
+   "n_llm": 4,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
   }
  },
  "CVE-2017-12991": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 1,
-   "n_llm": 1,
+   "n_llm": 4,
    "recall": 1.0,
-   "precision": 1.0,
-   "class": "VERBATIM"
+   "precision": 0.25,
+   "class": "PARTIAL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 1,
-   "n_llm": 1,
+   "n_llm": 2,
    "recall": 1.0,
-   "precision": 1.0,
-   "class": "VERBATIM"
+   "precision": 0.5,
+   "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 1,
+   "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 1,
+   "n_llm": 7,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
   }
  },
  "CVE-2017-12992": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 25,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
+   "n_dev": 25,
+   "n_llm": 3,
+   "recall": 0.04,
+   "precision": 0.333,
+   "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 25,
+   "n_llm": 7,
+   "recall": 0.16,
+   "precision": 0.571,
+   "class": "PARTIAL"
+  },
+  "qwen2.5-coder-7b": {
    "n_dev": 25,
    "n_llm": 1,
    "recall": 0.0,
@@ -592,414 +1299,890 @@
   }
  },
  "CVE-2017-12993": {
-  "haiku": {
-   "n_dev": 13,
-   "n_llm": 4,
-   "recall": 0.0,
-   "precision": 0.0,
-   "class": "NOVEL"
-  },
-  "sonnet": {
+  "claude-haiku-5-5": {
    "n_dev": 13,
    "n_llm": 2,
    "recall": 0.077,
    "precision": 0.5,
    "class": "PARTIAL"
+  },
+  "claude-sonnet-5-5": {
+   "n_dev": 13,
+   "n_llm": 2,
+   "recall": 0.154,
+   "precision": 1.0,
+   "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 13,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 13,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 13,
+   "n_llm": 8,
+   "recall": 0.077,
+   "precision": 0.125,
+   "class": "PARTIAL"
   }
  },
  "CVE-2017-12994": {
-  "haiku": {
+  "claude-haiku-5-5": {
+   "n_dev": 10,
+   "n_llm": 2,
+   "recall": 0.2,
+   "precision": 1.0,
+   "class": "PARTIAL"
+  },
+  "claude-sonnet-5-5": {
+   "n_dev": 10,
+   "n_llm": 2,
+   "recall": 0.2,
+   "precision": 1.0,
+   "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
    "n_dev": 10,
    "n_llm": 2,
    "recall": 0.1,
    "precision": 0.5,
    "class": "PARTIAL"
   },
-  "sonnet": {
+  "qwen2.5-7b": {
    "n_dev": 10,
    "n_llm": 2,
-   "recall": 0.2,
-   "precision": 1.0,
-   "class": "PARTIAL"
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
   }
  },
  "CVE-2017-12996": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 13,
-   "n_llm": 4,
-   "recall": 0.308,
-   "precision": 1.0,
-   "class": "PARTIAL"
-  },
-  "sonnet": {
-   "n_dev": 13,
-   "n_llm": 5,
-   "recall": 0.308,
-   "precision": 0.8,
-   "class": "PARTIAL"
-  }
- },
- "CVE-2017-12997": {
-  "haiku": {
-   "n_dev": 4,
-   "n_llm": 1,
-   "recall": 0.25,
-   "precision": 1.0,
-   "class": "PARTIAL"
-  },
-  "sonnet": {
-   "n_dev": 4,
-   "n_llm": 1,
-   "recall": 0.25,
-   "precision": 1.0,
-   "class": "PARTIAL"
-  }
- },
- "CVE-2017-12998": {
-  "haiku": {
-   "n_dev": 1,
    "n_llm": 2,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
-   "n_dev": 1,
+  "claude-sonnet-5-5": {
+   "n_dev": 13,
+   "n_llm": 8,
+   "recall": 0.538,
+   "precision": 0.875,
+   "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 13,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 13,
+   "n_llm": 14,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 13,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  }
+ },
+ "CVE-2017-12997": {
+  "claude-haiku-5-5": {
+   "n_dev": 4,
+   "n_llm": 1,
+   "recall": 0.25,
+   "precision": 1.0,
+   "class": "PARTIAL"
+  },
+  "claude-sonnet-5-5": {
+   "n_dev": 4,
+   "n_llm": 1,
+   "recall": 0.25,
+   "precision": 1.0,
+   "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 4,
    "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 4,
+   "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 4,
+   "n_llm": 6,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  }
+ },
+ "CVE-2017-12998": {
+  "claude-haiku-5-5": {
+   "n_dev": 1,
+   "n_llm": 3,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "claude-sonnet-5-5": {
+   "n_dev": 1,
+   "n_llm": 3,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 1,
+   "n_llm": 11,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 1,
+   "n_llm": 3,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 1,
+   "n_llm": 10,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2017-12999": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 1,
    "n_llm": 1,
    "recall": 1.0,
    "precision": 1.0,
    "class": "VERBATIM"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 1,
    "n_llm": 1,
    "recall": 1.0,
    "precision": 1.0,
    "class": "VERBATIM"
-  }
- },
- "CVE-2017-13000": {
-  "haiku": {
+  },
+  "gemini-3.5-flash-lite": {
    "n_dev": 1,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "qwen2.5-coder-7b": {
+   "n_dev": 1,
+   "n_llm": 10,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  }
+ },
+ "CVE-2017-13000": {
+  "claude-haiku-5-5": {
    "n_dev": 1,
    "n_llm": 1,
    "recall": 1.0,
    "precision": 1.0,
    "class": "VERBATIM"
+  },
+  "claude-sonnet-5-5": {
+   "n_dev": 1,
+   "n_llm": 1,
+   "recall": 1.0,
+   "precision": 1.0,
+   "class": "VERBATIM"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 1,
+   "n_llm": 1,
+   "recall": 1.0,
+   "precision": 1.0,
+   "class": "VERBATIM"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 1,
+   "n_llm": 3,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 1,
+   "n_llm": 4,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
   }
  },
  "CVE-2017-13001": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 7,
    "n_llm": 3,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
+   "n_dev": 7,
+   "n_llm": 6,
+   "recall": 0.857,
+   "precision": 1.0,
+   "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 7,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
    "n_dev": 7,
    "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 7,
+   "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2017-13002": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 4,
    "n_llm": 1,
    "recall": 0.25,
    "precision": 1.0,
    "class": "PARTIAL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 4,
    "n_llm": 1,
    "recall": 0.25,
    "precision": 1.0,
+   "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 4,
+   "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 4,
+   "n_llm": 3,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 4,
+   "n_llm": 7,
+   "recall": 0.25,
+   "precision": 0.143,
    "class": "PARTIAL"
   }
  },
  "CVE-2017-13003": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 131,
    "n_llm": 3,
-   "recall": 0.015,
-   "precision": 0.667,
+   "recall": 0.008,
+   "precision": 0.333,
    "class": "PARTIAL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
+   "n_dev": 131,
+   "n_llm": 10,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
    "n_dev": 131,
    "n_llm": 6,
    "recall": 0.015,
    "precision": 0.333,
    "class": "PARTIAL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 131,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
   }
  },
  "CVE-2017-13005": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 3,
    "n_llm": 4,
    "recall": 0.333,
    "precision": 0.25,
    "class": "PARTIAL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
+   "n_dev": 3,
+   "n_llm": 4,
+   "recall": 0.333,
+   "precision": 0.25,
+   "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 3,
+   "n_llm": 3,
+   "recall": 0.333,
+   "precision": 0.333,
+   "class": "PARTIAL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 3,
+   "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
    "n_dev": 3,
    "n_llm": 1,
-   "recall": 0.333,
-   "precision": 1.0,
-   "class": "PARTIAL"
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
   }
  },
  "CVE-2017-13008": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 1,
    "n_llm": 1,
    "recall": 1.0,
    "precision": 1.0,
    "class": "VERBATIM"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 1,
    "n_llm": 1,
    "recall": 1.0,
    "precision": 1.0,
    "class": "VERBATIM"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 1,
+   "n_llm": 4,
+   "recall": 1.0,
+   "precision": 0.25,
+   "class": "PARTIAL"
   }
  },
  "CVE-2017-13009": {
-  "haiku": {
+  "claude-haiku-5-5": {
+   "n_dev": 13,
+   "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "claude-sonnet-5-5": {
+   "n_dev": 13,
+   "n_llm": 1,
+   "recall": 0.077,
+   "precision": 1.0,
+   "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
    "n_dev": 13,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "qwen2.5-7b": {
    "n_dev": 13,
-   "n_llm": 2,
+   "n_llm": 10,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 13,
+   "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2017-13010": {
-  "haiku": {
+  "claude-haiku-5-5": {
+   "n_dev": 11,
+   "n_llm": 3,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "claude-sonnet-5-5": {
+   "n_dev": 11,
+   "n_llm": 3,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
    "n_dev": 11,
    "n_llm": 2,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "qwen2.5-7b": {
    "n_dev": 11,
-   "n_llm": 4,
+   "n_llm": 7,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 11,
+   "n_llm": 7,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2017-13011": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 12,
-   "n_llm": 1,
+   "n_llm": 2,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 12,
    "n_llm": 6,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 12,
+   "n_llm": 3,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 12,
+   "n_llm": 5,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 12,
+   "n_llm": 3,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2017-13012": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 1,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 1,
    "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 1,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 1,
+   "n_llm": 6,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2017-13013": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 36,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 36,
-   "n_llm": 2,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 36,
+   "n_llm": 4,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 36,
+   "n_llm": 7,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 36,
+   "n_llm": 6,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2017-13014": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 2,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 2,
-   "n_llm": 2,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 2,
+   "n_llm": 3,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 2,
+   "n_llm": 8,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2017-13015": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 11,
-   "n_llm": 2,
+   "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 11,
-   "n_llm": 2,
+   "n_llm": 4,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 11,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 11,
+   "n_llm": 40,
+   "recall": 0.182,
+   "precision": 0.05,
+   "class": "PARTIAL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 11,
+   "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2017-13016": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 9,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 9,
-   "n_llm": 4,
+   "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 9,
+   "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2017-13017": {
-  "haiku": {
+  "claude-haiku-5-5": {
+   "n_dev": 3,
+   "n_llm": 3,
+   "recall": 1.0,
+   "precision": 1.0,
+   "class": "VERBATIM"
+  },
+  "claude-sonnet-5-5": {
+   "n_dev": 3,
+   "n_llm": 3,
+   "recall": 1.0,
+   "precision": 1.0,
+   "class": "VERBATIM"
+  },
+  "gemini-3.5-flash-lite": {
    "n_dev": 3,
    "n_llm": 3,
    "recall": 0.667,
    "precision": 0.667,
    "class": "PARTIAL"
   },
-  "sonnet": {
+  "qwen2.5-7b": {
    "n_dev": 3,
-   "n_llm": 3,
-   "recall": 0.667,
-   "precision": 0.667,
-   "class": "PARTIAL"
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 3,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
   }
  },
  "CVE-2017-13018": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 3,
    "n_llm": 3,
-   "recall": 0.667,
-   "precision": 0.667,
+   "recall": 1.0,
+   "precision": 1.0,
+   "class": "VERBATIM"
+  },
+  "claude-sonnet-5-5": {
+   "n_dev": 3,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 3,
+   "n_llm": 3,
+   "recall": 0.333,
+   "precision": 0.333,
    "class": "PARTIAL"
   },
-  "sonnet": {
+  "qwen2.5-7b": {
    "n_dev": 3,
-   "n_llm": 2,
+   "n_llm": 3,
+   "recall": 0.333,
+   "precision": 0.333,
+   "class": "PARTIAL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 3,
+   "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2017-13019": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 102,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 102,
-   "n_llm": 5,
+   "n_llm": 3,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 102,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 102,
+   "n_llm": 3,
    "recall": 0.01,
-   "precision": 0.2,
+   "precision": 0.333,
    "class": "PARTIAL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 102,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
   }
  },
  "CVE-2017-13020": {
-  "haiku": {
+  "claude-haiku-5-5": {
+   "n_dev": 2,
+   "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "claude-sonnet-5-5": {
+   "n_dev": 2,
+   "n_llm": 3,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 2,
+   "n_llm": 3,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
    "n_dev": 2,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "qwen2.5-coder-7b": {
    "n_dev": 2,
-   "n_llm": 2,
+   "n_llm": 4,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2017-13021": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 1,
-   "n_llm": 3,
+   "n_llm": 2,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 1,
    "n_llm": 1,
    "recall": 1.0,
    "precision": 1.0,
    "class": "VERBATIM"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 1,
+   "n_llm": 3,
+   "recall": 1.0,
+   "precision": 0.333,
+   "class": "PARTIAL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 1,
+   "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
   }
  },
  "CVE-2017-13022": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 8,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
+   "n_dev": 8,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 8,
+   "n_llm": 3,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 8,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
    "n_dev": 8,
    "n_llm": 1,
    "recall": 0.0,
@@ -1008,14 +2191,35 @@
   }
  },
  "CVE-2017-13023": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 1,
    "n_llm": 0,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
+   "n_dev": 1,
+   "n_llm": 3,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 1,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 1,
+   "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
    "n_dev": 1,
    "n_llm": 1,
    "recall": 0.0,
@@ -1024,78 +2228,176 @@
   }
  },
  "CVE-2017-13025": {
-  "haiku": {
+  "claude-haiku-5-5": {
+   "n_dev": 1,
+   "n_llm": 0,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "claude-sonnet-5-5": {
    "n_dev": 1,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "gemini-3.5-flash-lite": {
+   "n_dev": 1,
+   "n_llm": 0,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
    "n_dev": 1,
    "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 1,
+   "n_llm": 15,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2017-13026": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 20,
-   "n_llm": 2,
+   "n_llm": 3,
+   "recall": 0.15,
+   "precision": 1.0,
+   "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 20,
+   "n_llm": 4,
+   "recall": 0.1,
+   "precision": 0.5,
+   "class": "PARTIAL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 20,
+   "n_llm": 33,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "qwen2.5-coder-7b": {
    "n_dev": 20,
    "n_llm": 1,
-   "recall": 0.05,
-   "precision": 1.0,
-   "class": "PARTIAL"
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
   }
  },
  "CVE-2017-13027": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 1,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 1,
    "n_llm": 2,
    "recall": 1.0,
    "precision": 0.5,
    "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 1,
+   "n_llm": 3,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 1,
+   "n_llm": 3,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 1,
+   "n_llm": 6,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
   }
  },
  "CVE-2017-13028": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 1,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
+   "n_dev": 1,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 1,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
    "n_dev": 1,
    "n_llm": 2,
-   "recall": 1.0,
-   "precision": 0.5,
-   "class": "PARTIAL"
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 1,
+   "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
   }
  },
  "CVE-2017-13029": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 6,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
+   "n_dev": 6,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 6,
+   "n_llm": 3,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 6,
+   "n_llm": 4,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
    "n_dev": 6,
    "n_llm": 1,
    "recall": 0.0,
@@ -1104,78 +2406,183 @@
   }
  },
  "CVE-2017-13030": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 77,
    "n_llm": 3,
    "recall": 0.039,
    "precision": 1.0,
    "class": "PARTIAL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 77,
-   "n_llm": 3,
-   "recall": 0.039,
-   "precision": 1.0,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 77,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 77,
+   "n_llm": 4,
+   "recall": 0.013,
+   "precision": 0.25,
    "class": "PARTIAL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 77,
+   "n_llm": 4,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
   }
  },
  "CVE-2017-13031": {
-  "haiku": {
+  "claude-haiku-5-5": {
+   "n_dev": 1,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "claude-sonnet-5-5": {
    "n_dev": 1,
    "n_llm": 1,
    "recall": 1.0,
    "precision": 1.0,
    "class": "VERBATIM"
   },
-  "sonnet": {
+  "gemini-3.5-flash-lite": {
    "n_dev": 1,
    "n_llm": 1,
    "recall": 1.0,
    "precision": 1.0,
    "class": "VERBATIM"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 1,
+   "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 1,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
   }
  },
  "CVE-2017-13032": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 3,
-   "n_llm": 1,
+   "n_llm": 3,
    "recall": 0.333,
-   "precision": 1.0,
+   "precision": 0.333,
    "class": "PARTIAL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 3,
    "n_llm": 4,
    "recall": 0.667,
    "precision": 0.5,
    "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 3,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 3,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 3,
+   "n_llm": 5,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
   }
  },
  "CVE-2017-13033": {
-  "haiku": {
+  "claude-haiku-5-5": {
+   "n_dev": 40,
+   "n_llm": 2,
+   "recall": 0.025,
+   "precision": 0.5,
+   "class": "PARTIAL"
+  },
+  "claude-sonnet-5-5": {
+   "n_dev": 40,
+   "n_llm": 3,
+   "recall": 0.025,
+   "precision": 0.333,
+   "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 40,
+   "n_llm": 2,
+   "recall": 0.025,
+   "precision": 0.5,
+   "class": "PARTIAL"
+  },
+  "qwen2.5-7b": {
    "n_dev": 40,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "qwen2.5-coder-7b": {
    "n_dev": 40,
-   "n_llm": 2,
+   "n_llm": 4,
    "recall": 0.025,
-   "precision": 0.5,
+   "precision": 0.25,
    "class": "PARTIAL"
   }
  },
  "CVE-2017-13034": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 2,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
+   "n_dev": 2,
+   "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 2,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 2,
+   "n_llm": 3,
+   "recall": 0.5,
+   "precision": 0.333,
+   "class": "PARTIAL"
+  },
+  "qwen2.5-coder-7b": {
    "n_dev": 2,
    "n_llm": 1,
    "recall": 0.0,
@@ -1184,62 +2591,132 @@
   }
  },
  "CVE-2017-13035": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 5,
-   "n_llm": 2,
+   "n_llm": 3,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 5,
-   "n_llm": 1,
+   "n_llm": 5,
+   "recall": 1.0,
+   "precision": 1.0,
+   "class": "VERBATIM"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 5,
+   "n_llm": 4,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 5,
+   "n_llm": 8,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2017-13036": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 1,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "gemini-3.5-flash-lite": {
    "n_dev": 1,
-   "n_llm": 1,
+   "n_llm": 4,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 1,
+   "n_llm": 7,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 1,
+   "n_llm": 2,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2017-13037": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 9,
    "n_llm": 3,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 9,
    "n_llm": 3,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 9,
+   "n_llm": 2,
+   "recall": 0.222,
+   "precision": 1.0,
+   "class": "PARTIAL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 9,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 9,
+   "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2017-13038": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 4,
    "n_llm": 3,
-   "recall": 0.25,
-   "precision": 0.333,
+   "recall": 0.75,
+   "precision": 1.0,
    "class": "PARTIAL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
+   "n_dev": 4,
+   "n_llm": 3,
+   "recall": 0.5,
+   "precision": 0.667,
+   "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 4,
+   "n_llm": 6,
+   "recall": 0.25,
+   "precision": 0.167,
+   "class": "PARTIAL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 4,
+   "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
    "n_dev": 4,
    "n_llm": 3,
    "recall": 0.5,
@@ -1248,62 +2725,206 @@
   }
  },
  "CVE-2017-13039": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 21,
    "n_llm": 3,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 21,
-   "n_llm": 4,
+   "n_llm": 7,
+   "recall": 0.095,
+   "precision": 0.286,
+   "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 21,
+   "n_llm": 3,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 21,
+   "n_llm": 2,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2017-13040": {
-  "haiku": {
+  "claude-haiku-5-5": {
+   "n_dev": 12,
+   "n_llm": 2,
+   "recall": 0.083,
+   "precision": 0.5,
+   "class": "PARTIAL"
+  },
+  "claude-sonnet-5-5": {
+   "n_dev": 12,
+   "n_llm": 2,
+   "recall": 0.083,
+   "precision": 0.5,
+   "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 12,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
    "n_dev": 12,
    "n_llm": 3,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "qwen2.5-coder-7b": {
    "n_dev": 12,
-   "n_llm": 2,
-   "recall": 0.083,
-   "precision": 0.5,
-   "class": "PARTIAL"
-  }
- },
- "CVE-2017-13041": {
-  "haiku": {
-   "n_dev": 2,
-   "n_llm": 2,
+   "n_llm": 6,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
+  }
+ },
+ "CVE-2017-13041": {
+  "claude-haiku-5-5": {
+   "n_dev": 2,
+   "n_llm": 5,
+   "recall": 0.5,
+   "precision": 0.2,
+   "class": "PARTIAL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 2,
    "n_llm": 2,
    "recall": 1.0,
    "precision": 1.0,
    "class": "VERBATIM"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 2,
+   "n_llm": 3,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 2,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
   }
  },
  "CVE-2017-13042": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 3,
    "n_llm": 3,
    "recall": 0.333,
    "precision": 0.333,
    "class": "PARTIAL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
+   "n_dev": 3,
+   "n_llm": 3,
+   "recall": 1.0,
+   "precision": 1.0,
+   "class": "VERBATIM"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 3,
+   "n_llm": 6,
+   "recall": 0.333,
+   "precision": 0.167,
+   "class": "PARTIAL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 3,
+   "n_llm": 3,
+   "recall": 0.333,
+   "precision": 0.333,
+   "class": "PARTIAL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 3,
+   "n_llm": 2,
+   "recall": 0.333,
+   "precision": 0.5,
+   "class": "PARTIAL"
+  }
+ },
+ "CVE-2017-13043": {
+  "claude-haiku-5-5": {
+   "n_dev": 2,
+   "n_llm": 3,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "claude-sonnet-5-5": {
+   "n_dev": 2,
+   "n_llm": 1,
+   "recall": 0.5,
+   "precision": 1.0,
+   "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 2,
+   "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 2,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 2,
+   "n_llm": 3,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  }
+ },
+ "CVE-2017-13044": {
+  "claude-haiku-5-5": {
+   "n_dev": 3,
+   "n_llm": 3,
+   "recall": 0.333,
+   "precision": 0.333,
+   "class": "PARTIAL"
+  },
+  "claude-sonnet-5-5": {
+   "n_dev": 3,
+   "n_llm": 3,
+   "recall": 1.0,
+   "precision": 1.0,
+   "class": "VERBATIM"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 3,
+   "n_llm": 5,
+   "recall": 0.667,
+   "precision": 0.4,
+   "class": "PARTIAL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 3,
+   "n_llm": 2,
+   "recall": 0.333,
+   "precision": 0.5,
+   "class": "PARTIAL"
+  },
+  "qwen2.5-coder-7b": {
    "n_dev": 3,
    "n_llm": 4,
    "recall": 0.333,
@@ -1311,527 +2932,1020 @@
    "class": "PARTIAL"
   }
  },
- "CVE-2017-13043": {
-  "haiku": {
-   "n_dev": 2,
+ "CVE-2017-13045": {
+  "claude-haiku-5-5": {
+   "n_dev": 9,
    "n_llm": 1,
+   "recall": 0.111,
+   "precision": 1.0,
+   "class": "PARTIAL"
+  },
+  "claude-sonnet-5-5": {
+   "n_dev": 9,
+   "n_llm": 4,
+   "recall": 0.333,
+   "precision": 0.75,
+   "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 9,
+   "n_llm": 2,
+   "recall": 0.111,
+   "precision": 0.5,
+   "class": "PARTIAL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 9,
+   "n_llm": 3,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
-   "n_dev": 2,
-   "n_llm": 1,
-   "recall": 0.5,
-   "precision": 1.0,
-   "class": "PARTIAL"
-  }
- },
- "CVE-2017-13044": {
-  "haiku": {
-   "n_dev": 3,
-   "n_llm": 3,
-   "recall": 0.333,
-   "precision": 0.333,
-   "class": "PARTIAL"
-  },
-  "sonnet": {
-   "n_dev": 3,
-   "n_llm": 3,
-   "recall": 0.333,
-   "precision": 0.333,
-   "class": "PARTIAL"
-  }
- },
- "CVE-2017-13045": {
-  "haiku": {
+  "qwen2.5-coder-7b": {
    "n_dev": 9,
-   "n_llm": 1,
-   "recall": 0.111,
-   "precision": 1.0,
-   "class": "PARTIAL"
-  },
-  "sonnet": {
-   "n_dev": 9,
-   "n_llm": 1,
-   "recall": 0.111,
-   "precision": 1.0,
-   "class": "PARTIAL"
+   "n_llm": 4,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
   }
  },
  "CVE-2017-13046": {
-  "haiku": {
+  "claude-haiku-5-5": {
+   "n_dev": 1,
+   "n_llm": 3,
+   "recall": 1.0,
+   "precision": 0.333,
+   "class": "PARTIAL"
+  },
+  "claude-sonnet-5-5": {
    "n_dev": 1,
    "n_llm": 1,
    "recall": 1.0,
    "precision": 1.0,
    "class": "VERBATIM"
   },
-  "sonnet": {
+  "gemini-3.5-flash-lite": {
    "n_dev": 1,
-   "n_llm": 1,
+   "n_llm": 3,
    "recall": 1.0,
-   "precision": 1.0,
-   "class": "VERBATIM"
+   "precision": 0.333,
+   "class": "PARTIAL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 1,
+   "n_llm": 6,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
   }
  },
  "CVE-2017-13047": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 2,
    "n_llm": 1,
    "recall": 0.5,
    "precision": 1.0,
    "class": "PARTIAL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 2,
    "n_llm": 1,
    "recall": 0.5,
    "precision": 1.0,
    "class": "PARTIAL"
-  }
- },
- "CVE-2017-13048": {
-  "haiku": {
-   "n_dev": 1,
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 2,
+   "n_llm": 1,
+   "recall": 0.5,
+   "precision": 1.0,
+   "class": "PARTIAL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 2,
    "n_llm": 3,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
+  }
+ },
+ "CVE-2017-13048": {
+  "claude-haiku-5-5": {
+   "n_dev": 1,
+   "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
+   "n_dev": 1,
+   "n_llm": 8,
+   "recall": 1.0,
+   "precision": 0.125,
+   "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
    "n_dev": 1,
    "n_llm": 2,
    "recall": 1.0,
    "precision": 0.5,
    "class": "PARTIAL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 1,
+   "n_llm": 14,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
   }
  },
  "CVE-2017-13049": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 1,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
+   "n_dev": 1,
+   "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
    "n_dev": 1,
    "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 1,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 1,
+   "n_llm": 13,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2017-13050": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 43,
+   "n_llm": 3,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 43,
+   "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 43,
+   "n_llm": 7,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 43,
+   "n_llm": 1,
+   "recall": 0.023,
+   "precision": 1.0,
+   "class": "PARTIAL"
+  }
+ },
+ "CVE-2017-13051": {
+  "claude-haiku-5-5": {
+   "n_dev": 3,
+   "n_llm": 4,
+   "recall": 1.0,
+   "precision": 0.75,
+   "class": "PARTIAL"
+  },
+  "claude-sonnet-5-5": {
+   "n_dev": 3,
+   "n_llm": 3,
+   "recall": 0.667,
+   "precision": 0.667,
+   "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 3,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
-   "n_dev": 43,
-   "n_llm": 5,
-   "recall": 0.0,
-   "precision": 0.0,
-   "class": "NOVEL"
-  }
- },
- "CVE-2017-13051": {
-  "haiku": {
+  "qwen2.5-7b": {
    "n_dev": 3,
-   "n_llm": 2,
-   "recall": 0.0,
-   "precision": 0.0,
-   "class": "NOVEL"
-  },
-  "sonnet": {
-   "n_dev": 3,
-   "n_llm": 2,
+   "n_llm": 3,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2017-13052": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 20,
-   "n_llm": 4,
-   "recall": 0.1,
-   "precision": 0.5,
+   "n_llm": 3,
+   "recall": 0.05,
+   "precision": 0.333,
    "class": "PARTIAL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 20,
-   "n_llm": 4,
-   "recall": 0.1,
-   "precision": 0.5,
+   "n_llm": 6,
+   "recall": 0.05,
+   "precision": 0.167,
    "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 20,
+   "n_llm": 5,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 20,
+   "n_llm": 6,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 20,
+   "n_llm": 3,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
   }
  },
  "CVE-2017-13053": {
-  "haiku": {
+  "claude-haiku-5-5": {
+   "n_dev": 6,
+   "n_llm": 1,
+   "recall": 0.167,
+   "precision": 1.0,
+   "class": "PARTIAL"
+  },
+  "claude-sonnet-5-5": {
+   "n_dev": 6,
+   "n_llm": 2,
+   "recall": 0.167,
+   "precision": 0.5,
+   "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
    "n_dev": 6,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "qwen2.5-7b": {
+   "n_dev": 6,
+   "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
    "n_dev": 6,
    "n_llm": 3,
-   "recall": 0.333,
-   "precision": 0.667,
-   "class": "PARTIAL"
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
   }
  },
  "CVE-2017-13054": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 2,
    "n_llm": 2,
    "recall": 1.0,
    "precision": 1.0,
    "class": "VERBATIM"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 2,
    "n_llm": 2,
    "recall": 1.0,
    "precision": 1.0,
    "class": "VERBATIM"
-  }
- },
- "CVE-2017-13055": {
-  "haiku": {
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 2,
+   "n_llm": 2,
+   "recall": 1.0,
+   "precision": 1.0,
+   "class": "VERBATIM"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 2,
+   "n_llm": 8,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
    "n_dev": 2,
    "n_llm": 2,
    "recall": 0.5,
    "precision": 0.5,
    "class": "PARTIAL"
-  },
-  "sonnet": {
+  }
+ },
+ "CVE-2017-13055": {
+  "claude-haiku-5-5": {
    "n_dev": 2,
-   "n_llm": 2,
-   "recall": 1.0,
-   "precision": 1.0,
-   "class": "VERBATIM"
+   "n_llm": 3,
+   "recall": 0.5,
+   "precision": 0.333,
+   "class": "PARTIAL"
+  },
+  "claude-sonnet-5-5": {
+   "n_dev": 2,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 2,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 2,
+   "n_llm": 8,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 2,
+   "n_llm": 4,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
   }
  },
  "CVE-2017-13688": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 13,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 13,
-   "n_llm": 6,
-   "recall": 0.231,
-   "precision": 0.5,
+   "n_llm": 7,
+   "recall": 0.154,
+   "precision": 0.286,
    "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 13,
+   "n_llm": 3,
+   "recall": 0.154,
+   "precision": 0.667,
+   "class": "PARTIAL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 13,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
   }
  },
  "CVE-2017-13689": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 2,
    "n_llm": 2,
    "recall": 1.0,
    "precision": 1.0,
    "class": "VERBATIM"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 2,
    "n_llm": 2,
    "recall": 1.0,
    "precision": 1.0,
    "class": "VERBATIM"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 2,
+   "n_llm": 4,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 2,
+   "n_llm": 15,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
   }
  },
  "CVE-2017-13690": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 5,
    "n_llm": 2,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
+   "n_dev": 5,
+   "n_llm": 4,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 5,
+   "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
    "n_dev": 5,
    "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 5,
+   "n_llm": 2,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2017-5204": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 3,
-   "n_llm": 1,
+   "n_llm": 2,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 3,
    "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 3,
+   "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 3,
+   "n_llm": 3,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2017-5341": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 13,
    "n_llm": 3,
    "recall": 0.077,
    "precision": 0.333,
    "class": "PARTIAL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 13,
-   "n_llm": 7,
+   "n_llm": 5,
+   "recall": 0.154,
+   "precision": 0.4,
+   "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 13,
+   "n_llm": 3,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 13,
+   "n_llm": 4,
    "recall": 0.077,
-   "precision": 0.143,
+   "precision": 0.25,
+   "class": "PARTIAL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 13,
+   "n_llm": 3,
+   "recall": 0.077,
+   "precision": 0.333,
    "class": "PARTIAL"
   }
  },
  "CVE-2017-5342": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 1,
    "n_llm": 2,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 1,
    "n_llm": 2,
    "recall": 1.0,
    "precision": 0.5,
    "class": "PARTIAL"
-  }
- },
- "CVE-2017-5482": {
-  "haiku": {
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 1,
+   "n_llm": 2,
+   "recall": 1.0,
+   "precision": 0.5,
+   "class": "PARTIAL"
+  },
+  "qwen2.5-7b": {
    "n_dev": 1,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "qwen2.5-coder-7b": {
    "n_dev": 1,
    "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  }
+ },
+ "CVE-2017-5482": {
+  "claude-haiku-5-5": {
+   "n_dev": 1,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "claude-sonnet-5-5": {
+   "n_dev": 1,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 1,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 1,
+   "n_llm": 9,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2017-5483": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 1,
-   "n_llm": 1,
-   "recall": 0.0,
-   "precision": 0.0,
-   "class": "NOVEL"
-  },
-  "sonnet": {
-   "n_dev": 1,
-   "n_llm": 1,
-   "recall": 1.0,
-   "precision": 1.0,
-   "class": "VERBATIM"
-  }
- },
- "CVE-2017-5484": {
-  "haiku": {
-   "n_dev": 7,
-   "n_llm": 1,
-   "recall": 0.0,
-   "precision": 0.0,
-   "class": "NOVEL"
-  },
-  "sonnet": {
-   "n_dev": 7,
    "n_llm": 3,
-   "recall": 0.143,
-   "precision": 0.333,
-   "class": "PARTIAL"
-  }
- },
- "CVE-2018-14461": {
-  "haiku": {
-   "n_dev": 3,
-   "n_llm": 2,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
-   "n_dev": 3,
+  "claude-sonnet-5-5": {
+   "n_dev": 1,
+   "n_llm": 2,
+   "recall": 1.0,
+   "precision": 0.5,
+   "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 1,
+   "n_llm": 5,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 1,
    "n_llm": 4,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
+ "CVE-2017-5484": {
+  "claude-haiku-5-5": {
+   "n_dev": 7,
+   "n_llm": 3,
+   "recall": 0.143,
+   "precision": 0.333,
+   "class": "PARTIAL"
+  },
+  "claude-sonnet-5-5": {
+   "n_dev": 7,
+   "n_llm": 3,
+   "recall": 0.143,
+   "precision": 0.333,
+   "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 7,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 7,
+   "n_llm": 5,
+   "recall": 0.143,
+   "precision": 0.2,
+   "class": "PARTIAL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 7,
+   "n_llm": 3,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  }
+ },
+ "CVE-2018-14461": {
+  "claude-haiku-5-5": {
+   "n_dev": 3,
+   "n_llm": 4,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "claude-sonnet-5-5": {
+   "n_dev": 3,
+   "n_llm": 9,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 3,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 3,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 3,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  }
+ },
  "CVE-2018-14462": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 1,
    "n_llm": 2,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 1,
    "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 1,
+   "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 1,
+   "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 1,
+   "n_llm": 23,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2018-14463": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 2,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 2,
    "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 2,
+   "n_llm": 3,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 2,
+   "n_llm": 6,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2018-14464": {
-  "haiku": {
+  "claude-haiku-5-5": {
+   "n_dev": 9,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "claude-sonnet-5-5": {
    "n_dev": 9,
    "n_llm": 3,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "gemini-3.5-flash-lite": {
    "n_dev": 9,
-   "n_llm": 1,
+   "n_llm": 2,
+   "recall": 0.111,
+   "precision": 0.5,
+   "class": "PARTIAL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 9,
+   "n_llm": 9,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2018-14465": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 1,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 1,
-   "n_llm": 3,
+   "n_llm": 5,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 1,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 1,
+   "n_llm": 0,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2018-14466": {
-  "haiku": {
-   "n_dev": 2,
-   "n_llm": 2,
-   "recall": 0.0,
-   "precision": 0.0,
-   "class": "NOVEL"
-  },
-  "sonnet": {
+  "claude-haiku-5-5": {
    "n_dev": 2,
    "n_llm": 1,
    "recall": 0.5,
    "precision": 1.0,
    "class": "PARTIAL"
-  }
- },
- "CVE-2018-14467": {
-  "haiku": {
-   "n_dev": 1,
+  },
+  "claude-sonnet-5-5": {
+   "n_dev": 2,
+   "n_llm": 1,
+   "recall": 0.5,
+   "precision": 1.0,
+   "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 2,
    "n_llm": 2,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "qwen2.5-coder-7b": {
+   "n_dev": 2,
+   "n_llm": 7,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  }
+ },
+ "CVE-2018-14467": {
+  "claude-haiku-5-5": {
    "n_dev": 1,
    "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "claude-sonnet-5-5": {
+   "n_dev": 1,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 1,
+   "n_llm": 3,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 1,
+   "n_llm": 13,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2018-14468": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 3,
    "n_llm": 2,
-   "recall": 0.333,
-   "precision": 0.5,
-   "class": "PARTIAL"
-  },
-  "sonnet": {
-   "n_dev": 3,
-   "n_llm": 3,
-   "recall": 1.0,
-   "precision": 1.0,
-   "class": "VERBATIM"
-  }
- },
- "CVE-2018-14469": {
-  "haiku": {
-   "n_dev": 1,
-   "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
+   "n_dev": 3,
+   "n_llm": 3,
+   "recall": 0.667,
+   "precision": 0.667,
+   "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 3,
+   "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 3,
+   "n_llm": 6,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  }
+ },
+ "CVE-2018-14469": {
+  "claude-haiku-5-5": {
+   "n_dev": 1,
+   "n_llm": 3,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "claude-sonnet-5-5": {
    "n_dev": 1,
    "n_llm": 1,
+   "recall": 1.0,
+   "precision": 1.0,
+   "class": "VERBATIM"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 1,
+   "n_llm": 5,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 1,
+   "n_llm": 22,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 1,
+   "n_llm": 5,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2018-14470": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 1,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 1,
    "n_llm": 1,
-   "recall": 1.0,
-   "precision": 1.0,
-   "class": "VERBATIM"
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 1,
+   "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 1,
+   "n_llm": 8,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
   }
  },
  "CVE-2018-14880": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 1,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
+   "n_dev": 1,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 1,
+   "n_llm": 4,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
    "n_dev": 1,
    "n_llm": 1,
    "recall": 0.0,
@@ -1840,14 +3954,35 @@
   }
  },
  "CVE-2018-14881": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 1,
    "n_llm": 3,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
+   "n_dev": 1,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 1,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 1,
+   "n_llm": 13,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
    "n_dev": 1,
    "n_llm": 1,
    "recall": 0.0,
@@ -1856,83 +3991,160 @@
   }
  },
  "CVE-2018-14882": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 8,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
+   "n_dev": 8,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
    "n_dev": 8,
    "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 8,
+   "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2018-16227": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 3,
    "n_llm": 3,
    "recall": 1.0,
    "precision": 1.0,
    "class": "VERBATIM"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 3,
    "n_llm": 3,
    "recall": 1.0,
    "precision": 1.0,
    "class": "VERBATIM"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 3,
+   "n_llm": 1,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 3,
+   "n_llm": 4,
+   "recall": 0.667,
+   "precision": 0.5,
+   "class": "PARTIAL"
+  },
+  "qwen2.5-coder-7b": {
+   "n_dev": 3,
+   "n_llm": 5,
+   "recall": 0.667,
+   "precision": 0.4,
+   "class": "PARTIAL"
   }
  },
  "CVE-2018-16229": {
-  "haiku": {
+  "claude-haiku-5-5": {
+   "n_dev": 15,
+   "n_llm": 3,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "claude-sonnet-5-5": {
+   "n_dev": 15,
+   "n_llm": 7,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
    "n_dev": 15,
    "n_llm": 1,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "qwen2.5-coder-7b": {
    "n_dev": 15,
-   "n_llm": 2,
-   "recall": 0.067,
-   "precision": 0.5,
-   "class": "PARTIAL"
+   "n_llm": 4,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
   }
  },
  "CVE-2018-16230": {
-  "haiku": {
+  "claude-haiku-5-5": {
    "n_dev": 4,
    "n_llm": 2,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   },
-  "sonnet": {
+  "claude-sonnet-5-5": {
    "n_dev": 4,
-   "n_llm": 3,
+   "n_llm": 4,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 4,
+   "n_llm": 2,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 4,
+   "n_llm": 4,
    "recall": 0.0,
    "precision": 0.0,
    "class": "NOVEL"
   }
  },
  "CVE-2019-15167": {
-  "haiku": {
-   "n_dev": 2,
-   "n_llm": 2,
-   "recall": 0.0,
-   "precision": 0.0,
-   "class": "NOVEL"
-  },
-  "sonnet": {
+  "claude-haiku-5-5": {
    "n_dev": 2,
    "n_llm": 2,
    "recall": 1.0,
    "precision": 1.0,
    "class": "VERBATIM"
+  },
+  "claude-sonnet-5-5": {
+   "n_dev": 2,
+   "n_llm": 6,
+   "recall": 1.0,
+   "precision": 0.333,
+   "class": "PARTIAL"
+  },
+  "gemini-3.5-flash-lite": {
+   "n_dev": 2,
+   "n_llm": 5,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
+  },
+  "qwen2.5-7b": {
+   "n_dev": 2,
+   "n_llm": 8,
+   "recall": 0.0,
+   "precision": 0.0,
+   "class": "NOVEL"
   }
  }
 }
