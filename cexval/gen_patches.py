@@ -44,7 +44,21 @@ from urllib.parse import urlparse, urlunparse
 from . import config
 
 PROFILES = config.AISSD_PIPELINE / "profiles"
-OWN_PROFILES = config.REPO_ROOT / "profiles"     # models AI-SSD has no profile for (e.g. Gemini)
+# Models AI-SSD has no profile for, reached through AI-SSD's own OpenAI path at the provider's
+# OpenAI-compatible endpoint. The key is read from the named environment variable, never written out.
+# Claude 5.x rejects a custom temperature, so it keeps the provider default, as AI-SSD does for
+# reasoning models. Gemini: pick the exact model with --model.
+EXTRA_PROFILES: Dict[str, Dict[str, str]] = {
+    "claude-haiku": {"LLM_PROVIDER": "openai", "LLM_OPENAI_BASE_URL": "https://api.anthropic.com/v1/",
+                     "LLM_API_KEY_ENV": "ANTHROPIC_API_KEY", "LLM_DEFAULT_SAMPLING": "1",
+                     "LLM_MODELS_BY_ATTEMPT": "claude-haiku-5-5"},
+    "claude-sonnet": {"LLM_PROVIDER": "openai", "LLM_OPENAI_BASE_URL": "https://api.anthropic.com/v1/",
+                      "LLM_API_KEY_ENV": "ANTHROPIC_API_KEY", "LLM_DEFAULT_SAMPLING": "1",
+                      "LLM_MODELS_BY_ATTEMPT": "claude-sonnet-5-5"},
+    "gemini": {"LLM_PROVIDER": "openai",
+               "LLM_OPENAI_BASE_URL": "https://generativelanguage.googleapis.com/v1beta/openai/",
+               "LLM_API_KEY_ENV": "GEMINI_API_KEY", "LLM_MODELS_BY_ATTEMPT": "gemini-flash-latest"},
+}
 PROMPTS = config.DATA / "prompts"
 RESPONSES = config.DATA / "llm_responses"
 # AI-SSD's current campaign (uniform profiles: one model on all attempts), run_all.sh defaults
@@ -54,11 +68,11 @@ CAMPAIGN = ["openai-gpt5-mini", "openai-gpt54-mini", "ollama-proxy-qwen-7b", "ol
 
 def read_profile(name: str) -> Dict[str, str]:
     """The variables a profile exports (``export KEY="value"`` lines)."""
-    path = OWN_PROFILES / f"{name}.env"
+    if name in EXTRA_PROFILES:
+        return dict(EXTRA_PROFILES[name])
+    path = PROFILES / f"{name}.env"
     if not path.exists():
-        path = PROFILES / f"{name}.env"
-    if not path.exists():
-        raise SystemExit(f"no profile {name!r} in {OWN_PROFILES} or {PROFILES} (see --list)")
+        raise SystemExit(f"no profile {name!r} in {PROFILES} or {sorted(EXTRA_PROFILES)} (see --list)")
     env: Dict[str, str] = {}
     for line in path.read_text().splitlines():
         line = line.strip()
@@ -89,13 +103,13 @@ def tag_for(model: str) -> str:
 
 def list_profiles():
     print(f"AI-SSD profiles in {PROFILES} (attempt-1 model is the one used here):\n")
-    for p in sorted(PROFILES.glob("*.env")) + sorted(OWN_PROFILES.glob("*.env")):
-        env = read_profile(p.stem)
+    for name in [p.stem for p in sorted(PROFILES.glob("*.env"))] + list(EXTRA_PROFILES):
+        env = read_profile(name)
         sched = [m.strip() for m in env.get("LLM_MODELS_BY_ATTEMPT", "").split(",") if m.strip()]
-        mark = "*" if p.stem in CAMPAIGN else " "
+        mark = "*" if name in CAMPAIGN else " "
         ramp = "" if len(set(sched)) <= 1 else f"   (ramp: {' > '.join(sched)})"
-        print(f" {mark} {p.stem:30s} {env.get('LLM_PROVIDER', '?'):7s} {first_model(env)}{ramp}")
-    print("\n * AI-SSD's current campaign (run_all.sh defaults); profiles of this repository come last")
+        print(f" {mark} {name:30s} {env.get('LLM_PROVIDER', '?'):7s} {first_model(env)}{ramp}")
+    print("\n * AI-SSD's current campaign (run_all.sh defaults); claude-haiku, claude-sonnet and gemini come last")
 
 
 def load_secrets(provider: str):
@@ -191,8 +205,6 @@ def main(argv=None):
     if meta_path.exists() and json.loads(meta_path.read_text()).get("model") != model:
         raise SystemExit(f"{out} holds answers of {json.loads(meta_path.read_text()).get('model')!r}, "
                          f"not {model!r}: use another --tag")
-    if tag in ("haiku", "sonnet"):
-        raise SystemExit("haiku and sonnet hold the Claude patches: use another --tag")
     only = {c for c in args.only.split(",") if c}
     prompts = [p for p in sorted(PROMPTS.glob("CVE-*.json")) if not only or p.stem in only]
     todo = [p for p in prompts if not (out / f"{p.stem}.txt").exists()]

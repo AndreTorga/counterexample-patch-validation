@@ -15,7 +15,6 @@ programs on many inputs derived from the PoC, and rejects the patch when an inpu
 | `cexval/` | the code (Python 3.10+) |
 | `data/prompts/` | AI-SSD's Phase 2 prompts, one per CVE |
 | `data/llm_responses/<model>/` | the answers of each model |
-| `profiles/` | how to reach the Claude and Gemini models |
 | `results/` | our results; `results/analysis/` holds every number, table and figure of the paper |
 | `scripts/` | `setup.sh`, `gen_models.sh`, `run_all.sh` |
 
