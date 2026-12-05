@@ -1081,6 +1081,8 @@ def figures(S, M):
                handlelength=1, columnspacing=1)
     fig.savefig(figdir / "techniques.pdf", bbox_inches="tight", pad_inches=0.02,
                 metadata={"CreationDate": None, "ModDate": None})
+    with plt.rc_context({"svg.fonttype": "none"}):     # editable text in the SVG
+        fig.savefig(figdir / "techniques.svg", bbox_inches="tight", pad_inches=0.02, metadata={"Date": None})
     plt.close(fig)
 
     for old in ("discovery.pdf", "ttfc.pdf"):              # figures of earlier paper versions
@@ -1121,6 +1123,8 @@ def figures(S, M):
         fig.tight_layout(pad=0.3)
         fig.savefig(figdir / "models.pdf", bbox_inches="tight", pad_inches=0.02,
                     metadata={"CreationDate": None, "ModDate": None})
+        with plt.rc_context({"svg.fonttype": "none"}):     # editable text in the SVG
+            fig.savefig(figdir / "models.svg", bbox_inches="tight", pad_inches=0.02, metadata={"Date": None})
         plt.close(fig)
 
 
