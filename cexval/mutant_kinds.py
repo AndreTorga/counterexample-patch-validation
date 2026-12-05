@@ -12,7 +12,9 @@ The changed text is the dropped guard (DG), the weakened operand (BW), the
 dropped operand (DD) or the reverted hunk (RH). ``backed`` marks a CLAIMED or
 VALUE mutant with a capture check within six lines of the weakened line, i.e. a
 weakening that defence in depth may make harmless for memory safety (a
-heuristic, checked by hand on a sample). No program is executed.
+heuristic, checked by hand on a sample). ``func`` is the function that holds the
+weakened line, to tell sibling code in the crashing function from other functions.
+No program is executed.
 
     python3 -m cexval.mutant_kinds       # writes results/mutant_kinds.json
 """
@@ -40,6 +42,21 @@ def classify(text: str) -> str:
     if CLAIMED.search(text):
         return "CLAIMED"
     return "VALUE"
+
+
+FUNC_NAME = re.compile(r"([A-Za-z_]\w*)\s*\(")
+
+
+def enclosing_function(lines, ln: int):
+    """Name of the C function around 1-based line ``ln`` (tcpdump style: ``{`` in column 0)."""
+    i = min(ln - 1, len(lines) - 1)
+    while i > 0 and not lines[i].startswith("{"):
+        i -= 1
+    j = i - 1
+    while j > 0 and not FUNC_NAME.search(lines[j]):
+        j -= 1
+    m = FUNC_NAME.search(lines[j]) if j >= 0 and lines else None
+    return m.group(1) if m else None
 
 
 def changed_operand(a: str, b: str) -> str:
@@ -102,7 +119,8 @@ def main():
             ln = m.meta.get("line") or 0
             near = lines[max(0, ln - 1 - BACK_RADIUS): ln + BACK_RADIUS]
             backed = kind in ("CLAIMED", "VALUE") and any(CAPTURED.search(x) for x in near)
-            out[f"{d['cve']}|{c['cid']}"] = {"kind": kind, "backed": backed, "text": txt[:300]}
+            out[f"{d['cve']}|{c['cid']}"] = {"kind": kind, "backed": backed, "text": txt[:300],
+                                             "func": enclosing_function(lines, ln) if ln else None}
     (config.RESULTS / "mutant_kinds.json").write_text(json.dumps(out, indent=1))
     from collections import Counter
     print(Counter(v["kind"] for v in out.values()))

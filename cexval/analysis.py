@@ -194,6 +194,49 @@ def technique_counts(items, g3):
     return {"n": len(items), "any": anyk, "tot": dict(tot), "only": dict(only)}
 
 
+def ablation(llm_cv, mut_cv, g3):
+    """Techniques added one at a time (cumulative rejections), what is lost without each, and cost."""
+    order = ["G1", "G1P", "G2T", "G2B", "G2C", "G3", "G3D"]
+
+    def who(cve, c):
+        pg = c.get("ce_per_gen") or {}
+        w = {g for g in GENS if (pg.get(g) or {}).get("first_reject")}
+        if (pg.get("SEED") or {}).get("first_reject"):
+            w.add("G1")                     # the unmodified PoC belongs to G1's inputs
+        plain, directed = afl_runs(g3, cve, c["cid"])
+        w |= {"G3"} if (plain or {}).get("rejected") else set()
+        w |= {"G3D"} if (directed or {}).get("rejected") else set()
+        return w
+
+    wl = [who(cve, c) for cve, d, c in llm_cv]
+    wm = [who(cve, c) for cve, d, c in mut_cv]
+    items = llm_cv + mut_cv
+    inputs = sum(sum(((c.get("ce_per_gen") or {}).get(g) or {}).get("n", 0) for g in GENS) for _, _, c in items)
+    cpu = sum((c.get("timing") or {}).get("ce_exec_cpu_s") or 0 for _, _, c in items)
+    per_input = cpu / inputs if inputs else 0.0
+    walls = {"G3": [], "G3D": []}
+    for cve, d, c in items:
+        plain, directed = afl_runs(g3, cve, c["cid"])
+        for key, run in (("G3", plain), ("G3D", directed)):
+            if run and (run.get("fuzz") or {}).get("wall_s"):
+                walls[key].append(run["fuzz"]["wall_s"])
+    rows, acc = [], set()
+    for t in order:
+        acc.add(t)
+        if t in GENS:
+            execs = st.mean([((c.get("ce_per_gen") or {}).get(t) or {}).get("n", 0) for _, _, c in items])
+            cost = execs * per_input
+        else:
+            execs = config.BUDGET["g3_execs"]
+            cost = median(walls[t]) if walls[t] else 0.0
+        rest = set(order) - {t}
+        rows.append({"tech": t, "execs": execs, "cpu_s": cost,
+                     "cum_llm": sum(1 for w in wl if w & acc), "cum_mut": sum(1 for w in wm if w & acc),
+                     "lost_llm": sum(1 for w in wl if w and not (w & rest)),
+                     "lost_mut": sum(1 for w in wm if w and not (w & rest))})
+    return {"rows": rows, "n_llm": len(llm_cv), "n_mut": len(mut_cv), "cpu_per_input": per_input}
+
+
 def rt_hit(c):
     """Regression-suite evidence, read with the three-arm rule (see rt_recheck.py)."""
     if (c.get("rt") or {}).get("failing", 0) == 0:
@@ -591,6 +634,8 @@ def main(argv=None):
     M["PctMutOffPathKilled"] = pct(onpath[("off", "killed")], off_n)
     mut_all = groups["mutant"]
     M["NmutPocFail"] = str(sum(1 for x in mut_all if x[2]["stage"] == "POC_FAIL"))
+    M["NmutBuildFail"] = str(sum(1 for x in mut_all if x[2]["stage"] in ("BUILD_FAIL", "APPLY_FAIL", "ERROR")))
+    M["NmutGenerated"] = str(len(mut_all) + int(M.get("NmutTce", "0")))
     M["PctMutPocFail"] = pct(sum(1 for x in mut_all if x[2]["stage"] == "POC_FAIL"),
                              sum(1 for x in mut_all if x[2]["stage"] not in ("BUILD_FAIL", "APPLY_FAIL", "ERROR")))
     for kind, tag in (("CAPTURED", "Captured"), ("CLAIMED", "Claimed"), ("VALUE", "Value"), ("HUNK", "Hunk")):
@@ -609,6 +654,63 @@ def main(argv=None):
     M["NmutKindChecks"] = str(sum(by_kind[k]["cv"] for k in ("CAPTURED", "CLAIMED", "VALUE")))
     S["rq3_kinds"] = {k: dict(v) for k, v in by_kind.items()}
     S["techniques"] = {"llm": technique_counts(llm_cv, g3), "mutant": technique_counts(mut_cv, g3)}
+    S["ablation"] = ablation(llm_cv, mut_cv, g3)
+    for row in S["ablation"]["rows"]:
+        key = {"G1": "GOne", "G1P": "GOneP", "G2T": "GTwoT", "G2B": "GTwoB", "G2C": "GTwoC",
+               "G3": "GThree", "G3D": "GThreeD"}[row["tech"]]
+        M[f"NllmLostWithout{key}"] = str(row["lost_llm"])
+        M[f"NmutLostWithout{key}"] = str(row["lost_mut"])
+    # where the weakened checks lie, per operator and relative to the function that crashes
+    reach_op = defaultdict(Counter)
+    off_where = Counter()
+    off_cves = Counter()
+    gen_only = 0
+    for cve, d, c in mut_cv:
+        cov = c.get("mut_line_cov") or {}
+        reached = bool(cov.get("POC")) or any(cov.get(g) for g in GENS)
+        gen_only += reached and not cov.get("POC")
+        op = c["meta"].get("operator")
+        reach_op[op]["n"] += 1
+        reach_op[op]["reached"] += reached
+        if not reached:
+            off_cves[cve] += 1
+            func = (kinds.get(f"{cve}|{c['cid']}") or {}).get("func")
+            crash = {d.get("f_name"), (d.get("base_vminus") or {}).get("d")}
+            if func and func in crash:
+                off_where["same_func"] += 1
+            elif c["meta"].get("file") == d.get("file_path"):
+                off_where["same_file"] += 1
+            else:
+                off_where["other_file"] += 1
+    for op, key in (("DG", "DG"), ("RH", "RH"), ("BW", "BW"), ("DD", "DD")):
+        v = reach_op.get(op, Counter())
+        M[f"NmutOp{key}"] = str(v["n"])
+        M[f"PctMutOp{key}Unreached"] = pct(v["n"] - v["reached"], v["n"], 0)
+    off_total = sum(off_where.values())
+    M["NmutOffSameFunc"] = str(off_where["same_func"])
+    M["PctMutOffSameFunc"] = pct(off_where["same_func"], off_total, 0)
+    M["NmutOffSameFile"] = str(off_where["same_file"])
+    M["NmutOffOtherFile"] = str(off_where["other_file"])
+    M["NcvesMutUnreached"] = str(len(off_cves))
+    M["NmutOffTopFive"] = str(sum(v for _, v in off_cves.most_common(5)))
+    M["NmutOffTopOne"] = str(off_cves.most_common(1)[0][1] if off_cves else 0)
+    M["CveMutOffTopOne"] = off_cves.most_common(1)[0][0] if off_cves else "--"
+    M["NmutReachedGenOnly"] = str(gen_only)
+    # what the rejections of LLM patches are: incomplete (CE_VULN) or harmful (CE_DEFECT only)
+    vuln = defect = 0
+    for cve, d, c in llm_cv:
+        types = Counter((c.get("ce") or {}).get("counts") or {})
+        plain, directed = afl_runs(g3, cve, c["cid"])
+        for run in (plain, directed):
+            if run and run.get("rejected"):
+                types.update({k: v for k, v in (run.get("ce") or {}).items() if v})
+        if types.get("CE_VULN"):
+            vuln += 1
+        elif types.get("CE_DEFECT"):
+            defect += 1
+    M["NllmRejVuln"] = str(vuln)
+    M["NllmRejDefect"] = str(defect)
+    S["reach"] = {"by_operator": {k: dict(v) for k, v in reach_op.items()}, "unreached": dict(off_where)}
     S["rq3"] = {"cv": n, "by_gen": dict(by_gen), "killed_g12": killed_any12, "rt": rt_kill, "union": union,
                 "behavioural": killed_beh, "path": {f"{a}/{b}": v for (a, b), v in onpath.items()},
                 "by_operator": {k: dict(v) for k, v in by_op.items()}}
@@ -911,6 +1013,16 @@ def tables(S, M, rq1, rq2):
     rows.append("\\midrule")
     rows.append("All & " + " & ".join(str(tot[k]) for k in ("cv", "reached", "killed", "beh", "rt", "any")) + " \\\\")
     (OUT / "tables" / "rq3_kinds.tex").write_text("\n".join(rows) + "\n\\bottomrule\n")
+    # ablation: techniques added one at a time, their cost, and what is lost without each
+    names = {"G1": "G1 PoC havoc", "G1P": "+ G1p fix-reaching havoc", "G2T": "+ G2a length sweep",
+             "G2B": "+ G2b fix boundary values", "G2C": "+ G2c LLM-patch constants", "G3": "+ G3 AFL++",
+             "G3D": "+ G3d AFL++ at the fix"}
+    rows = []
+    for r in S["ablation"]["rows"]:
+        execs = f"{r['execs']:,.0f}"
+        rows.append(f"{names[r['tech']]} & {execs} & {r['cpu_s']:.0f} & {r['cum_llm']} & {r['cum_mut']} & "
+                    f"{r['lost_llm']} / {r['lost_mut']} \\\\")
+    (OUT / "tables" / "ablation.tex").write_text("\n".join(rows) + "\n\\bottomrule\n")
     # the models side by side: conventional validation, then what CEXVAL finds among the accepted
     rows = []
     for g in model_order(S.get("models", {})):
@@ -982,7 +1094,7 @@ def figures(S, M):
                 ("incomplete", "fails the fix commit's other PoCs", "#6a4ce2"),
                 ("deviates", "deviates on legitimate input", "#f2a600"),
                 ("agrees", "agrees with V+", "#257de0")]
-        fig, ax = plt.subplots(figsize=(3.4, 0.62 + 0.24 * len(mods)))
+        fig, ax = plt.subplots(figsize=(3.45, 0.8 + 0.3 * len(mods)))
         ys = list(range(len(mods)))[::-1]
         top = max(S["models"][g]["answers"] for g in mods) or 1
         for y, g in zip(ys, mods):
@@ -992,19 +1104,19 @@ def figures(S, M):
                 if r[key]:
                     ax.barh(y, r[key], left=left, height=0.62, color=col, edgecolor="white", linewidth=0.6)
                     left += r[key]
-            ax.text(left + top * 0.015, y, f"{r['accepted']}/{r['answers']}"
-                    + (f", FAR {pct(r['rejected'], r['accepted'])}%" if r["accepted"] else ""),
-                    va="center", ha="left", fontsize=5.8, color="#333333")
+            ax.text(left + top * 0.015, y, f"{r['accepted']} accepted"
+                    + (f", {r['rejected']} rejected ({pct(r['rejected'], r['accepted'])}%)" if r["accepted"] else ""),
+                    va="center", ha="left", fontsize=6.5, color="#191919")
         ax.set_yticks(ys)
         ax.set_ylim(-0.6, len(mods) - 0.4)
-        ax.set_yticklabels([S["models"][g]["name"] for g in mods], fontsize=6.5)
-        ax.set_xlim(0, top * 1.32)
-        ax.set_xticks(range(0, top + 1, 20 if top > 60 else 10))
-        ax.set_xlabel("patches accepted by conventional validation", fontsize=7)
+        ax.set_yticklabels([S["models"][g]["name"] for g in mods], fontsize=7)
+        ax.set_xlim(0, top * 1.5)
+        ax.set_xticks(range(0, top + 1, 40 if top > 60 else 10))
+        ax.set_xlabel("patches accepted by conventional validation (of 120 per model)", fontsize=7)
         ax.tick_params(axis="x", labelsize=6.5)
         ax.spines[["top", "right"]].set_visible(False)
         handles = [plt.Rectangle((0, 0), 1, 1, color=col) for _, _, col in segs]
-        ax.legend(handles, [lab for _, lab, _ in segs], fontsize=5.5, frameon=False, ncol=2,
+        ax.legend(handles, [lab for _, lab, _ in segs], fontsize=6.5, frameon=False, ncol=2,
                   loc="lower left", bbox_to_anchor=(-0.02, 1.0), handlelength=1.0, columnspacing=1.0)
         fig.tight_layout(pad=0.3)
         fig.savefig(figdir / "models.pdf", bbox_inches="tight", pad_inches=0.02,

@@ -678,6 +678,101 @@
    }
   }
  },
+ "ablation": {
+  "rows": [
+   {
+    "tech": "G1",
+    "execs": 939.2050390964379,
+    "cpu_s": 17.909098705444844,
+    "cum_llm": 8,
+    "cum_mut": 51,
+    "lost_llm": 0,
+    "lost_mut": 4
+   },
+   {
+    "tech": "G1P",
+    "execs": 599.9617723718505,
+    "cpu_s": 11.440286363069466,
+    "cum_llm": 9,
+    "cum_mut": 63,
+    "lost_llm": 1,
+    "lost_mut": 0
+   },
+   {
+    "tech": "G2T",
+    "execs": 412.07645525629886,
+    "cpu_s": 7.857621716419592,
+    "cum_llm": 9,
+    "cum_mut": 68,
+    "lost_llm": 0,
+    "lost_mut": 5
+   },
+   {
+    "tech": "G2B",
+    "execs": 721.9478714161598,
+    "cpu_s": 13.766361072568959,
+    "cum_llm": 9,
+    "cum_mut": 69,
+    "lost_llm": 0,
+    "lost_mut": 0
+   },
+   {
+    "tech": "G2C",
+    "execs": 78.10773240660295,
+    "cpu_s": 1.4893862693433568,
+    "cum_llm": 9,
+    "cum_mut": 69,
+    "lost_llm": 0,
+    "lost_mut": 0
+   },
+   {
+    "tech": "G3",
+    "execs": 20000,
+    "cpu_s": 95.6,
+    "cum_llm": 11,
+    "cum_mut": 70,
+    "lost_llm": 1,
+    "lost_mut": 0
+   },
+   {
+    "tech": "G3D",
+    "execs": 20000,
+    "cpu_s": 95.2,
+    "cum_llm": 14,
+    "cum_mut": 71,
+    "lost_llm": 3,
+    "lost_mut": 1
+   }
+  ],
+  "n_llm": 199,
+  "n_mut": 952,
+  "cpu_per_input": 0.019068358835334073
+ },
+ "reach": {
+  "by_operator": {
+   "DG": {
+    "n": 379,
+    "reached": 118
+   },
+   "BW": {
+    "n": 180,
+    "reached": 88
+   },
+   "RH": {
+    "n": 361,
+    "reached": 94
+   },
+   "DD": {
+    "n": 32,
+    "reached": 22
+   }
+  },
+  "unreached": {
+   "same_func": 364,
+   "same_file": 233,
+   "other_file": 33
+  }
+ },
  "rq3": {
   "cv": 952,
   "by_gen": {
