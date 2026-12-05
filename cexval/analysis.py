@@ -178,6 +178,22 @@ def g3_result(g3, cve, cid):
             "plain": plain, "directed": directed}
 
 
+def technique_counts(items, g3):
+    """Per technique (G1..G2c, G3, G3d): candidates it rejects, and those no other technique rejects."""
+    tot, only, anyk = Counter(), Counter(), 0
+    for cve, d, c in items:
+        pg = c.get("ce_per_gen") or {}
+        who = [g for g in GENS + ("SEED",) if (pg.get(g) or {}).get("first_reject")]
+        plain, directed = afl_runs(g3, cve, c["cid"])
+        who += ["G3"] if (plain or {}).get("rejected") else []
+        who += ["G3D"] if (directed or {}).get("rejected") else []
+        tot.update(who)
+        if len(who) == 1:
+            only[who[0]] += 1
+        anyk += bool(who)
+    return {"n": len(items), "any": anyk, "tot": dict(tot), "only": dict(only)}
+
+
 def rt_hit(c):
     """Regression-suite evidence, read with the three-arm rule (see rt_recheck.py)."""
     if (c.get("rt") or {}).get("failing", 0) == 0:
@@ -592,6 +608,7 @@ def main(argv=None):
     M["PctSurvivedNotCaptured"] = pct(sum(v["cv"] - v["killed"] for k, v in by_kind.items() if k != "CAPTURED"), surv)
     M["NmutKindChecks"] = str(sum(by_kind[k]["cv"] for k in ("CAPTURED", "CLAIMED", "VALUE")))
     S["rq3_kinds"] = {k: dict(v) for k, v in by_kind.items()}
+    S["techniques"] = {"llm": technique_counts(llm_cv, g3), "mutant": technique_counts(mut_cv, g3)}
     S["rq3"] = {"cv": n, "by_gen": dict(by_gen), "killed_g12": killed_any12, "rt": rt_kill, "union": union,
                 "behavioural": killed_beh, "path": {f"{a}/{b}": v for (a, b), v in onpath.items()},
                 "by_operator": {k: dict(v) for k, v in by_op.items()}}
@@ -877,51 +894,8 @@ def headline(M):
 
 def tables(S, M, rq1, rq2):
     (OUT / "tables").mkdir(parents=True, exist_ok=True)
-    # RQ4: outcomes of all LLM patches by characteristic
-    rows = []
-    names = {"model": "Model", "overlap": "Overlap with fix", "fix_in_target": "Developer fix",
-             "multi_file_fix": "Fix spans", "cwe": "CWE", "localisation": "Target function"}
-    labels = {"multi": "$>$1 file", "single": "1 file", "confined": "in given function",
-              "beyond": "also elsewhere", "VERBATIM": "verbatim", "PARTIAL": "partial", "NOVEL": "none",
-              "not applied": "not applied",
-              "match": "= crash site", "mismatch": "$\\neq$ crash site"}
-    labels.update({g: short_name(g) for g in S["rq4"].get("model", {})})
-    pv = S.get("rq4_fisher_p", {})
-    order = {"overlap": ["VERBATIM", "PARTIAL", "NOVEL", "not applied"], "cwe": ["CWE-125", "CWE-119", "CWE-835"],
-             "model": model_order(S["rq4"].get("model", {})),
-             "fix_in_target": ["confined", "beyond"], "multi_file_fix": ["single", "multi"]}
-    for key in ("model", "overlap", "fix_in_target", "multi_file_fix", "cwe"):
-        t = S["rq4"].get(key, {})
-        first = True
-        for k in [x for x in order.get(key, sorted(t)) if x in t]:
-            v = t[k]
-            p = pv.get(key)
-            ptxt = (f"{p:.2f}" if p is not None and p >= 0.01 else ("$<$0.01" if p is not None else "")) if first else ""
-            rows.append(f"{names[key] if first else ''} & {labels.get(k, k)} & {v['n']} & "
-                        f"{pct(v.get('mit', 0), v['n'], 0)} & "
-                        f"{v.get('rej', 0)}/{v.get('flag', 0) - v.get('rej', 0)} & {ptxt} \\\\")
-            first = False
-        rows.append("\\midrule")
-    if rows and rows[-1] == "\\midrule":
-        rows.pop()
-    (OUT / "tables" / "rq4.tex").write_text("\n".join(rows) + "\n\\bottomrule\n")
-    # RQ3: per operator
-    rows = []
-    for op in ("DG", "BW", "RH", "DD"):
-        v = S["rq3"]["by_operator"].get(op, {})
-        if not v:
-            continue
-        rows.append(f"\\textsc{{{op}}} & {v.get('cv', 0)} & {v.get('killed', 0)} & {pct(v.get('killed', 0), v.get('cv', 0))}\\% & "
-                    f"{v.get('deviates_only', 0)} & {v.get('rt', 0)} \\\\")
-    (OUT / "tables" / "rq3_ops.tex").write_text("\n".join(rows) + "\n\\bottomrule\n")
-    rows = []
-    llm_rows = [(g, f"LLM: {short_name(g)}") for g in model_order([k for k in rq1 if k != "mutant"])]
-    for g, name in llm_rows + [("mutant", "Fix mutants")]:
-        r = rq1[g]
-        stg = r["stages"]
-        rows.append(f"{name} & {r['n']} & {stg.get('APPLY_FAIL', 0) + stg.get('BUILD_FAIL', 0) + stg.get('ERROR', 0)} & "
-                    f"{stg.get('POC_FAIL', 0)} & {stg.get('SAST_FAIL', 0)} & {r['cv']} \\\\")
-    (OUT / "tables" / "rq1.tex").write_text("\n".join(rows) + "\n\\bottomrule\n")
+    for old in ("rq1.tex", "rq3_ops.tex", "rq4.tex"):     # tables of earlier paper versions
+        (OUT / "tables" / old).unlink(missing_ok=True)
     # RQ3: positive controls by the kind of check the mutant weakens
     rows = []
     names = {"CAPTURED": "Captured length", "CLAIMED": "Claimed length", "VALUE": "Other condition",
@@ -956,47 +930,49 @@ def figures(S, M):
     figdir = OUT / "figures"
     figdir.mkdir(parents=True, exist_ok=True)
 
-    # Fig: discovery on positive controls by generator vs regression suite
-    r3 = S["rq3"]
-    n = max(1, r3["cv"])
-    labels = ["G1", "G1p", "G2a", "G2b", "G2c", "G3", "G3d", "Regr.\nsuite", "Any"]
-    vals = [r3["by_gen"].get(g, 0) for g in ("G1", "G1P", "G2T", "G2B", "G2C", "G3", "G3D")] + [r3["rt"], r3["union"]]
-    fig, ax = plt.subplots(figsize=(3.4, 1.5))
-    colors = ["#4C72B0"] * 5 + ["#55A868"] * 2 + ["#C44E52", "#8172B2"]
-    bars = ax.bar(range(len(vals)), [100 * v / n for v in vals], color=colors, width=0.65)
-    for b, v in zip(bars, vals):
-        ax.text(b.get_x() + b.get_width() / 2, b.get_height() + 1, str(v), ha="center", va="bottom", fontsize=7)
-    ax.set_xticks(range(len(vals)))
-    ax.set_xticklabels(labels, fontsize=6.5)
-    ax.set_ylabel("% of CV-accepted\nmutants exposed")
-    ax.set_ylim(0, max(10, max(100 * v / n for v in vals) * 1.25))
-    ax.spines[["top", "right"]].set_visible(False)
-    fig.tight_layout(pad=0.3)
-    fig.savefig(figdir / "discovery.pdf", metadata={"CreationDate": None, "ModDate": None})
-    plt.close(fig)
-
-    # Fig: time to first rejecting counterexample (CDF), per generator
-    fig, ax = plt.subplots(figsize=(3.4, 1.4))
-    for gname, lab, col in (("G2T", "G2a length", "#4C72B0"), ("G2B", "G2b fix values", "#DD8452"),
-                            ("G2C", "G2c LLM values", "#937860"), ("G1", "G1 havoc", "#55A868"),
-                            ("G1P", "G1p patch havoc", "#C44E52")):
-        xs = sorted(S["rq5"]["ttfc_gen"].get(gname, []))
-        if len(xs) >= 5:        # a CDF of fewer points says little
-            ys = [(i + 1) / len(xs) for i in range(len(xs))]
-            ax.step(xs, ys, where="post", label=f"{lab} (n={len(xs)})", color=col)
-    xs = sorted(S["rq5"]["ttfc"])
-    if xs:
-        ax.step(xs, [(i + 1) / len(xs) for i in range(len(xs))], where="post", color="black", lw=1.4,
-                label=f"round-robin (n={len(xs)})")
-    ax.set_xscale("log")
-    ax.set_xlabel("execution time to first rejection [s]")
-    ax.set_ylabel("CDF")
-    ax.legend(fontsize=5.5, frameon=False, loc="upper left", bbox_to_anchor=(1.0, 1.02), handlelength=1.2)
-    ax.spines[["top", "right"]].set_visible(False)
-    fig.tight_layout(pad=0.3)
-    fig.savefig(figdir / "ttfc.pdf", bbox_inches="tight", pad_inches=0.02,
+    # Fig: rejections per technique, on LLM patches and on weakened fixes (positive controls)
+    from matplotlib.patches import Patch
+    from matplotlib.ticker import MaxNLocator
+    tech = [("G1", "G1 PoC havoc"), ("G1P", "G1p fix-reaching havoc"), ("G2T", "G2a length sweep"),
+            ("G2B", "G2b fix boundary values"), ("G2C", "G2c LLM-patch constants"),
+            ("G3", "G3 AFL++"), ("G3D", "G3d AFL++ at the fix")]
+    uniq, shared, anyc, ink = "#1b64be", "#84b9f3", "#666666", "#191919"   # one blue ramp, 550/250
+    fig, axes = plt.subplots(1, 2, figsize=(3.45, 2.25), sharey=True, gridspec_kw={"wspace": 0.18})
+    ys = list(range(len(tech))) + [len(tech) + 0.4]
+    for ax, (grp, title) in zip(axes, (("llm", "LLM patches"), ("mutant", "Weakened fixes"))):
+        r = S["techniques"][grp]
+        tot = [r["tot"].get(k, 0) for k, _ in tech]
+        only = [r["only"].get(k, 0) for k, _ in tech]
+        ax.barh(ys[:-1], only, color=uniq, height=0.66, edgecolor="white", linewidth=0.3)
+        ax.barh(ys[:-1], [t - o for t, o in zip(tot, only)], left=only, color=shared, height=0.66,
+                edgecolor="white", linewidth=0.3)
+        ax.barh(ys[-1], r["any"], color=anyc, height=0.66)
+        xmax = max(tot + [r["any"], 1])
+        for y, t, o in zip(ys, tot + [r["any"]], only + [0]):
+            ax.text(t + xmax * 0.03, y, f"{t}" + (f" ({o} only)" if o else ""), va="center", fontsize=6.5, color=ink)
+        ax.set_xlim(0, xmax * 1.6)
+        ax.xaxis.set_major_locator(MaxNLocator(nbins=4, integer=True, steps=[1, 2, 5, 10]))
+        ax.set_xlabel("candidates rejected", fontsize=7, color=ink, labelpad=1.5)
+        ax.set_title(f"{title}\n({r['n']} accepted)", fontsize=7.5, color=ink)
+        ax.spines[["top", "right"]].set_visible(False)
+        for sp in ("left", "bottom"):
+            ax.spines[sp].set_color(anyc)
+        ax.tick_params(axis="x", labelsize=6.5, length=2, colors=anyc)
+        ax.tick_params(axis="y", length=0)
+        ax.axhline(len(tech) - 0.3, color="#e7e7e7", lw=0.8)
+    axes[0].set_yticks(ys)
+    axes[0].set_yticklabels([lab for _, lab in tech] + ["any technique"], fontsize=7, color=ink)
+    axes[0].invert_yaxis()
+    fig.legend(handles=[Patch(color=uniq, label="found only by this technique"),
+                        Patch(color=shared, label="also found by another")],
+               loc="lower center", bbox_to_anchor=(0.55, -0.13), ncol=2, frameon=False, fontsize=6.5,
+               handlelength=1, columnspacing=1)
+    fig.savefig(figdir / "techniques.pdf", bbox_inches="tight", pad_inches=0.02,
                 metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
+
+    for old in ("discovery.pdf", "ttfc.pdf"):              # figures of earlier paper versions
+        (figdir / old).unlink(missing_ok=True)
 
     # Fig: the models side by side. Each bar is a model's conventionally accepted patches; the
     # segments say what CEXVAL makes of them (palette validated for adjacent segments, CVD-safe).
